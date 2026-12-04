@@ -128,6 +128,12 @@ Pethost runs Lychee from a one-click template on a server of your own plan, with
 
 You can find the template [here](https://pethost.dev/templates/lychee/).
 
+### With Weeny.Cloud (Paid)
+
+Deploy Lychee with MariaDB and persistent uploads on your own VM. Set up the gallery owner over private HTTPS.
+
+[![Deploy on Weeny.Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/lychee)
+
 ### With Hostim (Paid)
 
 Hostim runs the official Lychee image from a one-click template, with a managed MySQL database, the uploads and app storage on volumes, HTTPS on a free subdomain, and the admin account created at the first start.
