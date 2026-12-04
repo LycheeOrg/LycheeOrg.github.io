@@ -128,7 +128,7 @@ Pethost runs Lychee from a one-click template on a server of your own plan, with
 
 You can find the template [here](https://pethost.dev/templates/lychee/).
 
-### With Weeny.Cloud
+### With Weeny.Cloud (Paid)
 
 Deploy Lychee with MariaDB and persistent uploads on your own VM. Set up the gallery owner over private HTTPS.
 
