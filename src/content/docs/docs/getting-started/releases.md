@@ -15,7 +15,7 @@ sidebar:
 
 Released on Nov 20, 2026
 
-### Minor fixes and improvements
+#### Minor fixes and improvements
 
 Nothing much to report in terms of new features, mostly bug fixes and minor improvements.
 This also packs the latest PHP security version and vulnerability fixes.
@@ -29,7 +29,7 @@ This also packs the latest PHP security version and vulnerability fixes.
   > When creating a new release we are also now clearing the view cache.
   > This will avoid crashes due to stale code fetching non-existing parameters.
 * `fix` 4988 : fix(jobs): treat duplicate skips as handled outcome instead of failure by @ildyria.
-  > Duplicate skips in jobs are not reported in a less scary way.
+  > _Duplicate skiped_ jobs are reported in a less scary way.
 * `fix` 4992 : feat(upload): query the outcome of async uploads by provisional ID by @ildyria.
   > This allows people with asynchronous uploads to ask for the status of their upload with the target id.
   > If the target id no longer exists after processing, we forward them to the new id.
