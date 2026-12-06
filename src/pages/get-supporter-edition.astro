@@ -188,8 +188,13 @@ const metadata = {
         available: [true, true],
       },
       {
-        feature: 'GPS data localization',
+        feature: 'GPS reverse geocoding (place names)',
         available: [true, true],
+      },
+      {
+        feature: 'Offline reverse geocoding (local service)',
+        available: [true, true],
+        isV8: true,
       },
       {
         feature: 'Zip & download',
@@ -204,16 +209,17 @@ const metadata = {
         available: [true, true],
       },
       {
-        feature: 'Hotlink protection',
-        available: [true, true],
-      },
-      {
         feature: 'Photo rating (1 to 5 stars)',
         available: [true, true],
         isV7: true,
       },
       {
-        feature: 'AES-Secured links',
+        feature: '360° panorama viewer',
+        available: [true, true],
+        isV8: true,
+      },
+      {
+        feature: 'Pan & zoom in photo view',
         available: [true, true],
         isV8: true,
       },
@@ -224,6 +230,11 @@ const metadata = {
       {
         feature: 'Color palette extraction',
         available: [false, true],
+      },
+      {
+        feature: 'Auto-resize originals on upload',
+        available: [false, true],
+        isV8: true,
       },
 
 
@@ -269,6 +280,16 @@ const metadata = {
         available: [true, true],
       },
       {
+        feature: 'Date scrubber for fast navigation',
+        available: [true, true],
+        isV8: true,
+      },
+      {
+        feature: 'Multiple GPX tracks per album',
+        available: [true, true],
+        isV8: true,
+      },
+      {
         feature: 'Photo statistics per album',
         available: [false, true],
       },
@@ -301,6 +322,11 @@ const metadata = {
       {
         feature: 'Customizable photo layout',
         available: [true, true],
+      },
+      {
+        feature: 'Map as album header',
+        available: [true, true],
+        isV8: true,
       },
       {
         feature: 'Customizable timeline',
@@ -358,6 +384,11 @@ const metadata = {
       {
         feature: 'Smart Albums by tag selection',
         available: [true, true],
+      },
+      {
+        feature: 'Tags on albums',
+        available: [true, true],
+        isV8: true,
       },
       {
         feature: 'Display tags on album view',
@@ -468,6 +499,39 @@ const metadata = {
         available: [false, true],
       },
 
+
+      {
+        feature: 'Security',
+        isHeader: true,
+      },
+      {
+        feature: 'Password-protected albums',
+        available: [true, true],
+      },
+      {
+        feature: 'Private gallery (login required)',
+        available: [true, true],
+      },
+      {
+        feature: 'Gallery-wide password for visitors',
+        available: [true, true],
+        isV7: true,
+      },
+      {
+        feature: 'Hotlink protection',
+        available: [true, true],
+      },
+      {
+        feature: 'AES-Secured links',
+        available: [true, true],
+        isV8: true,
+      },
+      {
+        feature: 'Security advisories check',
+        available: [true, true],
+        isV7: true,
+      },
+
       {
         feature: 'Modules',
         isHeader: true,
@@ -497,9 +561,18 @@ const metadata = {
         available: [true, true],
       },
       {
+        feature: 'Frame clock & info overlays',
+        available: [true, true],
+        isV8: true,
+      },
+      {
         feature: 'Facial Recognition',
         available: [true, true],
-        isSoon: true,
+        isV8: true,
+      },
+      {
+        feature: 'Person albums',
+        available: [true, true],
         isV8: true,
       },
       {
@@ -518,7 +591,11 @@ const metadata = {
       {
         feature: 'Sensitive content detection',
         available: [false, true],
-        isSoon: true,
+        isV8: true,
+      },
+      {
+        feature: 'Birthdates & ages of people',
+        available: [false, true],
         isV8: true,
       },
 
