@@ -11,6 +11,32 @@ sidebar:
 
 ## Version 7
 
+### v7.13.1 - (v8.0.0-rc2)
+
+Released on Nov 20, 2026
+
+#### Minor fixes and improvements
+
+Nothing much to report in terms of new features, mostly bug fixes and minor improvements.
+This also packs the latest PHP security version and vulnerability fixes.
+
+* `fix` 4978 : Fixes search header disappearing on mobile after hard-refreshing a search results URL by @mitpjones.
+  > The search header was disappearing due to the view height behaviour on CSS.
+* `fix` 4980 : Fix s3 loading on Version 8 by @ildyria.
+  > When using s3 buckets, we needed to redirect directly instead of forwarding the content.
+  > This resulted in CSP errors which we are not interested in dealing with.
+* `fix` 4986 : Fix view clear at version update by @ildyria.
+  > When creating a new release we are also now clearing the view cache.
+  > This will avoid crashes due to stale code fetching non-existing parameters.
+* `fix` 4988 : fix(jobs): treat duplicate skips as handled outcome instead of failure by @ildyria.
+  > _Duplicate skiped_ jobs are reported in a less scary way.
+* `fix` 4992 : feat(upload): query the outcome of async uploads by provisional ID by @ildyria.
+  > This allows people with asynchronous uploads to ask for the status of their upload with the target id.
+  > If the target id no longer exists after processing, we forward them to the new id.
+* `fix` 4994 : fix translation by @ildyria.
+  > Some translation keys were not working properly.
+
+
 ### v7.13.0 - (v8.0.0-rc1)
 
 Released on Nov 9, 2026
