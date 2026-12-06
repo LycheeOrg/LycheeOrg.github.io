@@ -53,7 +53,7 @@
     "@types/prismjs": "^1.26.5",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
-    "astro-compress": "^2.4.1",
+    "astro-compress": "^2.4.4",
     "astro-eslint-parser": "^1.4.0",
     "eslint": "^10.15.0",
     "eslint-plugin-astro": "^1.7.0",
