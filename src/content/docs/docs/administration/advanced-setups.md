@@ -150,6 +150,14 @@ Simafri runs managed VPS that you keep root access to, and publishes a tested gu
 
 You can find the guide [here](https://www.simafri.com/en/guides/self-host-lychee/).
 
+### With Selfhost.dev (Paid)
+
+Selfhost.dev runs the official Lychee image from a one-click template, with its own MariaDB, the photos on volumes, HTTPS, and the admin account created from your login before the gallery starts.
+
+[![Deploy on Selfhost.dev](https://selfhost.dev/logos/deploy-on-selfhost.svg)](https://selfhost.dev/deploy/lychee/?utm_source=lychee&utm_medium=docs&utm_campaign=oss_partnerships)
+
+You can find the template [here](https://selfhost.dev/deploy/lychee/?utm_source=lychee&utm_medium=docs&utm_campaign=oss_partnerships).
+
 ## Implementing Object Storage 
 
 An S3-compatible object storage solution is designed to store, manage, and access unstructured data in the cloud. 
