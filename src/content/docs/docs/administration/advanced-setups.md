@@ -152,7 +152,9 @@ You can find the guide [here](https://www.simafri.com/en/guides/self-host-lychee
 
 ### With Selfhost.dev (Paid)
 
-Selfhost.dev runs the official Lychee image from a one-click template, with its own MariaDB, the photos on volumes, HTTPS, and the admin account created from your login before the gallery starts.
+Deploy your own Lychee photo gallery in one click on a dedicated cloud server. Selfhost.dev automatically configures the official Lychee image, MariaDB, persistent photo storage and HTTPS, with your admin account ready when the gallery starts.
+
+Get full root access, complete control over your photos and predictable pay-as-you-go pricing, without the hassle of setting up and configuring a server yourself.
 
 [![Deploy on Selfhost.dev](https://selfhost.dev/logos/deploy-on-selfhost.svg)](https://selfhost.dev/deploy/lychee/?utm_source=lychee&utm_medium=docs&utm_campaign=oss_partnerships)
 
