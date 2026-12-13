@@ -291,8 +291,9 @@ sudo -u www-data php composer.phar install --no-dev
 Then build the front-end (this requires [npm](https://nodejs.org/)):
 
 ```bash
-sudo -u www-data npm install
-sudo -u www-data npm run build
+sudo -u www-data npm ci
+sudo -u www-data npx vp build
+sudo -u www-data npx vp build --config vite.embed.config.ts
 ```
 
 ### Setup Apache

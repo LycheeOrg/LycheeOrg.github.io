@@ -44,8 +44,9 @@ Building from source requires [Composer](https://getcomposer.org/) and [npm](htt
 git clone https://www.github.com/LycheeOrg/Lychee /var/www/html/Lychee
 cd /var/www/html/Lychee
 composer install --no-dev
-npm install
-npm run build
+npm ci
+npx vp build
+npx vp build --config vite.embed.config.ts
 ```
 
 ## Configuration

@@ -91,9 +91,11 @@ composer install --no-dev
 # apply the database migration
 php artisan migrate
 # update Node.js dependencies
-npm install
+npm ci
 # generate frontend assets
-npm run build
+npx vp build
+# generate the embed widget (for albums embedded in other websites)
+npx vp build --config vite.embed.config.ts
 ```
 
 If you have the `post-merge` hook set up the following is enough:
