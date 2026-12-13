@@ -2,7 +2,7 @@
 title: "Advanced Setups"
 description: "Advanced deployment scenarios including S3, subpath hosting, and third-party distributions."
 sidebar:
-  order: 3
+  order: 4
 ---
 
 In this page we describe additional ways to install and potentially to develop on Lychee.
@@ -48,7 +48,7 @@ cp Lychee.old/.env Lychee
 chmod g+w -R Lychee/storage
 sudo chgrp www-data -R Lychee/storage
 cd Lychee
-php artisan key:generate
+php artisan key:generate --no-override
 php artisan migrate
 ```
 It worked fine with the migration from 4.0.4 to 4.0.5 of Lychee.
@@ -86,7 +86,7 @@ You can find the source code of the app under <https://github.com/YunoHost-Apps/
 
 Cloudron is a complete solution for running apps on your server and keeping them up-to-date and secure.
 
-[![Install](https://cloudron.io/img/button.svg)](https://cloudron.io/store/com.electerious.lychee.cloudronapp.html)
+[![Install](/docs/img/deploy/cloudron.svg)](https://cloudron.io/store/com.electerious.lychee.cloudronapp.html)
 
 The source code for the package can be found [here](https://git.cloudron.io/cloudron/lychee-app).
 
@@ -116,7 +116,7 @@ Feel free to open an [Issue](https://github.com/breuerfelix/lychee-helmchart/iss
 
 Zenith provides one-click managed hosting for open-source apps, so you can bring up a fully managed Lychee instance in minutes without any server setup.
 
-[![Deploy with Zenith](https://cdn.zenith.hosting/buttons/deploy-with-zenith.svg)](https://zenith.hosting/host/lychee)
+[![Deploy with Zenith](/docs/img/deploy/zenith.svg)](https://zenith.hosting/host/lychee)
 
 You can find their Lychee offering [here](https://zenith.hosting/host/lychee).
 
@@ -124,7 +124,7 @@ You can find their Lychee offering [here](https://zenith.hosting/host/lychee).
 
 Pethost runs Lychee from a one-click template on a server of your own plan, with MariaDB and the uploads in volumes, backed up nightly when the machine's backups are on.
 
-[![Deploy on Pethost](https://pethost.dev/button.svg)](https://pethost.dev/templates/lychee/)
+[![Deploy on Pethost](/docs/img/deploy/pethost.svg)](https://pethost.dev/templates/lychee/)
 
 You can find the template [here](https://pethost.dev/templates/lychee/).
 
@@ -132,13 +132,13 @@ You can find the template [here](https://pethost.dev/templates/lychee/).
 
 Deploy Lychee with MariaDB and persistent uploads on your own VM. Set up the gallery owner over private HTTPS.
 
-[![Deploy on Weeny.Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/lychee)
+[![Deploy on Weeny.Cloud](/docs/img/deploy/weeny-cloud.svg)](https://weeny.cloud/deploy/lychee)
 
 ### With Hostim (Paid)
 
 Hostim runs the official Lychee image from a one-click template, with a managed MySQL database, the uploads and app storage on volumes, HTTPS on a free subdomain, and the admin account created at the first start.
 
-[![Deploy on Hostim](https://hostim.dev/img/deploy-button.svg)](https://console.hostim.dev/dashboard?preview=1&modal=1&template=lychee)
+[![Deploy on Hostim](/docs/img/deploy/hostim.svg)](https://console.hostim.dev/dashboard?preview=1&modal=1&template=lychee)
 
 You can find the guide [here](https://hostim.dev/docs/templates/lychee/).
 
@@ -146,7 +146,7 @@ You can find the guide [here](https://hostim.dev/docs/templates/lychee/).
 
 Simafri runs managed VPS that you keep root access to, and publishes a tested guide to install Lychee on them with the official Docker image, MariaDB, a queue worker and Caddy for HTTPS.
 
-[![Self-host on Simafri](https://www.simafri.com/assets/img/self-host-on-simafri.svg)](https://www.simafri.com/en/guides/self-host-lychee/)
+[![Self-host on Simafri](/docs/img/deploy/simafri.svg)](https://www.simafri.com/en/guides/self-host-lychee/)
 
 You can find the guide [here](https://www.simafri.com/en/guides/self-host-lychee/).
 
@@ -156,7 +156,7 @@ Deploy your own Lychee photo gallery in one click on a dedicated cloud server. S
 
 Get full root access, complete control over your photos and predictable pay-as-you-go pricing, without the hassle of setting up and configuring a server yourself.
 
-[![Deploy on Selfhost.dev](https://selfhost.dev/logos/deploy-on-selfhost.svg)](https://selfhost.dev/deploy/lychee/?utm_source=lychee&utm_medium=docs&utm_campaign=oss_partnerships)
+[![Deploy on Selfhost.dev](/docs/img/deploy/selfhost-dev.svg)](https://selfhost.dev/deploy/lychee/?utm_source=lychee&utm_medium=docs&utm_campaign=oss_partnerships)
 
 You can find the template [here](https://selfhost.dev/deploy/lychee/?utm_source=lychee&utm_medium=docs&utm_campaign=oss_partnerships).
 
@@ -167,6 +167,10 @@ An S3-compatible object storage solution is designed to store, manage, and acces
 Under Object Storage, files (also called objects) are stored in flat data structures (referred to as buckets) alongside their own rich metadata.
 
 Due to the nature of Object Storage, it does not require the use of a Compute Instance. Instead, Object Storage gives each object a unique URL with which you can access the data.
+
+:::note
+Lychee can also store your photos directly in an S3-compatible bucket, without mounting it: set `S3_ENABLED=true` and the `AWS_*` variables, see [Configuration](/docs/getting-started/configuration/). The guide below takes another approach and mounts the bucket as a file system with s3fs.
+:::
 
 ### Limitations
 - Upload file size limit: 5 GB
@@ -233,22 +237,26 @@ sudo mkdir /mnt/bucket/uploads
 
 ### Create and run Lychee container
 From now on, Lychee will see the Object Storage mount transparently like any other mount.  
-The container's volume `/uploads` needs to point to the new created mount:
+The container's volume `/app/public/uploads` needs to point to the new created mount:
 
 ```bash
-sudo podman run --rm -d --name myphotos -v /mnt/bucket/uploads:/uploads -e PUID=33 -e PGID=1000 ... docker.io/lycheeorg/lychee
+sudo podman run --rm -d --name myphotos -v /mnt/bucket/uploads:/app/public/uploads -e PUID=33 -e PGID=1000 ... docker.io/lycheeorg/lychee
 ```
 
-### Configure .ENV
-To avoid latency when clicking Diagnostics, my suggestion is to disable BasicPermissionCheck. Otherwise, depending on the number of photos in your gallery, this task can take hours.
+### Configure Diagnostics
+To avoid latency when clicking Diagnostics, keep the `disable_recursive_permission_check` setting enabled (this is the default): the Diagnostics page then does not check the permissions of every sub-directory. Otherwise, depending on the number of photos in your gallery, this task can take hours.
+
+The `php artisan lychee:diagnostics` command can also skip the whole permission check:
 
 ```bash
-# /var/lib/containers/storage/volumes/lychee-conf/_data/.env
 SKIP_DIAGNOSTICS_CHECKS=BasicPermissionCheck
 ```
 
+Note that `SKIP_DIAGNOSTICS_CHECKS` is only read by the command line (where `--skip=BasicPermissionCheck` does the same), not by the Diagnostics page of the web interface.
+
 ### Limitations to be considered
 As explained before, recursive tasks are penalised in Object Storage, so if you have an existing bucket and the container runs for the first time, it will take long time to review and set the permissions in your mount. Depending on the number of photos, it can take several hours.
+You can skip this step by setting `SKIP_PERMISSIONS_CHECKS=yes` on the container; the files in the bucket must then already be readable and writable by the container user.
 
 ## Hosting Lychee in a subpath with Apache
 
@@ -260,10 +268,10 @@ Before getting started, make sure your system qualifies the [Server Requirements
 
 ### Setup Lychee
 
-Clone the repository to outside the web root, e.g. `/var/www/`:
+Clone the repository to outside the web root, e.g. `/var/www/Lychee`:
 
 ```bash
-sudo git clone https://www.github.com/LycheeOrg/Lychee /var/www/
+sudo git clone https://www.github.com/LycheeOrg/Lychee /var/www/Lychee
 ```
 
 Set the file ownership and permissions:
@@ -278,6 +286,13 @@ Then, from `/var/www/Lychee`, install the project dependencies:
 
 ```bash
 sudo -u www-data php composer.phar install --no-dev
+```
+
+Then build the front-end (this requires [npm](https://nodejs.org/)):
+
+```bash
+sudo -u www-data npm install
+sudo -u www-data npm run build
 ```
 
 ### Setup Apache
@@ -304,10 +319,13 @@ sudo service apache2 restart
 ### Configure Lychee
 
 At this point, you should be able to go to `https://my.url/photos/` and run the web installer.
-During the installation procedure, on top of adding the database credentials to match your setup, set your `APP_URL` to the served subdirectory:
+During the installation procedure, on top of adding the database credentials to match your setup, set your `APP_URL` to the host and `APP_DIR` to the served subdirectory:
 
 ```bash
-APP_URL=https://my.url/photos/
+APP_URL=https://my.url
+APP_DIR=/photos
 ```
+
+Do not put the subdirectory in `APP_URL`: the Diagnostics page reports this as an error.
 
 Done!

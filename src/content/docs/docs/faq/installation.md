@@ -16,7 +16,7 @@ Once open, you will be redirected to the install procedure. Completed you will b
 
 ### How do I upgrade from Lychee v3 to Lychee v4?
 
-The process is described [here](/docs/administration/upgrade/).
+The process is described [here](/docs/administration/upgrade/#upgrading-from-lychee-v3-to-v4).
 
 ### How can I back up my installation?
 
@@ -26,6 +26,7 @@ To back up your Lychee installation you need to perform the following steps:
 ```
 .env
 public/dist/user.css
+public/dist/custom.js
 public/uploads/
 ```
 2. Dump the Lychee database to a file. E.g., if you are using MySQL, run:
@@ -55,7 +56,7 @@ location ^~ /lychee {
             rewrite ^/lychee/?(.*)$ /lychee/index.php?/$1 last;
             break;
         }
-        fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+        fastcgi_pass unix:/var/run/php/php8.4-fpm.sock;
         fastcgi_index index.php;
         include fastcgi_params;
         fastcgi_param SCRIPT_FILENAME $request_filename;
@@ -65,6 +66,8 @@ location @lychee {
     rewrite /lychee/(.*)$ /lychee/index.php?/$1 last;
 }
 ```
+
+In your `.env`, set `APP_URL` to the host only and `APP_DIR` to the subpath, e.g. `APP_URL=https://example.dev` and `APP_DIR=/lychee`.
 
 ### Can I host Lychee with a subpath with Apache? Like `https://example.dev/lychee/`
 
@@ -79,11 +82,8 @@ Short answer: Lychee will work without a writable `app/` folder.
 The minimum set of directories that need to be http-writable is as follows:
 ```
 storage/
-public/uploads/small
-public/uploads/big
-public/uploads/thumb
-public/uploads/medium
-public/uploads/import
+bootstrap/cache/
+public/uploads/ (and all its sub-directories)
 public/dist
 ```
 
@@ -100,4 +100,4 @@ This will only work on top-level albums. Subalbums will require [manual interven
 
 We've set composer to install git `pre-commit` and `post-merge` hooks by default.
 - The pre-commit is to help developers by checking and fixing and code style problems before they hit our testing. If you aren't committing and changes, this will not be run.
-- The post-merge ensures that your dependencies and database version are kept current. This can be disabled by creating a file `.NO_AUTO_COMPOSER_MIGRATE` in your Lychee root and deleting (if necessary) `.git/hooks/post-merge`. If you disable this script, you will need to run `composer` and `artisan migrate` manually.
+- The post-merge ensures that your dependencies, front-end build and database version are kept current (it runs `composer install`, `npm ci`, `npm run build` and `artisan migrate`). This can be disabled by creating a file `.NO_AUTO_COMPOSER_MIGRATE` in your Lychee root and deleting (if necessary) `.git/hooks/post-merge`. If you disable this script, you will need to run `composer`, `npm` and `artisan migrate` manually.

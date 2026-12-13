@@ -9,7 +9,7 @@ sidebar:
 ---
 
 :::note
-NSFW Classification is part of Lychee v8 and is **disabled by default** while it matures. Like [Facial Recognition](/docs/features/facial-recognition/), it requires a separate microservice — it does not run inside the main Lychee application.
+NSFW Classification is a [Supporter Edition](/docs/se/overview/) feature, part of Lychee v8, and is **disabled by default** while it matures. Like [Facial Recognition](/docs/features/facial-recognition/), it requires a separate microservice — it does not run inside the main Lychee application.
 :::
 
 Lychee can automatically scan uploaded photos for explicit content and react based on how much you trust the uploader: silently hard-delete it, hold it for admin review, mark the containing album as sensitive, or just log the finding and let it through. Detection runs in a dedicated [Lychee-NSFW-Classification](https://github.com/LycheeOrg/Lychee-NSFW-Classification) microservice using [NudeNet](https://github.com/notAI-tech/NudeNet), kept separate from the main PHP application.
@@ -44,7 +44,7 @@ For Monitor, Trust-but-verify, and Trusted users, if a sensitive finding fires o
 
 ## Albums and sensitivity warnings
 
-When a photo's sensitive finding marks its album, the album is flagged internally (`is_nsfw`); a parent album that's already flagged isn't re-flagged. Visiting a sensitive album shows a dismissable content warning overlay before revealing its contents — admins can customize the warning text and whether the backdrop is blurred or solid.
+When a photo's sensitive finding marks its album, the album is flagged internally (`is_nsfw`), unless it or one of its parent albums is already flagged (sensitivity applies to sub-albums anyway). Visiting a sensitive album shows a dismissable content warning overlay before revealing its contents — admins can customize the warning text and whether the backdrop is blurred or solid.
 
 ## Settings
 
@@ -74,10 +74,10 @@ For the `*_hide_on_scan` settings: if the classification service is unavailable,
 | Preset         | Block                                          | Review                          | Sensitive                                  |
 |------------------|--------------------------------------------------|--------------------------------------|----------------------------------------------|
 | Strict         | All exposed nudity, including male chest        | Covered intimate parts          | Belly, armpits, feet                       |
-| Moderation     | _(nothing)_                                      | All exposed nudity              | Covered intimate parts                     |
+| Moderation     | _(nothing)_                                      | All exposed nudity              | Covered intimate parts, belly              |
 | Nude female    | Male genitalia, anus                             | Female genitalia                | Female breast/buttocks + covered parts     |
 | Permissive     | Genitalia + anus only                            | _(nothing)_                     | Female/male breast, buttocks               |
-| Social media   | Female breast, all genitalia, anus               | Buttocks, male chest             | Covered intimate parts                     |
+| Social media   | Female breast, all genitalia, anus               | Buttocks, male chest             | Covered intimate parts, belly              |
 
 The `default` preset (Lychee's own default) uses the service's built-in defaults: block on exposed genitalia/anus, review on exposed buttocks/female breast, and flag covered intimate parts + exposed belly as sensitive.
 
@@ -135,6 +135,8 @@ This service supports much finer-grained tuning (per-label thresholds, area-rati
 | `VISION_NSFW_LOG_LEVEL`           | `info`  | `debug`, `info`, `warning`, `error`, or `critical`.                       |
 
 ### Docker example
+
+Build the image from the service's repository with `docker build -t lychee-nsfw-classification .`, then:
 
 ```bash
 docker run --rm \

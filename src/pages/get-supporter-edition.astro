@@ -129,7 +129,7 @@ const metadata = {
     extra="<sup>*</sup> This table is summary of Lychee's functionalities and does not represent the very large amount of configurations available (350+).<br>
     <sup>**</sup> Some languages are still untranslated. Any translations provided via <a class='text-sky-600 dark:text-sky-300 underline hover:text-sky-400 dark:hover:text-sky-500' href='https://weblate.lycheeorg.dev'>weblate</a> will be appreciated.<br>
     <sup>***</sup> This option is not available on <span class='text-sky-600 dark:text-sky-300'>SE</span> as they are already hidden.<br>
-    <sup>****</sup> This option requires the <span class='text-sky-600 dark:text-sky-300'>Pro</span> edition of Lychee which is targeted to users who wish to sell their pictures."
+    <sup>****</sup> This option requires the <span class='text-sky-600 dark:text-sky-300'>Pro</span> edition of Lychee which is targeted to professional photographers and users who wish to sell their pictures."
     specs={[
       {
         feature: 'Global',
@@ -224,6 +224,11 @@ const metadata = {
         isV8: true,
       },
       {
+        feature: 'Import XMP star rating & colour label',
+        available: [true, true],
+        isV8: true,
+      },
+      {
         feature: 'Statistics (download, share, etc.)',
         available: [false, true],
       },
@@ -233,6 +238,30 @@ const metadata = {
       },
       {
         feature: 'Auto-resize originals on upload',
+        available: [false, true],
+        isV8: true,
+      },
+      {
+        feature: 'Extract zip archives on upload',
+        available: [false, true],
+      },
+      {
+        feature: 'Public ratings & rating display options',
+        available: [false, true],
+        isV7: true,
+      },
+      {
+        feature: 'Filter & copy names of highlighted photos',
+        available: [false, true],
+        isV7: true,
+      },
+      {
+        feature: 'Lightroom develop settings & histogram',
+        available: [false, true],
+        isV8: true,
+      },
+      {
+        feature: 'Export edits as Lightroom presets',
         available: [false, true],
         isV8: true,
       },
@@ -297,6 +326,20 @@ const metadata = {
         feature: 'Statistics (download, share, etc.)',
         available: [false, true],
       },
+      {
+        feature: 'Custom album URLs (slugs)',
+        available: [false, true],
+        isV7: true,
+      },
+      {
+        feature: 'Best Pictures & My Best Pictures smart albums',
+        available: [false, true],
+        isV7: true,
+      },
+      {
+        feature: 'Configurable number of albums per row on mobile',
+        available: [false, true],
+      },
 
 
       {
@@ -353,7 +396,6 @@ const metadata = {
       {
         feature: 'Custom strategy: opt-in vs auto',
         available: [false, true],
-        isSoon: true,
       },
       {
         feature: 'Compact mode for flow cards',
@@ -408,6 +450,15 @@ const metadata = {
         feature: 'Customizable scaling, positioning, and opacity',
         available: [false, true],
       },
+      {
+        feature: 'Watermark existing photos & albums on demand',
+        available: [false, true],
+      },
+      {
+        feature: 'Enforce watermarking on upload (no opt-out)',
+        available: [false, true],
+        isV7: true,
+      },
 
       {
         feature: 'Timeline',
@@ -433,6 +484,16 @@ const metadata = {
         feature: 'Custom format',
         available: [false, true],
       },
+      {
+        feature: 'Custom date scrubber labels',
+        available: [false, true],
+        isV8: true,
+      },
+      {
+        feature: 'Configurable magnifying lens',
+        available: [false, true],
+        isV8: true,
+      },
 
 
       {
@@ -442,6 +503,11 @@ const metadata = {
       {
         feature: 'Login with WebAuthn and Oauth',
         available: [true, true],
+      },
+      {
+        feature: 'Login with LDAP',
+        available: [false, true],
+        isV7: true,
       },
       {
         feature: 'Registration page',
@@ -478,6 +544,10 @@ const metadata = {
       },
       {
         feature: 'Multi-admin support',
+        available: [false, true],
+      },
+      {
+        feature: 'Anonymous uploads to public albums',
         available: [false, true],
       },
 
@@ -522,9 +592,21 @@ const metadata = {
         available: [true, true],
       },
       {
+        feature: 'Signed, expiring image links',
+        available: [true, true],
+      },
+      {
         feature: 'AES-Secured links',
         available: [true, true],
         isV8: true,
+      },
+      {
+        feature: 'Hide EXIF details & file names from visitors',
+        available: [false, true],
+      },
+      {
+        feature: 'Restrict downloadable photo sizes',
+        available: [false, true],
       },
       {
         feature: 'Security advisories check',
@@ -539,6 +621,16 @@ const metadata = {
       {
         feature: 'Landing page',
         available: [true, true],
+      },
+      {
+        feature: 'Extra landing page layouts & animations',
+        available: [false, true],
+        isV8: true,
+      },
+      {
+        feature: 'Featured content on landing page',
+        available: [false, true],
+        isV8: true,
       },
       {
         feature: 'Map view',
@@ -597,6 +689,10 @@ const metadata = {
         feature: 'Birthdates & ages of people',
         available: [false, true],
         isV8: true,
+      },
+      {
+        feature: 'Live metrics (recent activity)',
+        available: [false, true],
       },
 
 
@@ -659,6 +755,10 @@ const metadata = {
         available: [true, true],
       },
       {
+        feature: 'Duplicate search by title & within albums',
+        available: [false, true],
+      },
+      {
         feature: 'Full manual settings control',
         available: [true, true],
       },
@@ -670,6 +770,36 @@ const metadata = {
       {
         feature: 'Insights on your installation',
         available: [false, true],
+      },
+
+      {
+        feature: 'Professional tools ****',
+        isHeader: true,
+        isPro: true,
+      },
+      {
+        feature: 'Enhanced album header (title style, position & focus point)',
+        available: [false, true],
+        isPro: true,
+        isV7: true,
+      },
+      {
+        feature: 'Control who sees highlighted photos',
+        available: [false, true],
+        isPro: true,
+        isV7: true,
+      },
+      {
+        feature: 'Culling: pick, reject & colour labels',
+        available: [false, true],
+        isPro: true,
+        isV8: true,
+      },
+      {
+        feature: 'Sign-in by magic link (email)',
+        available: [false, true],
+        isPro: true,
+        isV8: true,
       },
 
       {
@@ -728,7 +858,7 @@ const metadata = {
 
   <FAQs
   title="FAQs"
-  subtitle="With the new <span class='font-bold dark:text-neutral-200'>Lychee <span class='text-sky-600 dark:text-sky-300'>SE</span></span> readily available, we understand that you must have some questions. We try to answer some of them here."
+  subtitle="We understand that you may have some questions about <span class='font-bold dark:text-neutral-200'>Lychee <span class='text-sky-600 dark:text-sky-300'>SE</span></span>. We try to answer the most common ones here."
   columns={1}
   items={[
     {
@@ -740,26 +870,36 @@ const metadata = {
     {
       title: 'What is the Pro edition mentioned in the feature comparison table?',
       description:
-        'The <span class="font-bold dark:text-neutral-200">Pro</span> edition is a small addon on top of <span class="font-bold dark:text-neutral-200">Lychee</span> <span class="text-sky-600 dark:text-sky-300 font-bold">SE</span> that is targeted towards professional photographers and businesses who wish to sell their pictures via a webshop integration.\
-        It includes all the features of the Supporter Edition plus few <span class="font-bold">exclusive features to manage your webshop and sales</span>. Depending on your support to Lychee, you may already have access to it.',
+        'The <span class="font-bold dark:text-neutral-200">Pro</span> edition is a small addon on top of <span class="font-bold dark:text-neutral-200">Lychee</span> <span class="text-sky-600 dark:text-sky-300 font-bold">SE</span> that is targeted towards professional photographers and businesses.\
+        It includes all the features of the Supporter Edition plus a <span class="font-bold">webshop integration to sell your pictures</span> (Mollie, PayPal or offline payments), and professional tools such as culling with pick, reject &amp; colour labels, enhanced album headers, and sign-in by magic link.\
+        Pro is granted with a higher sponsorship tier: depending on your support to Lychee, you may already have access to it.',
     },
     {
-      title: 'I am running an old version of Lychee and I want to upgrade to version 6.<br>Will I be losing features if I do not use the Supporter Edition?',
+      title: 'I am running an old version of Lychee and I want to upgrade to the latest version.<br>Will I be losing features if I do not use the Supporter Edition?',
       description:
-        '<span class="dark:text-neutral-200 font-semibold">No</span>. The version 6 of Lychee is pretty much the same as version 5 but with a different front-end. It is faster, more fluid, more reactive, and less buggy. \
-        The Free version 6 has not been crippled to incentivise you to upgrade to <span class="font-bold dark:text-neutral-200">Lychee</span> <span class="text-sky-600 dark:text-sky-300 font-bold">SE</span>. We are not in that kind of mindset. We want you to use Lychee, and we want you to be happy with it.',
+        '<span class="dark:text-neutral-200 font-semibold">No</span>. New versions of Lychee bring new features to both editions, and some features even move from <span class="font-bold dark:text-neutral-200">Lychee</span> <span class="text-sky-600 dark:text-sky-300 font-bold">SE</span> to the Free Edition: for example, AES-secured links are available to everyone in version 8.<br/>\
+        The Free Edition has not been crippled to incentivise you to upgrade to <span class="font-bold dark:text-neutral-200">Lychee</span> <span class="text-sky-600 dark:text-sky-300 font-bold">SE</span>. We are not in that kind of mindset. We want you to use Lychee, and we want you to be happy with it.',
     },
     {
       title: 'Is there a trial period for the Supporter Edition?',
       description:
-        'Unfortunately, we do not offer trial periods nor refunds. For this reason we recommend that you try the Free Edition first to see if Lychee fits your needs as it already comes packed with a lot of features.',
+        "Unfortunately, we do not offer trial periods nor refunds. For this reason we recommend that you try the Free Edition first to see if Lychee fits your needs as it already comes packed with a lot of features.<br/><br/>\
+        To get an idea of what <span class='font-bold dark:text-neutral-200'>Lychee</span> <span class='text-sky-600 dark:text-sky-300 font-bold'>SE</span> adds, open the <span class='font-semibold dark:text-neutral-300'>Settings</span> and turn on <span class='font-semibold dark:text-neutral-300'>Enable preview of Lychee SE features</span>: the exclusive features are then shown in the interface, without being unlocked.",
     },
     {
       title: 'How do I get the Supporter Edition? How do I register it?',
       description:
-        "Once you support us via GitHub, you will get a link to retrieve your personal license key that you can use in your Lychee instance to unlock the exclusive features.\
+        "Support us via <a href='https://github.com/sponsors/LycheeOrg' class='text-default hover:text-sky-600 hover:dark:text-sky-300'>GitHub Sponsors</a>, then log in with your GitHub account on <a href='https://keygen.lycheeorg.dev' class='text-default hover:text-sky-600 hover:dark:text-sky-300'>keygen.lycheeorg.dev</a> to retrieve your personal license key.\
         If you support us directly via Open Collective, please contact us by mail or via discord to get your personal license key.<br/><br/>\
-        Once you have your license key, just go into the <span class='font-semibold dark:text-neutral-300'>Left menu</span>, open the <span class='font-semibold dark:text-neutral-300'>About Lychee</span> dialog, and enter your license key in the dedicated field.",
+        Once you have your license key, open the <span class='font-semibold dark:text-neutral-300'>Settings</span> and enter it in the <span class='font-semibold dark:text-neutral-300'>Lychee SE</span> section.\
+        You can also open the <span class='font-semibold dark:text-neutral-300'>About Lychee</span> dialog from the <span class='font-semibold dark:text-neutral-300'>Left menu</span> and follow the registration link.",
+    },
+    {
+      title: 'My license key has expired, what should I do?',
+      description:
+        "License keys are rotated regularly. When your key expires, Lychee falls back to the Free Edition and the <span class='font-semibold dark:text-neutral-300'>Settings</span> page tells you so. Your photos and settings are kept; only the exclusive features are disabled until you enter the new key.<br/><br/>\
+        Retrieve the new key at <a href='https://keygen.lycheeorg.dev' class='text-default hover:text-sky-600 hover:dark:text-sky-300'>keygen.lycheeorg.dev</a>.\
+        Better yet, create an API token on keygen.lycheeorg.dev and add it to your <code>.env</code> file as <code>KEYGEN_API_KEY</code>: Lychee will then fetch the new key automatically when an administrator logs in.",
     },
     {
       title: 'Is there a limit on the number of Lychee instances I can use my license key on?',
@@ -782,7 +922,7 @@ const metadata = {
       title: 'Is there a different code license between the Free and the Supporter Edition?',
       description:
         'No. <span class="dark:text-neutral-200 font-semibold">The license is the same</span> for both editions: the <a href="/license" class="text-default hover:text-sky-600 hover:dark:text-sky-300">MIT license</a>.\
-        Lychee remains fully Open Source. And as crazy at it sounds, the code of the Supporter Edition is fully available on GitHub.',
+        Lychee remains fully Open Source. And as crazy as it sounds, the code of the Supporter Edition is fully available on GitHub.',
     },
     {
       title: 'I no longer use Lychee, how do I stop my subscription?',

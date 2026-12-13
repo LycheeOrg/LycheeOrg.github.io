@@ -14,7 +14,7 @@ Flow displays albums in a feed-like manner, similar to social media platforms. E
 - Only albums that directly contain photos become cards. Enabling `flow_include_photos_from_children` also includes albums with no photos of their own by showing photos from their descendants instead — **not recommended**, since it can be slow and memory-intensive on large trees.
 - Album descriptions are rendered as Markdown on the card.
 - The owner's name is only shown to logged-in viewers; anonymous visitors (when `flow_public` is enabled) never see it.
-- Cards are loaded a page at a time as you scroll, rather than all at once.
+- In v7, cards are loaded a page at a time (`flow_max_items` albums) as you scroll. In v8, the list of cards is loaded at once, and each card's photos are only fetched when the card scrolls into view.
 - Flow is exposed as its own standalone page and respects the same album-level permissions as the rest of the gallery — a user only sees cards for albums they're allowed to access.
 
 ### Ordering and the `opt-in` strategy
@@ -25,7 +25,7 @@ Flow displays albums in a feed-like manner, similar to social media platforms. E
 - `opt-in` — only albums that have been explicitly published to the feed are included, sorted by their publish date (newest first).
 
 :::note
-`opt-in` relies on each album having a publish timestamp, but at the time of writing there is no interface action exposed to set this per album. Until one ships, switching `flow_strategy` to `opt-in` will result in an empty Flow feed — stick with `auto` (the default) for a usable feed today.
+`opt-in` relies on each album having a publish date. In the v8 interface, set it with the **Flow publish date** field of the album settings, or for several albums at once in Bulk Album Edit; both are shown only while `flow_strategy` is `opt-in`. The v7 interface has no such field. Switching back to `auto` keeps the publish dates.
 :::
 
 ### Sensitive (NSFW) albums in Flow
@@ -44,7 +44,7 @@ The feature is controlled by a `Flow` category of [Settings](/docs/getting-start
 | `flow_enabled`                          | Master toggle for the Flow view.                                                                   | on                |
 | `flow_public`                           | Allow anonymous (non-logged-in) users to access Flow.                                              | off               |
 | `flow_base`                             | Album ID used as the root of the feed. Leave empty to use the gallery root.                        | empty             |
-| `flow_max_items`                        | Number of albums loaded per Flow page. Lower means more requests; higher means more memory usage.  | `10`              |
+| `flow_max_items`                        | Number of albums loaded per Flow page in v7. Lower means more requests; higher means more memory usage. (v8 loads the card list at once.) | `10`              |
 | `flow_strategy` <span class="se-tag">SE</span>              | See [Ordering and the opt-in strategy](#ordering-and-the-opt-in-strategy).                          | `auto` |
 | `flow_include_sub_albums` <span class="se-tag">SE</span>    | Include all descendants of the base album, not just its direct children.                           | off               |
 | `flow_include_photos_from_children` <span class="se-tag">SE</span> | Show photos from child albums when an album itself has none. **Not recommended** — can cause memory exhaustion and slowdowns on large trees. | off |
@@ -76,7 +76,7 @@ Two settings accept [PHP date format strings](https://www.php.net/manual/en/date
 
 With the [Supporter Edition](/docs/se/overview/) you get finer control over the feed:
 
-- **Opt-in strategy** — switch `flow_strategy` from `auto` (every eligible album) to `opt-in` (only explicitly published albums); see the [caveat above](#ordering-and-the-opt-in-strategy) about its current front-end support.
+- **Opt-in strategy** — switch `flow_strategy` from `auto` (every eligible album) to `opt-in` (only explicitly published albums); see the [note above](#ordering-and-the-opt-in-strategy) about setting publish dates.
 - **Nested album inclusion** — pull in every descendant of the base album, not just its direct children, via `flow_include_sub_albums`.
 - **Compact mode** — clamp cards to a shorter, summarized layout via `flow_compact_mode_enabled`.
 - **Extensive card customization** — toggle the image header, carousel, statistics, and min/max date range independently, and tune their sizing.

@@ -2,11 +2,14 @@
 title: "External Tracking"
 description: "Integrate Matomo, Google Analytics, Umami, and other analytics tools with Lychee."
 sidebar:
-  order: 4
+  order: 5
 ---
 
 This guide will help you to set up Matomo, Google Analytics or other analytics tools with Lychee.
 
+The custom JavaScript is saved to `public/dist/custom.js`, which Lychee loads on every page.
+
+## Set up for Matomo
 
 > ⚠️ Make sure to use your actual values for domain and siteId
 
@@ -21,7 +24,7 @@ SECURITY_HEADER_CSP_CONNECT_SRC=https://analytics.example.com/matomo.php
 
 ### Add custom JavaScript
 
-Add the following to Settings > Advanced Customization
+Add the following to Settings > Custom CSS & Js (_Change JS_)
 
 ```javascript
 var _paq = window._paq = window._paq || [];
@@ -58,7 +61,7 @@ SECURITY_HEADER_CSP_CONNECT_SRC=https://analytics.example.com/script.js
 
 ### Add custom JavaScript
 
-Add the following to Settings > Advanced Customization
+Add the following to Settings > Custom CSS & Js (_Change JS_)
 
 ```javascript
 const script = document.createElement('script');
@@ -82,7 +85,7 @@ SECURITY_HEADER_CSP_CONNECT_SRC=https://www.googletagmanager.com/gtag/js?id=<you
 
 ### Add custom JavaScript
 
-Add the following to Settings > Advanced Customization
+Add the following to Settings > Custom CSS & Js (_Change JS_)
 
 ```javascript
 (function () {
@@ -130,7 +133,7 @@ SECURITY_HEADER_CSP_CONNECT_SRC=https://umami.example.com/script.js
 
 ### Add custom JavaScript
 
-Add the following to Settings > Advanced Customization
+Add the following to Settings > Custom CSS & Js (_Change JS_)
 
 ```javascript
 (function() {
@@ -161,7 +164,7 @@ To make the frontend load the tracking script you need to change two environment
 
 ### Track view changes
 
-Add your custom tracking code to Settings > Custom JS
+Add your custom tracking code to Settings > Custom CSS & Js (_Change JS_)
 
 As Lychee uses history based routing you need to track page changes on the `navigate event` like this:
 

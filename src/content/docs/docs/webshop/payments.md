@@ -12,8 +12,7 @@ The webshop supports multiple payment methods. Configure them by adding the appr
 
 ## Sandbox Mode
 
-By default, all payment gateways run in **test/sandbox mode** for safety.
-Set the following to `false` when you are ready to accept real payments:
+Test/sandbox mode is controlled by `OMNIPAY_TEST_MODE`. When it is not set, Lychee talks to the **live** payment gateways, so set it to `true` while you test, and to `false` (or remove it) when you are ready to accept real payments:
 
 ```ini
 OMNIPAY_TEST_MODE=true
@@ -51,8 +50,8 @@ MOLLIE_PROFILE_ID=your-profile-id
 
 ## Offline Payments
 
-Offline payments are available without any additional configuration. When a visitor checks out with the offline option, the order is created with a **pending** status. You then:
+Offline payments need no gateway configuration: turn on **Keep webshop offline** (`webshop_offline`, off by default) in the Webshop settings. While it is on, all payment processing is skipped — the checkout has no payment step (an email address is required), and the order is created with the **offline** status. You then:
 
 1. Collect payment through your own means (bank transfer, cash, etc.).
-2. Open the order in the admin panel.
-3. Click **Mark as paid** to confirm the payment and trigger fulfillment.
+2. Open the **Orders** page.
+3. Click **Mark as Paid** next to the order to confirm the payment and trigger fulfillment.

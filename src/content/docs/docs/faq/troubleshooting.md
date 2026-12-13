@@ -7,7 +7,7 @@ sidebar:
 
 ### Lychee is not working
 
-If Lychee is not working properly, try to open `https://lychee.example.com/Diagnostics`. This script will display all errors it can find.
+If Lychee is not working properly, try to open `https://lychee.example.com/diagnostics`. This script will display all errors it can find.
 
 Another way to see this screen is to use the command: `php artisan lychee:diagnostics`
 
@@ -73,8 +73,10 @@ docker-compose logs lychee
 
 ### I just updated to 7.3+ and I get PHP Fatal error: Uncaught RuntimeException: A facade root has not been set.
 
-This error is misleading. Version 7.3 added support for LDAP, which requires the `php-ldap` extension.
+This error is misleading. Version 7.3 added support for LDAP, which required the `php-ldap` extension.
+Since version 7.5.1, `php-ldap` is optional and only needed if you enable LDAP authentication (`LDAP_ENABLED=true`): update to the latest version, or install `php-ldap`.
 Verify that you have all the required PHP extensions installed.
+
 ### I'm getting database connection errors in Docker, what can I do?
 
 Database connection issues in Docker are usually related to service configuration:
@@ -102,7 +104,7 @@ docker exec -it lychee php artisan lychee:recompute-album-sizes
 docker exec -it lychee php artisan lychee:recompute-album-stats
 ```
 
-Or log into the web interface and go to Settings &rArr; Maintenance &rArr; Album Precomputed Fields.
+Or log into the web interface and go to Admin &rArr; Maintenance &rArr; Album Precomputed Fields.
 
 ### When I do X, I get an error API not found, what can I do?
 
@@ -146,6 +148,8 @@ Verify that your `SESSION_DRIVER` is not `array`. With `array`, the data is stor
 More [here](https://laracasts.com/discuss/channels/general-discussion/how-does-cache-driver-array-work).  
 Prefer `file` or `database` (but that last one require some [more configuration](https://laravel.com/docs/7.x/session#driver-prerequisites))
 
+If the 419 happens when calling the API from a script, authenticate with an API token instead, see [API](/docs/administration/api/#authentication-and-csrf).
+
 :::note
 `php -S` web server was designed to aid application development. It may also be useful for testing purposes or for application demonstrations that are run in controlled environments. It is not intended to be a full-featured web server. It should not be used on a public network.
 :::
@@ -170,6 +174,7 @@ memory_limit = 256M
 ```
 
 Also check the settings for your web server (e.g. `client_max_body_size` in nginx) allow for large uploads.
+Lychee sends uploads in chunks: with the default `upload_chunk_size` of `0 B`, the chunk size is derived from `upload_max_filesize`, `post_max_size` and `memory_limit`. If your web server only accepts smaller requests, lower `upload_chunk_size` accordingly.
 
 If problems occur when uploading photos with large **resolutions**, the issue may lie with **ImageMagick Security Policy**.
 Review and edit the options in `/etc/ImageMagick-6/policy.xml`.
@@ -187,7 +192,7 @@ fastcgi_buffer_size 32k;
 
 ### Why don't my videos have thumbnails?
 
-You will need ffmpeg installed on your server, and to have installed php-ffmpeg using composer as detailed in the [Installation Guide](/docs/getting-started/installation/).
+You will need ffmpeg (and ffprobe) installed on your server, see the [Installation Guide](/docs/getting-started/installation/). The official Docker image already includes it.
 
 Once this is taken care of, check that the
 [`has_ffmpeg` setting](/docs/getting-started/settings/) is set to `1`.  Lychee can reset it
@@ -198,57 +203,18 @@ is the case.
 If that doesn't help, check if metadata is extracted correctly from the
 video files.  While viewing a video file in Lychee, simply open the info
 sidebar (_i_) and check if the resolution, duration, and frame rate are
-reported correctly.  If they are not, you may need to let the metadata
-extractor know the location of your `ffprobe` binary.  The Lychee log will
+reported correctly.  If they are not, you may need to let Lychee know the
+location of your `ffprobe` binary.  The Lychee log will
 contain a `Given path () to the ffprobe binary is invalid` error if this is
 the issue.
 
-Edit the file
-`Lychee/vendor/lychee-org/php-exif/lib/PHPExif/Adapter/FFprobe.php`,
-replacing the line:
-```php
-protected $toolPath;
-```
-(here's a
-[sample location](https://github.com/LycheeOrg/php-exif/blob/1ea3468d4ea6a5cf0ea6c748a3a2376de38bbbfd/lib/PHPExif/Adapter/FFprobe.php#L36))
-with:
-```php
-protected $toolPath = '/usr/bin/ffprobe';
-```
-using your correct binary location. If unsure, you can try running
-`which ffprobe` on the server.
+Set the `ffprobe_path` and `ffmpeg_path` settings (expert settings in the
+_Image Processing_ section, defaults `/usr/bin/ffprobe` and `/usr/bin/ffmpeg`)
+to your correct binary locations. If unsure, you can try running
+`which ffprobe` and `which ffmpeg` on the server.
 
-This will likely need to be repeated for the video frame extraction code;
-otherwise, you will see in the Lychee log an `Unable to load FFProbe` error.
-To fix that, in Lychee versions prior to 4.2.0, edit the file
-`Lychee/app/ModelFunctions/PhotoFunctions.php`, replacing the line:
-```php
-$ffmpeg = FFMpeg\FFMpeg::create();
-```
-(here's the
-[location for version 4.1.0](https://github.com/LycheeOrg/Lychee/blob/v4.1.0/app/ModelFunctions/PhotoFunctions.php#L566))
-with:
-```php
-$ffmpeg = FFMpeg\FFMpeg::create(array(
-        'ffmpeg.binaries'  => '/usr/bin/ffmpeg',
-        'ffprobe.binaries' => '/usr/bin/ffprobe',
-));
-```
-again, using your correct binary locations.
-
-Starting with version 4.2.0, the file to edit is instead `Lychee/app/Actions/Photo/Extensions/VideoEditing.php`; replace the line:
-```php
-$ffmpeg = FFMpeg::create();
-```
-(here's a
-[sample location](https://github.com/LycheeOrg/Lychee/blob/23731e104737175f51a9acef199bf7d8829e5d5c/app/Actions/Photo/Extensions/VideoEditing.php#L48))
-with:
-```php
-$ffmpeg = FFMpeg::create(array(
-        'ffmpeg.binaries'  => '/usr/bin/ffmpeg',
-        'ffprobe.binaries' => '/usr/bin/ffprobe',
-));
-```
+In old versions of Lychee, these paths had to be patched in the PHP
+files directly; this is no longer needed.
 
 ### Composer can't create a cache directory
 
@@ -310,4 +276,4 @@ Check that the value of `TRUSTED_PROXIES` is correctly set in your `.env` file.
 
 ### I get an error SQLSTATE: Numeric value out of range: 1264 Out of range value for column 'legacy_id', what should I do?
 
-Go into your _Settings_ then _More_, find `force_32bit_ids` in the _"config"_ section and set it to `1`.
+Update to the latest version. Lychee no longer fills the `legacy_id` column (it was dropped from the photos table in version 6.6.6), and the `force_32bit_ids` setting that used to work around this error was removed in version 6.6.7.

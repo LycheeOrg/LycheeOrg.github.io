@@ -17,7 +17,7 @@ Both kinds re-evaluate their contents live, so a photo appears or disappears the
 | Album              | Shows                                                                                          | Setting (default)            |
 |------------------------|------------------------------------------------------------------------------------------------------|----------------------------------|
 | Unsorted            | Photos not assigned to any album.                                                                   | `enable_unsorted` (on)         |
-| Highlighted          | Photos you've highlighted (the old "starred" flag).                                                | `enable_highlighted` (on)      |
+| Highlighted          | Photos highlighted in at least one of their albums (the old "starred" flag).                       | `enable_highlighted` (on)      |
 | Recent               | Photos uploaded within the last `recent_age` days.                                                  | `enable_recent` (on), `recent_age` (`1` day) |
 | On This Day          | Photos taken on today's month/day in a previous year (falls back to upload date if there's no EXIF date). | `enable_on_this_day` (on) |
 | Untagged             | Photos with no tags at all.                                                                          | `enable_untagged` (on)         |
@@ -30,7 +30,7 @@ Disabling `enable_unsorted` doesn't delete anything, but it does make photos tha
 `recent_age` defaults to just **1 day**. If "Recent" feels emptier than you'd expect, that's almost certainly why — raise it in Settings.
 :::
 
-Highlighting a photo is really just a shortcut for giving it a 5-star rating from yourself — see below.
+Highlighting is separate from rating: it is set per album, so highlighting a photo in one album does not highlight it in the other albums it belongs to. A photo appears in Highlighted as soon as it is highlighted in one of them. Who may highlight is an album permission (see [Sharing](/docs/usage/sharing/)); who sees highlights is set by `highlight_visibility` <span class="pro-tag">Pro</span>.
 
 ## Rating-based smart albums
 
@@ -47,7 +47,7 @@ Photos can be rated 1–5 stars, by any user with access, and Lychee averages ev
 
 Note that 1★ and 2★ are exact bins, while 3★ and 4★ are cumulative thresholds (a 5-star photo shows up in all of "3 Stars", "4 Stars", and "5 Stars").
 
-Two more rating-based albums look at ratings rather than photos directly:
+Three more rating-based albums look at ratings rather than photos directly:
 
 | Album                | Shows                                                          | Setting (default)                                    |
 |---------------------------|---------------------------------------------------------------------|------------------------------------------------------------|
@@ -64,13 +64,15 @@ Each logged-in user effectively gets their own view of every smart album — not
 
 Smart albums that are about organizing your own contributions (Unsorted, Highlighted, Recent, On This Day, Unrated, Untagged) are only shown to users with upload rights; the rating-tier and "Best/My" albums are shown to everyone regardless.
 
-By default, photos in albums marked sensitive by [NSFW Classification](/docs/se/nsfw-classification/) are excluded from every smart album — controlled by `hide_nsfw_in_smart_albums`, on by default. This is one of several independent per-feature toggles (search, RSS, timeline, map, and Frame each have their own equivalent setting).
+By default, photos in [sensitive albums](/docs/features/sensitive-albums/) (marked by hand or by [NSFW Classification](/docs/se/nsfw-classification/)) are excluded from every smart album — controlled by `hide_nsfw_in_smart_albums`, on by default. This is one of several independent per-feature toggles (search, RSS, timeline, map, Frame, Flow, tag albums and person albums each have their own equivalent setting).
 
 ## User-created smart albums
 
 Unlike the built-in ones above, these are albums you explicitly create, with your own title and (optionally) a chosen cover photo — they just don't have photos manually assigned to them. Instead, you pick a set of tags or people and a match mode:
 
 - **Tag Albums** — automatically include every photo carrying one or more chosen tags, matched with AND/OR logic. See [Tagging](/docs/features/tagging/).
-- **Person Albums** — automatically include every photo containing one or more chosen people, matched with AND/OR logic. See [Facial Recognition](/docs/features/facial-recognition/#people-and-person-albums).
+- **Person Albums** (v8) — automatically include every photo containing one or more chosen people, matched with AND/OR logic. See [Facial Recognition](/docs/features/facial-recognition/#people-and-person-albums).
 
-Like the built-in albums, both re-evaluate live — tag or re-tag a photo (or re-run face detection) and matching tag/person albums update immediately. An expert setting, `TA_override_visibility`, mirrors `SA_override_visibility` above but for tag albums specifically.
+Like the built-in albums, both re-evaluate live — tag or re-tag a photo (or re-run face detection) and matching tag/person albums update immediately. Expert settings `TA_override_visibility` and `PA_override_visibility` mirror `SA_override_visibility` above for tag albums and person albums.
+
+On the gallery root, tag albums and person albums are listed together with the built-in smart albums. Turn on `TA_separate_category` or `PA_separate_category` to show them in their own section instead. `TA_albums_listing_enabled` and `PA_albums_listing_enabled` (both on by default) also list, inside the tag or person album, the regular albums carrying the same tags or containing the same people.

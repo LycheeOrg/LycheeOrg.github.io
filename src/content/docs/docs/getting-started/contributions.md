@@ -99,7 +99,7 @@ When submitting a new feature or fixing a bug, please create a new branch from m
 
 ```bash
 git checkout master
-git pull master
+git pull origin master
 git checkout -b <fix-issue-number>
 ```
 
@@ -119,27 +119,34 @@ fail if the latter is not respected.
 
 #### PHP
 
-Our coding style is defined by the `.php-ps` file; it is mostly the Symfony style, but we use tabs instead of spaces.
+Our coding style is defined by the `.php-cs-fixer.php` file; it is mostly the Symfony style, but we use tabs instead of spaces.
 
 Before submitting a PR, we highly encourage you to do the following:
 ```bash
 ./vendor/bin/php-cs-fixer fix -v --config=.php-cs-fixer.php
-# or
+# or (also runs Rector and formats the front-end code)
 make formatting
 ```
 This will ensure that the code is consistent with our style.
 
-In order to make this less constraining, you can copy the `pre-commit` file in the root into the `.git/hooks` folder. This will execute the fixer to maintain consistency.
+We also run static analysis and the test suite in our CI. You can run them locally with:
+```bash
+make phpstan
+php artisan test --filter=<ClassName>
+```
 
-Our current configuration can be found [here](https://github.com/LycheeOrg/Lychee/blob/master/.php_cs).
+In order to make this less constraining, you can copy the `scripts/pre-commit` file into the `.git/hooks` folder. This will execute the fixers on your staged files to maintain consistency.
+
+Our current configuration can be found [here](https://github.com/LycheeOrg/Lychee/blob/master/.php-cs-fixer.php).
 For details about the options, you can have a look at the [php-cs-fixer-configurator](https://mlocati.github.io/php-cs-fixer-configurator)
 
 #### Javascript/TypeScript
 
-Similarly to what was described above, you can format the code automatically with:
+The front end is built with Vite+ (`vp`, installed by `npm ci`). Similarly to what was described above, you can format and lint the code automatically, and type-check it, with:
 
 ```bash
-npm run format
+npx vp check --fix
+npx vp run typecheck
 ```
 
 ### PHPDoc

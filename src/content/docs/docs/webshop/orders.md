@@ -10,10 +10,15 @@ sidebar:
 
 ## Viewing Orders
 
-Access the orders page from the **left menu** in Lychee. The orders list shows:
+Access the orders page from the **left menu** in Lychee. Admins see every order; other logged-in users see their own. Each order shows its status:
 
-- **Pending orders** — awaiting payment or fulfillment
-- **Completed orders** — paid and fulfilled
+- **Offline** — to be paid manually (see [Offline Payments](/docs/webshop/payments/#offline-payments))
+- **Processing** — payment is being processed
+- **Completed** — paid, waiting for fulfillment
+- **Closed** — delivered
+- **Cancelled** / **Failed** — the payment was cancelled or failed
+
+Orders that were created but never paid (**pending**) are hidden by default.
 
 ![Admin orders list](/docs/img/webshop/admin-orders.png)
 
@@ -25,30 +30,29 @@ Each order displays the customer details, selected photos with their sizes, and 
 
 ### Auto-fulfillment
 
-When **auto-fulfillment** is enabled in the webshop settings and the customer ordered the _original_ size, Lychee automatically:
+When **auto-fulfillment** is enabled in the webshop settings (`webshop_auto_fulfill_enabled`, on by default) and the payment is confirmed, Lychee automatically links every item sold as _medium_, _medium2x_, or _original_ to the matching file of the photo and makes it available to the customer for download.
 
-1. Generates a download URL pointing to the original file.
-2. Makes the link available to the customer.
-
-No manual action is needed for these orders.
+When every item of an order can be fulfilled this way, the order is closed automatically and no manual action is needed.
 
 ![Auto-fulfilled order with download link](/docs/img/webshop/admin-fulfilled.png)
 
 ### Manual Fulfillment
 
-For custom sizes, prints, or when auto-fulfillment is disabled:
+For _full_-resolution exports, custom pixel sizes, prints, or when auto-fulfillment is disabled:
 
 1. Open the order from the orders list.
-2. Click the download link field for the order line.
-3. Enter the URL where the customer can download the file (e.g. a link to an external service, a processed file, etc.).
-4. The customer will see the download link on their order page.
+2. Click **Edit**.
+3. For each order line, enter the URL where the customer can download the file (e.g. a link to an external service, a processed file, etc.) — or, for prints, a shipment tracking code or URL.
+4. Click **Deliver**. The order is closed, and the customer will see the download link (or tracking link) on their order page.
+
+When `webshop_manual_fulfill_enabled` is on (the default), delivering an order also links the items Lychee can fulfill by itself, as auto-fulfillment does. A completed order whose files you delivered by other means can also be closed with **Mark as Delivered** in the orders list.
 
 ## Marking Orders as Paid
 
-For **offline payments** or when you need to manually confirm payment:
+For **offline payments**, only orders with the **offline** status can be marked as paid:
 
-1. Open the order.
-2. Click **Mark as paid**.
+1. Find the order in the orders list.
+2. Click **Mark as Paid**.
 3. If auto-fulfillment is enabled, download links are generated automatically.
 
 ![Mark as paid](/docs/img/webshop/admin-mark-paid.png)

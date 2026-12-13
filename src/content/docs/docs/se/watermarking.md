@@ -18,6 +18,8 @@ The watermark itself is just another photo in your library:
 2. Open it and copy its **photo ID** — the 24-character identifier at the end of its URL.
 3. Paste that ID into the `watermark_photo_id` setting and turn on `watermark_enabled`.
 
+On v8, once `watermark_enabled` is on, the **Watermark Preview** page of the admin dashboard lets you set the photo ID, size, opacity, position, and shift (see below) while previewing the result on one of your photos.
+
 Watermarking requires the `imagick` setting to be on and the PHP Imagick extension to actually be installed — the admin diagnostics page will warn you if either is missing, or if `watermark_photo_id` doesn't resolve to a real photo.
 
 :::caution[Doubles your storage usage]
@@ -26,7 +28,7 @@ Lychee keeps the original, un-watermarked variants around and additionally gener
 
 ## When watermarks are applied
 
-- **At upload time** — every new photo is watermarked automatically once `watermark_enabled` is on, for every generated size variant except the placeholder (the original itself is only watermarked if `watermark_original` is also on).
+- **At upload time** — every new photo is watermarked automatically once `watermark_enabled` is on, for every generated size variant except the placeholder and RAW files (the original itself is only watermarked if `watermark_original` is also on).
 - **Retroactively** — admins/editors can trigger watermarking for an existing album or a selection of existing photos; this dispatches a background job per size variant rather than blocking the request.
 - **Per-upload opt-out** — uploaders can skip watermarking for an individual upload, unless an admin has turned on `watermark_optout_disabled` to force it for everyone.
 
@@ -47,14 +49,14 @@ This works much like the watermark editor in Lightroom: pick an anchor point on 
 
 | Setting                          | Description                                                                | Default  |
 |----------------------------------------|----------------------------------------------------------------------------|----------|
-| `watermark_size`                 | Watermark width as a percentage of the photo's width (1–100).             | `50`     |
+| `watermark_size`                 | Watermark size as a percentage of the photo's width and height (1–100); the watermark keeps its aspect ratio. | `50`     |
 | `watermark_opacity`              | Watermark opacity (1–100). Below ~25 it tends to become barely visible.   | `75`     |
 | `watermark_position`             | Anchor point on a 3×3 grid: `top-left`, `top`, `top-right`, `left`, `center`, `right`, `bottom-left`, `bottom`, `bottom-right`. | `center` |
 | `watermark_shift_type`           | Whether the fine-tuning shift below is `relative` (% of image size) or `absolute` (pixels). | `relative` |
 | `watermark_shift_x` / `_x_direction`   | Horizontal fine-tuning offset from the anchor point, and its direction (`left`/`right`). | `0`, `right` |
 | `watermark_shift_y` / `_y_direction`   | Vertical fine-tuning offset from the anchor point, and its direction (`up`/`down`).      | `0`, `up`   |
 
-The shift is applied *after* the anchor positioning and is clamped so the watermark can't be pushed outside the photo's bounds.
+The shift is applied *after* the anchor positioning and is clamped so the watermark's top-left corner stays inside the photo.
 
 ## Keeping the original hidden
 
