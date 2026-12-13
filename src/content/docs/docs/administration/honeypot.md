@@ -2,7 +2,7 @@
 title: "Honeypot & Fail2Ban"
 description: "Set up honeypot security and Fail2Ban integration for Lychee."
 sidebar:
-  order: 5
+  order: 6
 ---
 
 If you have had a look at your logs, you will notice that you get quite a few requests to pages that do not exists such as 
@@ -11,7 +11,12 @@ This kind of trafic does not provide any value to the user and does not concern 
 For this reason, Lychee provides an honeypot.
 
 If a user/robot/script queries one of the selected urls (honey) used by those vulnerability scanners, it will get a 418 response code.
+The list of those urls is in `config/honeypot.php`; any path ending in `.env` is also treated as honey. Other unknown urls get a regular 404.
 This response is logged in Nginx/Apache, and we use [fail2ban](https://www.fail2ban.org/) to get rid of subsequent requests. 
+
+:::note
+The default Docker image serves Lychee with FrankenPHP, not Nginx/Apache. In that case, point fail2ban to the access log of the reverse proxy in front of your container.
+:::
 
 ## What is Fail2ban?
 

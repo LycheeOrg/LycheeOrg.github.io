@@ -25,15 +25,17 @@ Facial recognition processes biometric data, which is subject to strict legal re
 - **Auto-scan on upload** — newly uploaded photos are automatically queued for face detection once both AI Vision and facial recognition are enabled.
 - **Detection** — the AI Vision service finds faces in each photo and returns bounding boxes plus an embedding (a numeric "fingerprint") for each face.
 - **Clustering** — faces that aren't yet linked to a person are grouped into clusters of similar-looking faces, so you can label a whole group at once instead of one face at a time. Clustering can be re-run at any time from _Settings &rArr; Maintenance &rArr; Run Clustering_ (visible whenever unclustered faces exist) — useful after changing the microservice's `VISION_FACE_CLUSTER_EPS` if the resulting clusters aren't grouping people as expected. It only affects faces not yet assigned to a person; already-labelled faces are left untouched.
-- **Overlays** — when viewing a photo, detected faces are shown as overlays. Press `P` to toggle their visibility.
+- **Overlays** — when viewing a photo, detected faces are shown as overlays. Press `Shift`+`F` to toggle their visibility. On desktop, `Ctrl`+click on a face dismisses it directly.
 
 ## People and Person Albums
 
 - **Person management** — create, rename, merge, and delete people from the People page.
 - **Assign faces** — assign an individual detected face, or a whole face cluster, to a person.
-- **Dismiss faces** — mark false-positive detections as dismissed so they stop appearing for review; admins (or photo owners, depending on the [permission mode](#permission-modes)) can also purge dismissed faces in bulk.
-- **Person Albums** — smart albums that automatically include every photo containing one or more chosen people (matched with AND/OR logic), the same way [tag-based smart albums](/docs/usage/albums/) work.
+- **Dismiss faces** — mark false-positive detections as dismissed so they stop appearing for review; admins can also purge dismissed faces in bulk (_Destroy Dismissed Faces_ in Maintenance).
+- **Person Albums** — smart albums that automatically include every photo containing one or more chosen people (matched with AND/OR logic), the same way [tag-based smart albums](/docs/features/tagging/#tag-albums) work. Sensitive photos are left out of them while `hide_nsfw_in_person_albums` is on (default).
 - **Searchable people** — people can be excluded from search results individually (the `ai_vision_face_person_is_searchable_default` setting controls the default for newly created people).
+- **Quick naming** — a full-screen, keyboard-first view, opened from the People page or the face clusters page, that shows one face at a time with the name box already focused: type a name and press `Enter` to move to the next face. See [Keyboard Shortcuts](/docs/usage/keyboard/#face-quick-naming-v8) for the keys; `ai_vision_face_queue_limit` caps the number of faces per batch.
+- **Birthdates and ages** — a person can have a birthdate (full date or year only). Lychee then shows the person's age on their faces and photos (age on the day the photo was taken). Admins and the person's linked user always see both; other logged-in users see them as allowed by `ai_vision_face_birthdate_display_enabled` and `ai_vision_face_age_display_enabled` <span class="se-tag">SE</span> and by per-person switches; guests never see them.
 
 ## Claiming your own photos
 
@@ -50,16 +52,18 @@ Who can see and manage faces is controlled by a single setting, `ai_vision_face_
 
 | Operation              | `public`             | `private`            | `privacy-preserving`        | `restricted` (default)     |
 |-------------------------|-----------------------|------------------------|--------------------------------|--------------------------------|
-| View People page       | guest                | logged-in users      | photo/album owner + admin    | admin only                   |
+| View People page       | guest                | logged-in users      | admin only                   | admin only                   |
 | View face overlays     | album access         | logged-in users      | photo/album owner + admin    | photo/album owner + admin    |
-| Create/edit a person    | logged-in users      | logged-in users      | photo/album owner + admin    | admin only                   |
+| Create/edit a person    | logged-in users      | logged-in users      | admin only                   | admin only                   |
 | Assign a face           | logged-in users      | logged-in users      | photo/album owner + admin    | admin only                   |
 | Trigger a scan          | logged-in users      | logged-in users      | photo/album owner + admin    | photo/album owner + admin    |
-| Claim a person          | logged-in users      | logged-in users      | photo/album owner + admin    | photo/album owner + admin    |
-| Merge people            | logged-in users      | logged-in users      | photo/album owner + admin    | admin only                   |
-| Dismiss a face          | photo owner + admin  | photo owner + admin  | photo/album owner + admin    | photo owner + admin          |
+| Claim a person          | logged-in users      | logged-in users      | logged-in users              | logged-in users              |
+| Merge people            | logged-in users      | logged-in users      | admin only                   | admin only                   |
+| Dismiss a face          | photo owner + admin  | photo owner + admin  | photo owner + admin          | photo owner + admin          |
 | Batch face operations   | logged-in users      | logged-in users      | photo/album owner + admin    | admin only                   |
 | View people on an album | album access         | logged-in users      | photo/album owner + admin    | photo/album owner + admin    |
+
+Admins can do everything in every mode. Claiming also requires `ai_vision_face_allow_user_claim`. The user linked to a person can always open that person and its photos, except in `restricted` mode.
 
 ## Settings
 
@@ -74,8 +78,11 @@ The feature is controlled by a `AI Vision` category of [Settings](/docs/getting-
 | `ai_vision_face_person_is_searchable_default`    | Default searchability for newly created people.                         | on             |
 | `ai_vision_face_allow_user_claim`                | Allow non-admin users to claim a person.                                 | on             |
 | `ai_vision_face_overlay_enabled`                 | Master toggle for face overlays/bounding boxes in the UI.                | on             |
-| `ai_vision_face_overlay_default_visibility`      | Whether overlays are shown or hidden by default when opening a photo (toggle with `P`). | visible |
+| `ai_vision_face_overlay_default_visibility`      | Whether overlays are shown or hidden by default when opening a photo (toggle with `Shift`+`F`). | visible |
 | `ai_vision_face_recognition_warning`             | Show the dismissable legal warning on the Face Clusters/Maintenance pages. | on           |
+| `ai_vision_face_queue_limit`                     | Maximum number of faces per [quick naming](#people-and-person-albums) batch. | `500` |
+| `ai_vision_face_birthdate_display_enabled` <span class="se-tag">SE</span> | Show people's birthdates to other logged-in users. | off |
+| `ai_vision_face_age_display_enabled` <span class="se-tag">SE</span> | Show people's ages to other logged-in users. | on |
 
 ## Self-hosting the AI Vision service
 
@@ -102,7 +109,7 @@ The service is configured independently, via its own `.env` file (copy `.env.exa
 | Variable                         | Default            | Description                                                              |
 |--------------------------------------|------------------------|-------------------------------------------------------------------------|
 | `VISION_FACE_MODEL_NAME`         | `ArcFace`           | DeepFace recognition model.                                             |
-| `VISION_FACE_DETECTOR_BACKEND`   | `retinaface`        | DeepFace detector backend (`retinaface`, `mtcnn`, `opencv`, `ssd`).      |
+| `VISION_FACE_DETECTOR_BACKEND`   | `retinaface`        | DeepFace detector backend. `retinaface` is the only backend that works with the service's current dependencies. |
 | `VISION_FACE_MODEL_ROOT`         | `/root/.deepface`   | Root directory for DeepFace model weights (`DEEPFACE_HOME`).            |
 
 ### Detection & matching
@@ -116,6 +123,7 @@ The service is configured independently, via its own `.env` file (copy `.env.exa
 | `VISION_FACE_MIN_FACE_SIZE_PIXELS`  | `0`     | Minimum face size in pixels; `0` disables this filter.                  |
 | `VISION_FACE_BLUR_THRESHOLD`        | `0.5`   | Laplacian variance threshold; blurry faces below this are discarded.    |
 | `VISION_FACE_CLUSTER_EPS`           | `0.3`   | DBSCAN epsilon (max cosine distance) used for face clustering.          |
+| `VISION_FACE_AUTO_DISPATCH_DBSCAN`  | `true`  | Start a clustering job automatically once the last queued detection job is done. |
 
 ### Storage
 
@@ -137,7 +145,7 @@ Detection and clustering jobs are processed asynchronously via a persistent queu
 | Variable                      | Default     | Description                                                  |
 |------------------------------------|------------------|---------------------------------------------------------------|
 | `VISION_FACE_QUEUE_BACKEND`   | `database`  | `database` (uses `VISION_FACE_STORAGE_BACKEND`) or `redis`.  |
-| `VISION_FACE_QUEUE_MAX_SIZE`  | `100`       | Maximum number of pending jobs.                               |
+| `VISION_FACE_QUEUE_MAX_SIZE`  | `0`         | Maximum number of pending jobs; `0` means no limit.           |
 | `VISION_FACE_REDIS_HOST`      | `localhost` | Redis host (`redis` backend only).                            |
 | `VISION_FACE_REDIS_PORT`      | `6379`      | Redis port.                                                   |
 | `VISION_FACE_REDIS_PASSWORD`  | _empty_     | Redis password.                                                |
@@ -149,6 +157,7 @@ Detection and clustering jobs are processed asynchronously via a persistent queu
 |--------------------------------------|---------|---------------------------------------------------------------------------|
 | `VISION_FACE_THREAD_POOL_SIZE`    | `1`     | Inference threads; also sets the number of queue worker tasks.            |
 | `VISION_FACE_WORKERS`             | `1`     | Uvicorn worker processes.                                                  |
+| `VISION_FACE_LOG_LEVEL`           | `info`  | Log level (`debug`, `info`, `warning`, `error`, `critical`).               |
 
 ### Docker example
 
@@ -160,6 +169,8 @@ docker run --rm \
   -p 8000:8000 \
   lychee-ai-vision
 ```
+
+This runs an image built locally (`make docker-build`). A prebuilt image is also published as `ghcr.io/lycheeorg/lychee-facial-recognition` (`latest` for releases, `edge` for the `master` branch); the repository's `docker-compose.yml` shows a full setup, with the API key passed as a Docker secret.
 
 The container exposes interactive API docs at `/docs` and a health check at `/health` once running.
 
@@ -183,14 +194,13 @@ The container exposes interactive API docs at `/docs` and a health check at `/he
 **Photos are never scanned / stay stuck on "pending":**
 - Confirm a Lychee queue worker is running — face scans are processed asynchronously like other jobs.
 - Run `php artisan lychee:rescan-failed-faces --stuck-pending` to reset scans that have been stuck in "pending" for longer than `--older-than` minutes (default 60).
-- Check the microservice logs for `429 Too Many Requests`, which means its job queue (`VISION_FACE_QUEUE_MAX_SIZE`) is full; either wait for it to drain or increase the limit.
+- Check the microservice logs for `429 Too Many Requests`, which means its job queue is full (only possible when `VISION_FACE_QUEUE_MAX_SIZE` is set above `0`); either wait for it to drain or increase the limit.
 
 **Some faces in a photo are detected but others are missed:**
 - Check `VISION_FACE_DETECTION_THRESHOLD` (default `0.5`) on the microservice — faces below this confidence are dropped; lower it to catch more faces at the cost of more false positives.
 - Small, angled, or partially occluded faces are the most likely to be missed. `VISION_FACE_MIN_FACE_SIZE_PIXELS` (default `0`, i.e. no filter) can be raising the bar further if set above zero — make sure it isn't filtering out legitimately small faces.
 - Blurry faces are discarded via `VISION_FACE_BLUR_THRESHOLD` (default `0.5`, Laplacian variance) — lower it if sharp-enough faces are still being rejected.
 - `VISION_FACE_MAX_FACES_PER_PHOTO` (default `10`) caps how many faces are returned per photo; group photos with more people than this will only have the top matches included.
-- Try a different `VISION_FACE_DETECTOR_BACKEND` (`retinaface`, `mtcnn`, `opencv`, `ssd`) — detectors vary in recall depending on pose, lighting, and image resolution.
 
 **Clustering groups unrelated faces together, or fails to group similar faces:**
 - Clustering is controlled by `VISION_FACE_CLUSTER_EPS` (default `0.3`), the DBSCAN epsilon (maximum cosine distance) allowed within a cluster. Lower it if dissimilar people are being grouped together; raise it if the same person is being split across multiple clusters.
@@ -200,7 +210,7 @@ The container exposes interactive API docs at `/docs` and a health check at `/he
 - Clusters are only formed from faces not yet linked to a person; once a face is assigned to a person it's removed from the pool of unclustered faces.
 
 **Faces are detected but nothing shows up when opening a photo:**
-- Press `P` to toggle overlay visibility — they may just be hidden.
+- Press `Shift`+`F` to toggle overlay visibility — they may just be hidden.
 - Check `ai_vision_face_overlay_enabled` and `ai_vision_face_overlay_default_visibility`.
 - Overlays and the People page are gated by `ai_vision_face_permission_mode` — see [Permission modes](#permission-modes); as an ordinary user you may simply lack the rights to view them.
 

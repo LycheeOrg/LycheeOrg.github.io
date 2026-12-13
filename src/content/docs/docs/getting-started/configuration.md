@@ -27,11 +27,13 @@ If you are using the Docker image, changes to environment variables require a co
 | `LYCHEE_UPLOADS`     | Path to uploads directory                                                              | `uploads/` inside `public/` |
 | `LYCHEE_UPLOADS_DIR` | Subfolder name used to build `LYCHEE_UPLOADS` and its URL when `LYCHEE_UPLOADS` is unset | `uploads/`                 |
 | `LYCHEE_UPLOADS_URL` | URL to uploads directory, better left empty                                            | `/uploads`                  |
+| `LYCHEE_IMAGE_VISIBILITY` | Visibility of directories and media files in `LYCHEE_UPLOADS`: `private` (no access for the world group), `public` (world-readable) or `world` (world-writable, a security risk). | `public` |
 | `APP_FORCE_HTTPS`    | Force HTTPS on all URLs                                                                | `false`                     |
 | `TRUSTED_PROXIES`    | Trusted proxy IP addresses                                                             | `null`                      |
-| `LOG_VIEWER_ENABLED` | Enable log viewer inside Lychee instead of through CLI.                                | `true`                      |
+| `LOG_VIEWER_ENABLED` | Enable log viewer inside Lychee instead of through CLI.                                | `false`                     |
 | `WHITE_LABEL_ENABLED` | Hide all Lychee branding from the UI. Requires a valid [SE licence](/docs/se/white-label/).  | `false`                     |
-| `KEYGEN_API_KEY`     | API token from [keygen.lycheeorg.dev](https://keygen.lycheeorg.dev). When set, an expired [SE licence](/docs/se/overview/) is automatically rotated on admin login, and the diagnostics page warns if the token itself is about to expire. | `null` |
+| `LOADING_INDICATOR_URL` | URL of an animation (GIF, WebP, APNG, SVG...) replacing the Lychee loading icon. A relative value resolves against the base path of the install, e.g. `dist/loading.gif`. Requires a valid [SE licence](/docs/se/overview/). | _empty_ |
+| `KEYGEN_API_KEY`     | API token from [keygen.lycheeorg.dev](https://keygen.lycheeorg.dev). When set, your personal [SE licence](/docs/se/overview/) key is renewed automatically on admin login once it has expired, and the diagnostics page warns if the token itself is about to expire. | `null` |
 
 ### `APP_URL` and `APP_DIR`
 
@@ -71,6 +73,7 @@ These options enable or disable entire features of Lychee. Most of them are adva
 | `LOG_404_ERRORS`                        | Log all 404 errors, useful to track broken links or attempted attacks. Set to `false` to avoid overly large logs. | `true`  |
 | `LEGACY_V4_REDIRECT`                    | Redirect legacy v4 links of the form `/#albumID/photoID` to the new URL scheme.                                  | `false` |
 | `S3_ENABLED`                            | Use an S3-compatible bucket instead of local storage for media. Also requires `AWS_ACCESS_KEY_ID` to be set, see [AWS](#aws). | `false` |
+| `X_ACCEL_REDIRECT_ENABLED`              | Hand protected files (`/image/...`, `/api/v3/Asset/...`, face photos) to the web server with an `X-Accel-Redirect` header instead of streaming them from PHP. The web server must map the internal location `/_lychee_files/` to the filesystem root (nginx: `location ^~ /_lychee_files/ { internal; alias /; }`). Not supported with Apache. The LycheeOrg Docker images are configured for it and set it to `true` when it is not set. | `false` |
 | `REQUIRE_CONTENT_TYPE_ENABLED`          | Require all API requests to set a `content-type` header. Disabling this allows using the API from the API documentation page. | `true`  |
 | `DISABLE_BASIC_AUTH`                    | Disable username/password login. Only API tokens, WebAuthn or OAuth can then be used to authenticate. Only enable this after setting up another login method. | `false` |
 | `DISABLE_WEBAUTHN`                      | Disable WebAuthn login.                                                                                          | `false` |
@@ -83,9 +86,12 @@ These options enable or disable entire features of Lychee. Most of them are adva
 | `UPDATE_CHECK_ENABLED`                  | Allow admins to check from the dashboard whether the installation is up to date.                                 | `true`  |
 | `USE_FOPEN_FOR_URL_IMPORTS`             | Use PHP's `fopen` instead of curl for URL imports. curl mitigates _Time of Check Time of Use_ (TOCTOU) issues but isn't available everywhere.  | `false` |
 | `USE_SYSTEM_TEMP_DIR`                   | Use PHP's system temp directory for chunked uploads. Set to `false` on shared hosting where it isn't readable/writable, to use `storage/tmp/uploads_parts` instead. | `true` |
-| `ENABLE_REQUEST_CACHING`                | Expose Redis-backed response caching settings (`cache_enabled`, `cache_ttl`, `cache_event_logging`) in the admin settings panel. | `false` |
+| `ENABLE_CACHING`                        | Expose Redis-backed response caching settings (`cache_enabled`, `cache_ttl`, `cache_event_logging`) in the admin settings panel. | `false` |
+| `CLIENT_CACHE_ENABLED`                  | When `false`, the front end reuses no stored API response (axios cache and browser HTTP cache) and always fetches from the server. Thumbnails stay cached. | `true` |
+| `DESCRIPTION_MAX_LENGTH`                | Maximum length of descriptions (albums, photos, user groups...). On MySQL/MariaDB, do not exceed 16000 characters. | `1000` |
 | `HIDE_LYCHEE_SE_CONFIG`                 | Hide Lychee SE options from the configuration screens, useful for recording demos.                               | `false` |
-| `V8_ENABLED`                            | Enable experimental, in-development v8 features. Not recommended outside of testing the next major version.      | `false` |
+| `V8_ENABLED`                            | Serve v8: the new front end and the v8 features (release candidate). It becomes `true` by default when version 8 is released, and is removed when version 7 is retired. See [Upgrading to version 8](/docs/administration/upgrade-v8/). | `false` |
+| `MCP_ENABLED`                           | v8 only, also requires `V8_ENABLED=true`. Serve a Model Context Protocol (MCP) server at `POST /mcp` for AI assistants (Claude Code, Cursor, VS Code...). Clients send a user's API token as `Authorization: Bearer <token>`; only admins and users granted the "use MCP" right can connect. | `false` |
 
 ### Database options
 
@@ -125,6 +131,7 @@ The configuration is exactly the same for both systems.
 |-----------------|------------------------------------------------------------------|
 | `DB_CONNECTION` | `sqlite`                                                       |
 | `DB_DATABASE`   | Path to the database file (default `database/database.sqlite`) |
+| `DB_BUSY_TIMEOUT` | Milliseconds to wait for the write lock instead of failing at once, as web requests and queue workers share the file (default `30000`) |
 
 #### PostgreSQL
 
@@ -166,6 +173,8 @@ To migrate from Lychee v3 you *must* use the same MySQL/MariaDB server as v3.
 ### Mailer options
 
 Mail is required if you want to use the [`new_photos_notification`](/docs/getting-started/settings/#new_photos_notification) setting, which emails users a weekly digest when new photos are added to albums shared with them.
+
+Mail is also required for magic link login (v8 only, requires Pro): set `MAIL_FROM_ADDRESS` and the mailer settings below, and set `APP_URL` to the public address of your gallery, as the mailed links are built from it. Because these mails contain sign-in links, magic link login only accepts `MAIL_DRIVER=log` when `APP_DEBUG=true`.
 
 Supported mailers are `smtp`, `ses`, `mailgun`, `postmark` or `sendmail`, which you can set using `MAIL_DRIVER`. There is also a `log` driver (see [Testing your configuration](#testing-your-configuration) below).
 
@@ -216,7 +225,7 @@ SES can be configured using AWS settings. See [AWS configuration](#aws).
 
 #### Testing your configuration
 
-Set `MAIL_DRIVER=log` to write outgoing emails to `storage/logs/laravel.log` instead of actually sending them. This lets you confirm that Lychee is attempting to send mail (and inspect its contents) without needing a fully working SMTP setup or risking spamming real users while you experiment with the other `MAIL_` options.
+Set `MAIL_DRIVER=log` to write outgoing emails to the daily log `storage/logs/daily-<date>.log` instead of actually sending them. This lets you confirm that Lychee is attempting to send mail (and inspect its contents) without needing a fully working SMTP setup or risking spamming real users while you experiment with the other `MAIL_` options.
 
 Once configured, you can trigger the notification job manually to test end-to-end instead of waiting for its weekly schedule:
 
@@ -230,7 +239,9 @@ Notification emails are only sent by [Laravel's task scheduler](https://laravel.
 
 ### Cache options
 
-Lychee can use various services as cache driver to store temporary data. The driver is set using `CACHE_DRIVER` and supports: `apc`, `array`, `file`, `memcached`, `redis` or `dynamodb`.
+Lychee can use various services as cache driver to store temporary data. The driver is set using `CACHE_STORE` (or `CACHE_DRIVER`, read when `CACHE_STORE` is unset) and supports: `apc`, `array`, `database`, `file` (default), `memcached`, `redis` or `dynamodb`.
+
+With a queue worker in a separate container ([Docker worker mode](/docs/getting-started/docker/#worker-mode-for-horizontal-scaling-recommended)), use `database` or `redis`: the `file` cache is not shared between containers.
 
 #### General options
 
@@ -238,6 +249,7 @@ Lychee can use various services as cache driver to store temporary data. The dri
 |----------------|--------------------------------------------------|
 | `CACHE_PREFIX` | Prefix of cache data keys in in-memory stores |
 | `CACHE_STORE`  | Alias for `CACHE_DRIVER`. If both are set, `CACHE_STORE` takes precedence. |
+| `CACHE_FILE_PATH` | Directory of the `file` cache (default `storage/framework/cache/data`) |
 
 #### Memcached
 
@@ -268,19 +280,29 @@ Also see [Redis](#redis).
 
 #### Database
 
-There are no config options, however, you need to run `php artisan cache:table` to use this option.
+There are no config options. The `cache` table is created by Lychee's own migrations.
 
 #### Log Viewer cache
 
 | Option                    | Description                                                                                   | Default |
 |---------------------------|---------------------------------------------------------------------------------------------------|---------|
-| `LOG_VIEWER_CACHE_DRIVER` | Cache driver used by the Log Viewer. If you use Redis as your main cache driver, it is strongly recommended to set this to `file` instead — should Redis crash, you would otherwise lose access to your logs. | `file`  |
-| `LOG_STDOUT`              | Also send logs to stdout, useful when running in a container and collecting logs from the container runtime. | `false` |
+| `LOG_VIEWER_CACHE_DRIVER` | Cache driver used by the Log Viewer. If you use Redis as your main cache driver, it is strongly recommended to set this to `file` instead — should Redis crash, you would otherwise lose access to your logs. | _same as `CACHE_STORE`_ |
 | `LOG_VIEWER_API_ONLY`     | Only expose the Log Viewer through its API, without the bundled UI.                          | `false` |
+
+### Queue options
+
+| Option             | Description                                                                                       | Default |
+|--------------------|---------------------------------------------------------------------------------------------------|---------|
+| `QUEUE_CONNECTION` | `sync` executes jobs (photo processing, imports, ...) immediately within the request. `database` or `redis` defer them to a queue worker, which must also process the `low` queue: `php artisan queue:work --queue=high,default,low`. With Docker, see [worker mode](/docs/getting-started/docker/#worker-mode-for-horizontal-scaling-recommended). | `sync` |
+| `QUEUE_NAMES`      | Comma-separated list of queues processed by the worker of the LycheeOrg Docker images. Keep `low` in the list: album statistics, covers and sizes are recomputed by jobs on that queue. The Diagnostics page warns when it is missing. | `high,default,low` |
 
 ### Services
 
 Lychee can interact with various third-party services. You can find config options for them here.
+
+:::tip[Docker secrets]
+With the official Docker image, the confidential values of these services (OAuth client secrets, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `MAILGUN_SECRET`, `POSTMARK_TOKEN`, `AI_VISION_FACE_API_KEY`, `AI_VISION_NSFW_API_KEY`) as well as `KEYGEN_API_KEY` can be read from a file: set `<VAR>_FILE` to the path of the file (e.g. `GITHUB_CLIENT_SECRET_FILE=/run/secrets/github_client_secret`) and leave `<VAR>` unset. See [Docker secrets](/docs/getting-started/docker/#docker-secrets).
+:::
 
 #### Redis
 
@@ -308,6 +330,7 @@ To use Redis, you need the [PhpRedis](https://github.com/phpredis/phpredis) PHP 
 | `AWS_URL`               | [S3] Overrides viewing URL, for use with CDNs and similar |
 | `AWS_BUCKET`            | [S3] The bucket to use                                    |
 | `AWS_ENDPOINT`          | [S3] The endpoint for uploads. `AWS_URL` defaults to this |
+| `AWS_ROOT`              | [S3] Folder inside the bucket under which the files are stored (default: bucket root) |
 | `AWS_IMAGE_VISIBILITY`  | [S3] Visibility of uploaded objects (`public` or `private`) | `public` |
 | `AWS_USE_PATH_STYLE_ENDPOINT` | [S3] Use path-style endpoint URLs, required by some S3-compatible providers (e.g. MinIO) | `false` |
 
@@ -351,10 +374,12 @@ Lychee can delegate login to a number of external OAuth/OpenID providers. Each p
 | Facebook     | `FACEBOOK_CLIENT_ID`, `FACEBOOK_CLIENT_SECRET`                                   | `FACEBOOK_REDIRECT_URI` defaults to `/auth/facebook/redirect`.                          |
 | GitHub       | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`                                       | `GITHUB_REDIRECT_URI` defaults to `/auth/github/redirect`.                              |
 | Google       | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`                                       | `GOOGLE_REDIRECT_URI` defaults to `/auth/google/redirect`.                              |
+| Kanidm       | `KANIDM_CLIENT_ID`, `KANIDM_CLIENT_SECRET`, `KANIDM_BASE_URL`                    | For self-hosted Kanidm instances. Also set `KANIDM_REDIRECT_URI` (e.g. `/auth/kanidm/redirect`). PKCE is used unless `KANIDM_ENABLE_PKCE=false`. |
 | Keycloak     | `KEYCLOAK_CLIENT_ID`, `KEYCLOAK_CLIENT_SECRET`, `KEYCLOAK_BASE_URL`, `KEYCLOAK_REALM` | For self-hosted Keycloak instances. Also set `KEYCLOAK_REDIRECT_URI`.                   |
 | Mastodon     | `MASTODON_DOMAIN`, `MASTODON_ID`, `MASTODON_SECRET`                              | `MASTODON_DOMAIN` is the URL of your Mastodon instance, e.g. `https://mastodon.social`. `MASTODON_REDIRECT_URI` defaults to `/auth/mastodon/redirect`. |
 | Microsoft    | `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET`                                 | `MICROSOFT_TENANT_ID` defaults to `common`. `MICROSOFT_REDIRECT_URI` defaults to `/auth/microsoft/redirect`. |
 | Nextcloud    | `NEXTCLOUD_CLIENT_ID`, `NEXTCLOUD_CLIENT_SECRET`, `NEXTCLOUD_BASE_URI`           | For self-hosted Nextcloud instances. Also set `NEXTCLOUD_REDIRECT_URI`.                 |
+| Pocket ID    | `POCKETID_CLIENT_ID`, `POCKETID_CLIENT_SECRET`, `POCKETID_BASE_URL`              | For self-hosted Pocket ID instances. `POCKETID_REDIRECT_URI` defaults to `/auth/pocketid/redirect`. PKCE is used unless `POCKETID_USE_PKCE=false`. |
 
 ### AI Vision (facial recognition & NSFW classification)
 
@@ -370,13 +395,23 @@ These options configure the connection to the external AI Vision microservices u
 | `AI_VISION_NSFW_URL`                          | URL of the external NSFW-classification service.                                 | _empty_ |
 | `AI_VISION_NSFW_API_KEY`                      | API key for the NSFW-classification service.                                     | _empty_ |
 
+The official [`docker-compose.yaml`](https://github.com/LycheeOrg/Lychee/blob/master/docker-compose.yaml) contains ready-to-use `lychee_facial_recognition` and `lychee_nsfw_classification` services for both.
+
+### Local reverse geo-decoding
+
+By default, Lychee sends reverse-geocoding requests to the public `nominatim.openstreetmap.org` server, throttled by `LOCATION_DECODING_REQUESTS_PER_SECOND`. With v8 enabled, you can use your own Nominatim-API-compatible endpoint instead, such as a self-hosted Nominatim instance or the [Lychee-Reverse-Geo-Coding](https://github.com/LycheeOrg/Lychee-Reverse-Geo-Coding) service (`lychee_geo_decoding` in the official `docker-compose.yaml`). Requests to it are not throttled.
+
+| Option                   | Description                                                                                          | Default |
+|--------------------------|------------------------------------------------------------------------------------------------------|---------|
+| `LOCAL_GEO_DECODING_URL` | URL of the Nominatim-API-compatible endpoint used instead of the public server. v8 only: ignored unless `V8_ENABLED=true`. | _empty_ |
+
 ### Payments
 
 Payment options gate the [webshop](/docs/webshop/) checkout (requires Pro). See [Payments](/docs/webshop/payments/) for the full setup guide for each provider.
 
 | Option                  | Description                                                                  | Default |
 |--------------------------|----------------------------------------------------------------------------------|---------|
-| `OMNIPAY_TEST_MODE`     | Use sandbox/test mode for payment gateways. Only set to `false` once you're ready to accept real payments. | `true` |
+| `OMNIPAY_TEST_MODE`     | Use sandbox/test mode for payment gateways: no real money is moved. Set it to `true` while setting up and testing, and back to `false` (or unset) once you're ready to accept real payments. | `false` |
 | `MOLLIE_API_KEY`        | Mollie API key.                                                              | _empty_ |
 | `MOLLIE_PROFILE_ID`     | Mollie profile ID.                                                           | _empty_ |
 | `PAYPAL_CLIENT_ID`      | PayPal client ID.                                                            | _empty_ |
@@ -397,7 +432,7 @@ Support for token based authentication used by API requests.
 
 ### Session and security options
 
-Sessions are stored in the same locations as [cache](#cache). You change the used driver using `SESSION_DRIVER`.
+Sessions are stored in the same locations as [cache](#cache-options). You change the used driver using `SESSION_DRIVER`.
 
 | Name                          | Description                                                                                        | Default |
 |---------------------------------|------------------------------------------------------------------------------------------------------|---------|
@@ -444,6 +479,23 @@ These config options are advanced config options. Do not change them unless you 
 | `SKIP_DIAGNOSTICS_CHECKS` | Comma-separated list of class names of diagnostics checks that should be skipped. | _empty_ |
 | `DB_LIST_FOREIGN_KEYS` | List foreign keys on the diagnostics page. Only takes effect when `APP_DEBUG` is also `true`. | `false` |
 
+### Tracing (OpenTelemetry)
+
+Tracing is optional and off by default. The Docker images tagged `-telemetry` (e.g. `latest-telemetry`, `edge-legacy-telemetry`) ship everything needed. On any other install, run `composer require open-telemetry/sdk open-telemetry/exporter-otlp` and install the `protobuf` PHP extension (strongly recommended).
+
+`OTEL_PHP_AUTOLOAD_ENABLED` is read before Lychee loads `.env`: set these variables in the PHP process environment instead (the `environment:` section of your `docker-compose.yaml`, `env[...]` in the PHP-FPM pool, or your web server configuration).
+
+| Option                        | Description                                                                 | Example                      |
+|-------------------------------|-----------------------------------------------------------------------------|------------------------------|
+| `OTEL_PHP_AUTOLOAD_ENABLED`   | Enable tracing.                                                             | `true`                       |
+| `OTEL_SERVICE_NAME`           | Service name attached to the traces.                                        | `lychee`                     |
+| `OTEL_TRACES_EXPORTER`        | Traces exporter.                                                            | `otlp`                       |
+| `OTEL_METRICS_EXPORTER`       | Metrics exporter.                                                           | `none`                       |
+| `OTEL_LOGS_EXPORTER`          | Logs exporter.                                                              | `none`                       |
+| `OTEL_EXPORTER_OTLP_PROTOCOL` | `http/protobuf` or `http/json`. `grpc` is not supported.                    | `http/protobuf`              |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | URL of your OTLP collector.                                                 | `http://otel-collector:4318` |
+| `OTEL_PROPAGATORS`            | Context propagators.                                                        | `baggage,tracecontext`       |
+
 ### Development options
 
 :::note
@@ -462,7 +514,6 @@ Of these, only `APP_DEBUG_LATENCY` is hard-gated by [`APP_ENV`](#environment-val
 | `DB_LOG_SQL_MIN_TIME` | Only log SQL statements whose execution time exceeds this many milliseconds. | `100` |
 | `XHPROF_ENABLED`     | Enable the XHProf profiler.                            | `false` |
 | `CLOCKWORK_ENABLE`   | Enable the [Clockwork](https://underground.works/clockwork/) debugging toolbar. | `false` |
-| `CLOCKWORK_DRIVER`   | Clockwork data collection driver.                      | `laravel` |
 | `CLOCKWORK_STORAGE_FILES_PATH` | Path used to store Clockwork's collected request data. | `storage/clockwork` |
 | `VITE_LOCAL_DEV`     | Enable local Vite development without running a separate dev server. | `false` |
 | `VITE_HTTP_PROXY_TARGET` | Target URL for the Vite HTTP proxy used for API calls during local frontend development. | _empty_ |

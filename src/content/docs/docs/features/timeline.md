@@ -9,14 +9,18 @@ The Timeline provides a chronological view of your photos, making it easy to bro
 
 ## Features
 
-- **Standalone page** — access the timeline as a dedicated page
-- **Direct date access** — jump to a specific date
+- **Standalone page** — access the timeline as a dedicated page (`timeline_page_enabled`; open to anonymous visitors only with `timeline_photos_public`)
+- **Direct date access** — jump to a specific date. In v8, a date scrubber on the right edge shows the dates covered, with a magnifying lens while you hover or drag it
+- **Order by date taken or upload date** — `timeline_photos_order` (`taken_at` by default, or `created_at`)
+- **Timeline inside albums** — photos and sub-albums of an album can be grouped under date headers (`timeline_photos_enabled`, `timeline_albums_enabled`)
+- **Album date scrubber** (v8) — albums sorted by date and holding only photos or only sub-albums get the same scrubber (`album_date_scrubber_enabled`, on by default, overridable per album); press `d` to show or hide it
 - **Access control** — respects album-level permissions
 
 ## Supporter Edition Features
 
 With the [Supporter Edition](/docs/se/overview/):
 
-- **Custom granularity** — choose the time grouping (day, week, month, year)
+- **Custom granularity** — choose the time grouping: year, month or day for albums (`timeline_albums_granularity`), and year, month, day or hour for photos (`timeline_photos_granularity`)
 - **Custom format** — customize the date display format
-- **Customizable timeline per album** — configure timeline settings on a per-album basis
+- **Customizable timeline per album** — choose a specific granularity for each album (without the Supporter Edition, an album can only use the default granularity or turn the timeline off)
+- **Scrubber lens** (v8) — tune the size and zoom of the scrubber's magnifying lens (`timeline_lens_*`)

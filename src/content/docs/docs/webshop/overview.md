@@ -27,8 +27,8 @@ The webshop pairs well with the [Watermarking](/docs/se/watermarking/) module �
 - **Shopping basket** — visitors select photos and sizes, then check out from a cart
 - **Payment integrations** — Mollie, PayPal, and offline payments
 - **Order management** — track pending and completed orders from the admin panel
-- **Auto-fulfillment** — when selling the _original_ size, Lychee automatically generates a download link upon payment
-- **Manual fulfillment** — for custom sizes or prints, set a download URL manually
+- **Auto-fulfillment** — when selling a digital size variant (_medium_, _medium2x_, or _original_), Lychee automatically generates a download link upon payment
+- **Manual fulfillment** — for full-resolution exports, custom pixel sizes, or prints, set a download URL (or a shipment tracking link) manually
 - **Download links** — shareable, one-click download links for customers
 
 ## Sections

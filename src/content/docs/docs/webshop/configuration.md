@@ -12,7 +12,7 @@ sidebar:
 
 1. Open the **Settings** panel in Lychee.
 2. Locate the **Webshop** section and enable it globally.
-3. Optionally enable **auto-fulfillment** — when turned on, orders for the _original_ size are automatically fulfilled with a download link once the payment is confirmed.
+3. **Auto-fulfillment** (`webshop_auto_fulfill_enabled`, on by default) automatically fulfills items sold as a digital size variant (_medium_, _medium2x_, or _original_) with a download link once the payment is confirmed. Turn it off if you prefer to fulfill every order yourself.
 
 ![Auto-fulfillment settings](/docs/img/webshop/admin-autofulfill-settings.png)
 
@@ -21,9 +21,9 @@ sidebar:
 Products (sizes and prices) are configured **per album**, not globally.
 
 1. Navigate to the album you want to sell photos from.
-2. Open the **album menu** (context menu).
-3. Select the webshop configuration option.
-4. Define the available sizes and their prices (e.g. _Digital Small — €5_, _Original — €15_).
+2. Open the album's settings (the album edit panel).
+3. Select the **Shop Management** tab.
+4. Define the available sizes and their prices (e.g. _Medium, personal license — €5_, _Original, commercial license — €15_). Each price combines a size (_medium_, _medium2x_, _original_, or _full_ — a full-resolution export you deliver yourself) with a license type (_personal_, _commercial_, or _extended_). You can also price print sizes and custom pixel sizes, picked from the catalogue an admin defines under **Size Catalogue**.
 
 ![Admin webshop configuration](/docs/img/webshop/admin-config.png)
 

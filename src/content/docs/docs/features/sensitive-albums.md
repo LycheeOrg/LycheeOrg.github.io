@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Any album can be flagged **sensitive**. This is a built-in feature — toggled directly in the album's settings. A sensitive album gets blurred in listings, can be gated behind a click-to-consent warning, and is excluded by default from smart albums, search, RSS, the timeline, the map, and Frame.
+Any album can be flagged **sensitive**. This is a built-in feature — toggled directly in the album's settings. A sensitive album gets blurred in listings, can be gated behind a click-to-consent warning, and is excluded by default from smart albums, tag and person albums, search, RSS, the timeline, the map, Frame, Flow, the landing page and the sitemap.
 
 ## Marking an album as sensitive
 
@@ -26,6 +26,8 @@ Any album can be flagged **sensitive**. This is a built-in feature — toggled d
 
 The warning overlay (when shown) requires a single click anywhere on it to dismiss; the album's contents are blurred/hidden behind it until then. Consent is only remembered for the current browser session — it isn't persisted, so the warning reappears on the next visit.
 
+Viewers can also show or hide sensitive albums in listings with the `h` key (see [Keyboard Shortcuts](/docs/usage/keyboard/)).
+
 Note that `nsfw_warning`/`nsfw_warning_admin` only gate the *click-through prompt*; turning both off does not unmark the album as sensitive — it's still blurred (if `nsfw_blur` is on) and still excluded from smart albums/search/etc. below, just without the interstitial.
 
 ## Excluded from smart albums, search, and more
@@ -40,5 +42,11 @@ By default, sensitive content is left out of most aggregate views across the gal
 | Timeline        | `hide_nsfw_in_timeline`            |
 | Map             | `hide_nsfw_in_map`                 |
 | Frame           | `hide_nsfw_in_frame`               |
+| Flow            | `hide_nsfw_in_flow` (when off, `flow_blur_nsfw_enabled` blurs them instead) |
+| Tag albums      | `hide_nsfw_in_tag_albums`          |
+| Tag listing     | `hide_nsfw_in_tag_listing`         |
+| Person albums (v8) | `hide_nsfw_in_person_albums`    |
+| Landing page    | `hide_nsfw_in_landing_page`        |
+| Sitemap         | `hide_nsfw_in_sitemap`             |
 
 See [Smart Albums](/docs/features/smart-albums/#per-user-behavior) for more on how this interacts with smart-album visibility specifically.

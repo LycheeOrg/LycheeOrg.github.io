@@ -20,7 +20,7 @@ User Groups let you share albums with a whole set of users at once, and update t
 ## Sharing with groups
 
 - When sharing an album, you can pick a group the same way you'd pick an individual user — the share-target search lists both users and groups together, with a distinct icon for groups.
-- A group share grants exactly the same set of permissions as an individual [user share](/docs/usage/sharing/): full-photo access, download, upload, edit, and delete, configured per group per album.
+- A group share grants exactly the same set of permissions as an individual [user share](/docs/usage/sharing/): full-photo access, download, upload, edit, move, delete, highlight, and cull (Pro), configured per group per album.
 - Every member of the group inherits the album's access through the group; there's no way to override the grant for a single member within that group's share.
 
 ## Use Cases

@@ -17,13 +17,14 @@ As of Version 7, the default Docker image uses **FrankenPHP with Laravel Octane*
 
 ### Available Tags
 
-The following tags are available:
+The following tags are available (the images are also published on Docker Hub as `lycheeorg/lychee`):
 
 * `latest`: Latest stable Lychee release using FrankenPHP
-* `v[NUMBER]`: Specific stable version (e.g., `v7.0.0`) using FrankenPHP
-* `edge`: Current development/bleeding edge builds using FrankenPHP
-* `legacy`: Latest release using nginx + PHP-FPM (deprecated)
-* `v[NUMBER]-legacy`: Specific stable version using nginx + PHP-FPM (deprecated)
+* `v[NUMBER]`: Specific stable version (e.g., `v7.13.1`) using FrankenPHP
+* `v[MAJOR]`: Latest stable release of a major version (e.g., `v7`) using FrankenPHP
+* `edge`: Current development/bleeding edge builds (`master` branch) using FrankenPHP
+* `latest-legacy`, `edge-legacy`, `v[NUMBER]-legacy`: Same as above, using nginx + PHP-FPM (deprecated)
+* `-telemetry` variants of all the above (e.g., `latest-telemetry`, `edge-legacy-telemetry`): with [OpenTelemetry tracing](/docs/getting-started/configuration/#tracing-opentelemetry) installed. Tracing stays off until `OTEL_PHP_AUTOLOAD_ENABLED=true` is set.
 
 **Recommendation:** Use `latest` or specific version tags for production deployments.
 
@@ -56,16 +57,18 @@ The current volume structure for Version 7 and later:
 ```yaml
 volumes:
   - ./lychee/uploads:/app/public/uploads           # Photo storage
-  - ./lychee/storage/app:/app/storage/app          # Application storage
+  - ./lychee/storage/app:/app/storage/app          # Optional: Application storage
   - ./lychee/logs:/app/storage/logs                # Log files
   - ./lychee/tmp:/app/storage/tmp                  # Temporary files
   - ./conf/user.css:/app/public/dist/user.css      # Optional: Custom CSS
   - ./conf/custom.js:/app/public/dist/custom.js    # Optional: Custom JavaScript
 ```
 
-### Legacy (nginx + PHP-FPM)
+The `-legacy` images (nginx + PHP-FPM) use the same paths.
 
-If using the legacy image:
+### Version 6 (no longer supported)
+
+The Version 6 image used the following volume structure. The Version 7 images refuse to start when they detect it (a `/conf/.env` file):
 
 ```yaml
 volumes:
@@ -104,17 +107,25 @@ environment:
   - APP_DEBUG=false                # Enable debug mode (development only)
   - APP_KEY=base64:YOUR_APP_KEY_HERE  # Application encryption key (generate with `php artisan key:generate --show` or use `openssl rand -base64 32`)
   - TIMEZONE=UTC                   # Server timezone
-  - LOG_CHANNEL=stack              # Logging channel
 ```
 
 ### Access Rights Configuration
 
 ```yaml
 environment:
-  - PUID=1000          # User ID for file permissions
-  - PGID=1000          # Group ID for file permissions
-  - PHP_TZ=UTC         # PHP timezone
+  - PUID=1000          # User ID for file permissions (33-65534, defaults to 33 = www-data)
+  - PGID=1000          # Group ID for file permissions (33-65534, defaults to 33 = www-data)
   #- RUN_AS_ROOT=yes    # Run PHP processes as root (yes/no), disabled by default for security
+  #- SKIP_PERMISSIONS_CHECKS=yes  # Skip the permission fix-up of the uploads folder at startup (slow on large galleries)
+```
+
+### Serving Protected Files (X-Accel-Redirect)
+
+Both images (FrankenPHP and `-legacy`) let the web server send protected files (secure image links, face photos...) after Lychee has authorized the request, instead of streaming them from PHP. The entrypoint sets `X_ACCEL_REDIRECT_ENABLED=true` when it is not set. To turn it off, set it in the container environment (`environment:` or `env_file:`), not in a `.env` file mounted at `/app/.env`:
+
+```yaml
+environment:
+  - X_ACCEL_REDIRECT_ENABLED=false
 ```
 
 ## Advanced Features
@@ -126,7 +137,7 @@ Version 7 introduces worker mode for processing background jobs independently. T
 #### Basic Setup (Without Workers)
 
 The basic single-service setup handles both web requests and background jobs.
-However, the requests are limited to 30s by default, which may not be sufficient for large uploads or processing.
+However, the requests are limited to 30s by default (`LYCHEE_MAX_EXECUTION_TIME`), which may not be sufficient for large uploads or processing.
 
 ```yaml
 services:
@@ -192,6 +203,13 @@ services:
 1. Set `QUEUE_CONNECTION=database` (or `redis`) in **both** API and worker services
 2. Set `LYCHEE_MODE=worker` in worker service only
 3. Ensure both services share the same database and volume mounts
+4. Set `CACHE_STORE=database` (or `redis`) for **both** services: the default `file` cache is not shared between containers, and the Diagnostics page warns about it
+
+The worker can be tuned with the following optional variables:
+- `QUEUE_NAMES`: queues processed by the worker, in order (default `high,default,low`). Keep `low` in the list: album statistics, covers and sizes are recomputed by jobs on that queue. Set it in `.env` so that the Diagnostics page of the web container can check it.
+- `WORKER_MAX_TIME`: seconds after which the worker process is restarted (default `3600`)
+
+Database migrations are only run by the web container; the worker waits for them to be applied before starting.
 
 #### Scaling Workers
 
@@ -225,6 +243,19 @@ lychee_worker_2:
   # ... rest of configuration
 ```
 
+### Additional Services in the Official Template
+
+Besides `lychee_api`, `lychee_worker` and `lychee_db` (MariaDB 11), the official `docker-compose.yaml` defines:
+
+* `lychee_facial_recognition`: the [facial recognition](/docs/features/facial-recognition/) service (`ghcr.io/lycheeorg/lychee-facial-recognition`), started by default. Its API key must match `AI_VISION_FACE_API_KEY`.
+* `lychee_nsfw_classification`: the [NSFW classification](/docs/se/nsfw-classification/) service (`ghcr.io/lycheeorg/lychee-nsfw-classification`), only started with `--profile nsfw`.
+* `lychee_geo_decoding`: a [local reverse geo-decoding](/docs/getting-started/configuration/#local-reverse-geo-decoding) service (`ghcr.io/lycheeorg/lychee-reverse-geo-coding`, v8 only), only started with `--profile geo-decoding`. Point Lychee to it with `LOCAL_GEO_DECODING_URL=http://lychee_geo_decoding:8080`.
+* `phpmyadmin`: only started with `--profile phpmyadmin`.
+
+```bash
+docker compose --profile nsfw --profile geo-decoding up -d
+```
+
 ### Docker Secrets
 
 For sensitive information, use Docker secrets instead of environment variables:
@@ -237,14 +268,12 @@ services:
       - DB_PASSWORD_FILE=/run/secrets/db_password
       - APP_KEY_FILE=/run/secrets/app_key
       # - REDIS_PASSWORD_FILE=/run/secrets/redis_password
-      # - MAIL_PASSWORD_FILE=/run/secrets/mail_password
-      - ADMIN_PASSWORD_FILE=/run/secrets/admin_password
+      # - GITHUB_CLIENT_SECRET_FILE=/run/secrets/github_client_secret
     secrets:
       - db_password
       - app_key
       # - redis_password
-      # - mail_password
-      - admin_password
+      # - github_client_secret
 
 secrets:
   app_key:
@@ -253,18 +282,21 @@ secrets:
     file: ./secrets/db_password.txt
   # redis_password:
   #   file: ./secrets/redis_password.txt
-  # mail_password:
-  #   file: ./secrets/mail_password.txt
-  admin_password:
-    file: ./secrets/admin_password.txt
+  # github_client_secret:
+  #   file: ./secrets/github_client_secret.txt
 ```
 
-Supported `_FILE` variables:
+Supported `_FILE` variables (set `<VAR>_FILE` and leave `<VAR>` unset):
 - `APP_KEY_FILE`
 - `DB_PASSWORD_FILE`
-<!-- - `REDIS_PASSWORD_FILE` -->
-<!-- - `MAIL_PASSWORD_FILE` -->
-- `ADMIN_PASSWORD_FILE`
+- `REDIS_PASSWORD_FILE`
+- `KEYGEN_API_KEY_FILE`
+- `AWS_ACCESS_KEY_ID_FILE`, `AWS_SECRET_ACCESS_KEY_FILE`
+- `MAILGUN_SECRET_FILE`, `POSTMARK_TOKEN_FILE`
+- `AI_VISION_FACE_API_KEY_FILE`, `AI_VISION_NSFW_API_KEY_FILE`
+- The OAuth client secrets: `AMAZON_SIGNIN_SECRET_FILE`, `APPLE_CLIENT_SECRET_FILE`, `AUTHELIA_CLIENT_SECRET_FILE`, `AUTHENTIK_CLIENT_SECRET_FILE`, `FACEBOOK_CLIENT_SECRET_FILE`, `GITHUB_CLIENT_SECRET_FILE`, `GOOGLE_CLIENT_SECRET_FILE`, `KANIDM_CLIENT_SECRET_FILE`, `KEYCLOAK_CLIENT_SECRET_FILE`, `MASTODON_SECRET_FILE`, `MICROSOFT_CLIENT_SECRET_FILE`, `NEXTCLOUD_CLIENT_SECRET_FILE`, `POCKETID_CLIENT_SECRET_FILE`
+
+`MAIL_PASSWORD` has no `_FILE` variant. The image also ships `/usr/local/bin/create-admin-user.sh`, which reads `ADMIN_USER` and `ADMIN_PASSWORD_FILE` (or `ADMIN_PASSWORD`), but the entrypoint does not run it: create the admin account on first visit instead.
 
 ## Configuration Management
 
@@ -281,7 +313,7 @@ docker-compose restart lychee
 Configuration values are applied in this order (highest to lowest priority):
 1. Environment variables passed via `docker-compose.yml` or `docker run`
 2. Values in mounted `.env` file
-3. Default values from `.env.example`
+3. Default values from Lychee's `config/*.php` files (`.env.example` is not read)
 
 **Note:** When restarting containers, environment variables from docker-compose will override values in the mounted `.env` file. Modify configuration in your docker-compose file rather than editing files inside the container.
 
@@ -291,7 +323,7 @@ Configuration values are applied in this order (highest to lowest priority):
 
 Version 7 introduces breaking changes to the Docker setup. **You must update your docker-compose configuration** when upgrading from v6 to v7. Simply changing the image tag will not work.
 
-See the detailed [upgrade documentation](/docs/administration/upgrade/#upgrading-lychee-docker-installations-from-v6-to-v7) for complete migration instructions, including:
+See the detailed [upgrade documentation](/docs/administration/upgrade/#major-changes-in-version-7) for complete migration instructions, including:
 - Volume mount changes
 - Service architecture updates
 - Environment variable changes
@@ -321,9 +353,9 @@ For routine updates:
    docker-compose up -d
    ```
 
-4. **Run migrations:**
+4. **Check the migrations:** the web container runs `php artisan migrate --force` at every start, so no manual step is needed. Check its logs if something went wrong:
    ```bash
-   docker exec lychee php artisan migrate
+   docker-compose logs lychee
    ```
 
 ## Troubleshooting

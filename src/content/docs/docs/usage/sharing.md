@@ -13,13 +13,18 @@ Make albums publicly accessible so anyone with the link can view them. Public al
 
 - Require a password for access
 - Allow or restrict downloads
-- Be listed on the public gallery page
+- Give access to the original, full-resolution photos
+- Be listed on the public gallery page, or be hidden so that only visitors with a direct link can open them
+- Allow anonymous uploads
+- (v8) Let visitors highlight photos, and, with culling enabled <span class="pro-tag">Pro</span>, pick, reject and colour-label them (for example a client choosing photos)
 
 ## User-Based Sharing
 
 Share albums with specific registered users on your Lychee instance:
 
-- Grant read-only or full access
+- Grant read access, plus any of: access to the original photos, download, upload, edit, move (also copy and merge), delete, and in v8, highlight, and pick/reject/colour labels (with culling enabled <span class="pro-tag">Pro</span>). In v7, move is granted together with edit.
+- Share with [user groups](/docs/se/user-groups/) as well as individual users <span class="se-tag">SE</span>
+- Propagate an album's permissions to all its sub-albums, or share several albums with several users at once (bulk share)
 - Cross-user sharing allows collaboration between users
 - Per-album access control ensures fine-grained permissions
 

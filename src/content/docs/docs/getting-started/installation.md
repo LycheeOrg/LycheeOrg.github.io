@@ -29,8 +29,14 @@ For a more complete setup with custom volumes, environment variables, and worker
 The minimal compose file sets up:
 
 - **Lychee** with FrankenPHP (the modern, high-performance runtime)
+- A **queue worker** processing uploads and other background jobs
 - **MariaDB** as the database
+- The **[facial recognition](/docs/features/facial-recognition/)** service
 - Persistent storage for your photos and database
+
+:::caution
+The minimal compose file contains a placeholder `APP_KEY`. Replace it with your own value (generate one with `openssl rand -base64 32` and prefix it with `base64:`) before using Lychee for real.
+:::
 
 ## Next Steps
 

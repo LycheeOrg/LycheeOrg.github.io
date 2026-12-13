@@ -38,14 +38,15 @@ While Lychee works on 32-bit systems, a **64-bit OS** is strongly recommended.
 
 ### From Source
 
-Building from source requires [Composer](https://getcomposer.org/) and [npm](https://nodejs.org/).
+Building from source requires [Composer](https://getcomposer.org/) and [npm](https://nodejs.org/) (Node.js 24 or later).
 
 ```bash
 git clone https://www.github.com/LycheeOrg/Lychee /var/www/html/Lychee
 cd /var/www/html/Lychee
 composer install --no-dev
-npm install
-npm run build
+npm ci
+npx vp build
+npx vp build --config vite.embed.config.ts
 ```
 
 ## Configuration
@@ -62,7 +63,7 @@ Required permissions:
 
 - All Lychee files must be **readable** by the web/PHP user.
 - `storage/` and `bootstrap/cache/` must be **writable** by the web/PHP user.
-- `public/uploads` and `public/sym` must be **writable** by the web/PHP user (and the CLI user if importing via CLI).
+- `public/uploads` must be **writable** by the web/PHP user (and the CLI user if importing via CLI).
 - `public/dist` must be **writable** if you want to customize CSS via the web frontend.
 
 For CLI imports, the recommended approach is to add all users to a shared group, set group ownership, enable group write, and set the `sgid` bit on directories so new files inherit the group.
@@ -160,6 +161,15 @@ server {
 
     error_log  /var/log/nginx/lychee.error.log;
     access_log /var/log/nginx/lychee.access.log;
+}
+```
+
+Optionally, nginx can send protected files (secure image links, face photos...) itself once Lychee has authorized the request, which frees the PHP worker right away. Add this location to the `server` block, then set `X_ACCEL_REDIRECT_ENABLED=true` in `.env` (see [Configuration](/docs/getting-started/configuration/#feature-flags)). nginx must be able to read Lychee's uploads. This is not supported with Apache.
+
+```nginx
+location ^~ /_lychee_files/ {
+    internal;
+    alias /;
 }
 ```
 

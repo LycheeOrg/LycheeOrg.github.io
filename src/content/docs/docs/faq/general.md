@@ -7,15 +7,18 @@ sidebar:
 
 ### Which browsers are supported?
 
-Lychee should work with any modern, standards-compliant web browser (note that having JavaScript enabled is a hard dependency). Lychee does take advantage of several HTML5 features, such as the `<video>` tag, responsive image sizing using `srcset`, or link data prefetching. In particular, Lychee supports the latest versions of Google Chrome, Apple's Safari, Mozilla Firefox, Opera, and Microsoft Internet Explorer.
+Lychee should work with any modern, standards-compliant web browser (note that having JavaScript enabled is a hard dependency). Lychee does take advantage of several HTML5 features, such as the `<video>` tag, responsive image sizing using `srcset`, or link data prefetching. In particular, Lychee supports the latest versions of Google Chrome, Apple's Safari, Mozilla Firefox, Opera, and Microsoft Edge. Internet Explorer is not supported.
 
 If you experience any issues with Lychee and wish to report it, make sure to specify the browser you're using and the version of it.
 
 ### Which file formats are supported?
 
-Lychee supports major image formats, and since version 3.2.1 some video formats as well. Specifically, `*.jpg`, `*.jpeg`, `*.png`, `*.gif`, `*.webp`, `*.ogv`, `*.mp4`, `*.mpg`, `*.webm`, `*.mov`, `*.m4v`, `*.avi` and `*.wmv` are accepted.
+Lychee supports major image formats, and since version 3.2.1 some video formats as well. Specifically, `*.jpg`, `*.jpeg`, `*.png`, `*.gif`, `*.webp`, `*.avif`, `*.heic`, `*.heif`, `*.jxl`, `*.ogv`, `*.mp4`, `*.mpg`, `*.webm`, `*.mov`, `*.m4v`, `*.avi` and `*.wmv` are accepted.
 
-If you're uploading video files, make sure to increase your upload limits in `php.ini`.  See the [Installation](/docs/getting-started/installation/) section for more information.
+When Imagick is available, RAW camera files (`*.nef`, `*.cr2`, `*.cr3`, `*.arw`, `*.dng`, `*.orf`, `*.rw2`, `*.raf`, `*.pef`, `*.srw`, `*.nrw`) and `*.psd` files are also accepted: Lychee converts them to JPEG and keeps the original file. PDF files are accepted as well.
+Other extensions can be allowed with the `raw_formats` setting; such files are stored but not processed.
+
+See the [Installation](/docs/getting-started/installation/) section for more information.
 
 ### How to mass import photos?
 
@@ -42,9 +45,9 @@ This will create an album `import` in which all the photos will be imported. You
 Note that `lychee:sync` has a few options:
 
 - `--album_id[=ALBUM_ID]`: Album ID to import to.
-- `--owner_id[=OWNER_ID]`: Owner ID of imported photos [default: "1"]
+- `--owner_id[=OWNER_ID]`: Owner ID of imported photos [default: ID of the first admin user]
 - `--resync_metadata[=RESYNC_METADATA]`: Re-sync metadata of existing files [default: "1"]
-- `--delete_imported[=DELETE_IMPORTED]`: Delete the original files [default: "1"]
+- `--delete_imported[=DELETE_IMPORTED]`: Delete the original files [default: "0"]
 - `--import_via_symlink[=IMPORT_VIA_SYMLINK]`: Import photos via symlink instead of copying the files [default: "0"]
 - `--skip_duplicates[=SKIP_DUPLICATES]`: Skip photos and albums if they already exist in the gallery [default: "0"]
 - `--delete_missing_photos[=DELETE_MISSING_PHOTOS]`: Delete photos in the album that are not present in the synced directory [default: "0"]
@@ -64,7 +67,9 @@ There is a discord associated with the project, feel free to join us there: http
 
 ### How can I set thumbnails for my albums?
 
-Thumbnails are selected automatically from the photos inside the album (and any subalbums) based on the photo sorting order specified in the [Settings](/docs/getting-started/settings/#sorting_photos_col). _Precedence is given to starred photos_. In practical terms, if only one photo inside an album is starred, that photo is guaranteed to be the top thumbnail.
+Thumbnails are selected automatically from the photos inside the album (and any subalbums) based on the photo sorting order specified in the [Settings](/docs/getting-started/settings/#sorting_photos_col). _Precedence is given to highlighted (formerly starred) photos_. In practical terms, if only one photo inside an album is highlighted, that photo is guaranteed to be the top thumbnail.
+
+You can also choose the cover yourself: right-click a photo and select _Set Album Cover_.
 
 ### Is it possible to create folders inside another folder? If so, how to do that?
 
@@ -72,29 +77,28 @@ Either press `n` (as **N**ew) or use the add menu.
 
 ![Screenshot](/docs/img/create-album.png)
 
-### What headers need to be used to authenticate with the custom `api_key` in the settings?
+### What headers need to be used to authenticate against the API from a script?
 
-In order to bypass the CSRF protection, you can set up the `api_key` setting to a secret value and send that value over in the `Authorization` header.  
-Note that `api_key` only disables the CSRF protection, you still need to authenticate to the server.
+The `api_key` setting no longer exists. Instead, create a personal API token from your profile page and send it in the `Authorization: Bearer <token>` header.
+A request carrying a token is authenticated as your user and skips the CSRF protection, so you do not need to log in first.
 
-In order to authenticate, use [Session::login](https://demo.lycheeorg.dev/docs/api) and pass the returned `lychee_session` cookie to all subsequent requests.
+See [API](/docs/administration/api/#authentication-and-csrf) for the details.
 
-The related code is available [here](https://github.com/LycheeOrg/Lychee/blob/master/app/Http/Middleware/VerifyCsrfToken.php#L55)
+The related code is available [here](https://github.com/LycheeOrg/Lychee/blob/master/app/Http/Middleware/VerifyCsrfToken.php)
 
 ### Can I use my existing folder structure?
 
 Not at this time. Lychee currently uses its own folder structure and database. Please upload or import all your photos to use them.
+However, `php artisan lychee:sync` (see above) recreates your folders as albums, and with `--import_via_symlink=1` the original files stay where they are.
 
 ### Can I upload videos?
 
-Yes, but you may need to change this property to a bigger value:
-```ini
-upload_max_filesize = 100M
-```
+Yes. Uploads are sent in chunks (setting `upload_chunk_size`; with the default `0 B` the chunk size is derived from PHP's `upload_max_filesize`, `post_max_size` and `memory_limit`), so large files do not require raising `upload_max_filesize`.
+Make sure your web server accepts request bodies of that chunk size (e.g. `client_max_body_size` in nginx).
 
 ### Is it possible to create multiple users?
 
-Yes. Just go to the `Users` menu.
+Yes. Just go to _Admin_ &rArr; _Users_.
 
 ### Does Lychee use ImageMagick?
 
@@ -106,11 +110,13 @@ Go to the advanced Settings menu and change the value of `site_title`.
 
 ### How to reset username and password?
 
-Via SSH, use the command `php artisan lychee:reset_admin`.
+Via SSH, use the command `php artisan lychee:update_user <username> <password>` to set a new password for an existing user.
+To create a new admin account instead, use `php artisan lychee:create_user <username> <password> --may-administrate`.
+The former `lychee:reset_admin` command is deprecated and no longer does anything.
 
 ### How to hide smart albums?
 
-Go into your _Settings_ then _More_, find `SA_enabled` in the _"Smart Albums"_ section and set it to `0`.
+Go into your _Settings_, open the _"Smart Albums"_ section and disable the smart albums you do not want (`enable_unsorted`, `enable_highlighted`, `enable_recent`, `enable_on_this_day`, `enable_untagged`, ...). See [Smart Albums](/docs/features/smart-albums/) for the full list.
 
 ### How to disable the 'zoom' animation while browsing pictures?
 
@@ -193,24 +199,22 @@ For example, let's assume you want use Google's Nunito font. Then the CSS has to
 }
 ```
 
-You also have to change the CSP (Content Security Policy) to allow loading fonts from the external server. Therefore, add the following to the `csp` array in `config/secure-headers.php` (for example, below the `sandbox` line, one of the last lines in this file):
+You also have to change the CSP (Content Security Policy) to allow loading fonts from the external server.
+For the font files, set the following in your `.env`:
+
+```ini
+SECURITY_HEADER_CSP_FONT_SRC=https://fonts.gstatic.com
+```
+
+The stylesheet has no such variable: edit the existing `style-src` entry of the `csp` array in `config/secure-headers.php` so that it reads:
 
 ```php
 		'style-src' => [
+			'self' => true,
+			'unsafe-inline' => true, // We need this one due to direct styles (not just style classes) applied by JavaScript
 			'allow' => [
 				'https://fonts.googleapis.com',
 			],
-			'nonces' => [],
-			'self' => true,
-			'unsafe-inline' => true,
-			'report-sample' => true,
-			'add-generated-nonce' => false,
-		],
-		'font-src' => [
-			'allow' => [
-				'https://fonts.gstatic.com',
-			],
-			'self' => true,
 		],
 ```
 
@@ -218,7 +222,7 @@ Change the URLs `https://fonts.googleapis.com` and `https://fonts.gstatic.com` t
 
 ### How to add custom scripts?
 
-Edit the `custom.js` file in `/path/to/lychee/public/dist/` or use the _"Personalize JS"_ area in _Settings_.
+Edit the `custom.js` file in `/path/to/lychee/public/dist/` or use the _"Custom CSS & Js"_ section in _Settings_.
 
 ### How is the upload folder protected?
 
@@ -233,7 +237,7 @@ You can edit your `.env` and modify the `SESSION_LIFETIME=120` part (in minutes)
 
 ### How can I see the correct client IP address when running Lychee behind Cloudflare?
 
-Please see [https://github.com/monicahq/laravel-cloudflare](https://github.com/monicahq/laravel-cloudflare). The Lychee file that needs changing can be found [here](https://github.com/LycheeOrg/Lychee/blob/master/config/trustedproxy.php).
+Set `TRUSTED_PROXIES` in your `.env` to the IP ranges of Cloudflare (comma separated), or to `*` to trust any proxy in front of Lychee. The value is read by [config/trustedproxy.php](https://github.com/LycheeOrg/Lychee/blob/master/config/trustedproxy.php).
 
 ### Can I set up Lychee to watch a folder for new images and automatically add them to albums?
 

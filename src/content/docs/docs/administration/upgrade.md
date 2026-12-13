@@ -2,8 +2,12 @@
 title: "Upgrading to version 7"
 description: "Migration guides for upgrading between major Lychee versions."
 sidebar:
-  order: 2
+  order: 3
 ---
+
+:::tip[Already on version 7?]
+See [Upgrading to version 8](/docs/administration/upgrade-v8/) to switch to the new interface.
+:::
 
 :::note
 **Critical Breaking Changes**: Version 7 introduces significant architectural changes to the Docker setup. **You must update your docker-compose configuration** when upgrading from v6 to v7. Simply changing the image tag will not work.
@@ -14,7 +18,7 @@ sidebar:
 
 Version 7 marks a fundamental shift in Lychee's Docker architecture:
 
-1. **FrankenPHP replaces nginx + PHP-FPM**: The application now runs on FrankenPHP with Laravel Octane for dramatically improved performance
+1. **FrankenPHP replaces nginx + PHP-FPM**: The application now runs on FrankenPHP with Laravel Octane for dramatically improved performance (since 7.1.0, `-legacy` image tags with nginx + PHP-FPM are also published, see [Docker](/docs/getting-started/docker/))
 2. **Simplified volume mounts**: Individual directory mounts have been consolidated into cleaner volume structures
 3. **Optional worker service**: Background job processing can now be scaled independently
 4. **New environment variables**: Worker mode configuration requires specific settings
@@ -71,7 +75,7 @@ For basic installations without background workers:
 ```yaml
 services:
   lychee_api:
-    image: ghcr.io/lycheeorg/lychee:edge
+    image: ghcr.io/lycheeorg/lychee:latest
     container_name: lychee
     ports:
       - "${APP_PORT:-8000}:8000"
@@ -100,7 +104,7 @@ For better performance with background job processing:
 ```yaml
 services:
   lychee_api:
-    image: ghcr.io/lycheeorg/lychee:edge
+    image: ghcr.io/lycheeorg/lychee:latest
     container_name: lychee
     ports:
       - "${APP_PORT:-8000}:8000"
@@ -119,7 +123,7 @@ services:
       - lychee
 
   lychee_worker:
-    image: ghcr.io/lycheeorg/lychee:edge
+    image: ghcr.io/lycheeorg/lychee:latest
     container_name: lychee_worker
     volumes:
       - ./lychee/uploads:/app/public/uploads
@@ -161,7 +165,7 @@ You can run multiple worker instances for parallel processing:
 
 ```yaml
 lychee_worker:
-  image: ghcr.io/lycheeorg/lychee:edge
+  image: ghcr.io/lycheeorg/lychee:latest
   deploy:
     replicas: 3  # Run 3 worker instances
   # ... rest of configuration
@@ -171,14 +175,14 @@ Or manually with different container names:
 
 ```yaml
 lychee_worker_1:
-  image: ghcr.io/lycheeorg/lychee:edge
+  image: ghcr.io/lycheeorg/lychee:latest
   container_name: lychee_worker_1
   environment:
     - LYCHEE_MODE=worker
     # ... rest of configuration
 
 lychee_worker_2:
-  image: ghcr.io/lycheeorg/lychee:edge
+  image: ghcr.io/lycheeorg/lychee:latest
   container_name: lychee_worker_2
   environment:
     - LYCHEE_MODE=worker
@@ -250,7 +254,7 @@ docker exec -it lychee php artisan lychee:recompute-album-sizes
 docker exec -it lychee php artisan lychee:recompute-album-stats
 ```
 
-or by logging into the web interface and going to Settings &rArr; Maintenance &rArr; Album Precomputed Fields.
+or by logging into the web interface and going to Admin &rArr; Maintenance &rArr; Album Precomputed Fields.
 
 
 ### Troubleshooting
@@ -271,7 +275,7 @@ or by logging into the web interface and going to Settings &rArr; Maintenance &r
 
 **Performance issues**
 - Consider adding worker services for background processing
-- Check FrankenPHP is running (should see FrankenPHP in logs, not nginx)
+- Check FrankenPHP is running (should see FrankenPHP in logs, not nginx, unless you use a `-legacy` image)
 - Verify `QUEUE_CONNECTION` is set for async job processing
 
 **Database connection errors**
@@ -500,7 +504,7 @@ sudo systemctl restart nginx
 1. Access Lychee at `http://your-domain.com` (or `http://your-domain.com:8000` if not using reverse proxy)
 2. Log in with your existing credentials
 3. Verify your photos and albums are displayed correctly
-4. Check Settings &rArr; Diagnostics to ensure everything is working
+4. Check Admin &rArr; Diagnostics to ensure everything is working
 
 #### 11. **Optional: Add Worker Service**
 
@@ -603,9 +607,11 @@ Install Lychee files by either uploading the content of the released zip or clon
 ```bash
 git clone https://github.com/LycheeOrg/Lychee Lychee
 ```
+When cloning, you also need to install the dependencies and build the front-end, see [From Source](/docs/getting-started/manual-installation/#from-source).
 
 Move the pictures from the version 3 to the newly created installation:
 ```bash
+mkdir -p Lychee/public/uploads/big
 mv Lychee-v3/uploads/big/* Lychee/public/uploads/big/
 mv Lychee-v3/uploads/medium/* Lychee/public/uploads/medium/
 mv Lychee-v3/uploads/small/* Lychee/public/uploads/small/
