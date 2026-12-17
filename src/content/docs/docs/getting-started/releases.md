@@ -11,6 +11,111 @@ sidebar:
 
 ## Version 7
 
+### v7.13.2 - (v8.0.0-rc3)
+
+Released on Dec 17, 2026
+
+#### X-Accel, sitemap and security hardening
+
+This is a big one! This release is packed with all sorts of improvements in the direction of the version 8.
+However that does not means that we are neglecting the version 7. We added X-Accel file offloading, a sitemap of guest-browsable albums, configurable description length and improvements to importing from the server.
+Furthermore, share and edit rights are now separate from upload rights, and deleting photos goes through a trash that is emptied in the background, so very large albums no longer time out.
+
+We would also like to extends our thanks to @TomasVotruba, the creator of Rector, a software which improves the quality of PHP code by applying automated refactorings rules. While the quality of Lychee is already high, his support will help us to maintain it systematically.
+
+Finally, welcome to new languages: Indonesian and Ukrainian!
+
+* `new` #4989 : Import from server improvements by @ildyria.
+* `new` #4999 : sitemap - serve a Google sitemap of guest-browsable albums by @ildyria.
+* `new` #5013 : users - separate share and edit rights from upload rights by @ildyria.
+* `new` #5014 : Make description limit configurable by @ildyria.
+* `new` #5017 : v8 - use video.js + fix interaction + fix full screen by @ildyria.
+* `new` #5051 : lang - add Indonesian (id) translation by @alfa-reza.
+* `new` #5018 : Delete photos via trash purged in the background by @ildyria.
+* `new` #5059 : v8 - album QR button in the hero row and photo share button by @ildyria.
+* `new` #5060 : v8 - blurred tile placeholders loaded ahead of the album tiles by @ildyria.
+* `new` #5048 : mcp - add MCP server at /mcp for AI assistants by @ildyria.
+* `new` #5065 : v8 - right-click menu on the open photo by @ildyria.
+* `new` #5068 : image - harden original paths for viewers without full-photo access by @ildyria.
+* `new` #5069 : v8 - pale the placeholder icons in light mode as v7 does by @ildyria.
+* `new` #5072 : v8 - highlight the active settings section in primary by @ildyria.
+* `new` #5067 : resize - auto-resize originals by @ildyria.
+* `new` #5070 : Add x-accel file offload by @ildyria.
+* `new` #5073 : moderation - warn that deleting a photo removes it from all albums by @ildyria.
+* `new` #5075 : people - toggle the v8 face overlay with Shift+F by @ildyria.
+* `new` #5074 : people - birthdate and age per person by @ildyria.
+* `new` #5077 : auth - v8 Pro sign-in by magic link by @ildyria.
+* `new` #5078 : v8 - add album photo culling by @ildyria.
+* `new` #5133 : Add Ukrainian (uk) language by @defusioner.
+* `fix` #5005 : upload - reject duplicates of guest uploads instead of linking them by @ildyria.
+* `fix` #5004 : v8 - add close button to left menu on narrow screens by @ildyria.
+* `fix` #5012 : album - make Open gallery scroll to the photos in v8 by @ildyria.
+* `fix` #5015 : headers - trim security headers so API responses fit the default buffer by @ildyria.
+* `fix` #4997 : Improve album delete timeout with large number of photos by @ildyria.
+* `fix` #5020 : Shop - mount Mollie card fields on v8 without PrimeVue tokens by @ildyria.
+* `fix` #5019 : Shop - allow-list additional_data keys passed to Omnipay purchase by @TheBullRing.
+* `fix` #5032 : Sstatisticis-v8, Fix missing computations of per album statistics on v8 by @ildyria.
+* `fix` #5024 : Rate limit migrate route and album password unlock by @TheBullRing.
+* `fix` #5053 : Harden user creation by @ildyria.
+* `fix` #5022 : bound downloads, decoded image size and face crops by @TheBullRing.
+* `fix` #5023 : harden imagick input, zip names, markdown, error pages and admin password handling by @TheBullRing.
+* `fix` #5057 : require album access when adding items to the basket by @ildyria.
+* `fix` #5058 : authorize the renamer preview on the selection it reads by @ildyria.
+* `fix` #5056 : close authorization gaps in face batch and person photos by @ildyria.
+* `fix` #5061 : jobs - wait for the geodecoding rate limit instead of releasing  by @ildyria.
+* `fix` #5063 : v8 - place virtualized masonry tiles at their layout position by @ildyria.
+* `fix` #5064 : v8 - add missing tooltips to album hero buttons by @ildyria.
+* `fix` #5021 : make delete, merge, cache, checkout and rating flows atomic by @TheBullRing.
+* `fix` #5071 : v8 - keep the photo view light in light mode by @ildyria.
+* `fix` #5076 : diagnostics - count only images in size variant checks by @ildyria.
+* `fix` #5096 : ssrf - reject Teredo, ISATAP and non-global IPv4 ranges by @ildyria.
+* `fix` #5113 : v8 - strip f/ prefix from apertures in photo details by @ildyria.
+* `fix` #5117 : lychee:extract_xmp_data backfill command by @ildyria.
+* `fix` #5123 : v8 - side album list was not closable on mobile by @ildyria.
+* `klo` #5027 : Speed up tests by @ildyria.
+* `klo` #5088 : Add inferred return and param types by @TomasVotruba.
+* `klo` #5094 : Use more specific PHPUnit assertions by @TomasVotruba.
+* `klo` #5092 : Add return types to private methods by @TomasVotruba.
+* `klo` #5090 : Enable PHP sets up to PHP 8.0 by @TomasVotruba.
+* `klo` #5093 : Remove tags that repeat native types by @TomasVotruba.
+* `klo` #5091 : Add return types to closures and arrow functions by @TomasVotruba.
+* `klo` #5097 : Register rules applied in recent pull-requests by @TomasVotruba.
+* `klo` #5099 : Add types to class constants by @TomasVotruba.
+* `klo` #5102 : Remove useless docblocks by @TomasVotruba.
+* `klo` #5098 : Make private properties readonly by @TomasVotruba.
+* `klo` #5101 : Use arrow functions, ??=, first-class callables and other newer syntax by @TomasVotruba.
+* `klo` #5100 : Remove useless casts, assigns and default arguments by @TomasVotruba.
+* `klo` #5104 : Make classes readonly when all their properties are readonly by @TomasVotruba.
+* `klo` #5103 : Add declare(strict_types=1) where it is safe by @TomasVotruba.
+* `klo` #5108 : Remove else after return and return early by @TomasVotruba.
+* `klo` #5109 : Simplify boolean conditions by @TomasVotruba.
+* `klo` #5110 : Add explicit null returns and return types by @TomasVotruba.
+* `klo` #5111 : Clean up readonly properties and class name strings by @TomasVotruba.
+* `klo` #5112 : Register code-quality rules in rector.php by @TomasVotruba.
+* `klo` #5126 : Use absolute paths in require_once of migrations by @TomasVotruba.
+* `klo` #5124 : Add declare(strict_types=1) to database files where it is safe by @TomasVotruba.
+* `klo` #5129 : Make protected properties private in final classes by @TomasVotruba.
+* `klo` #5125 : Make private properties in migrations readonly by @TomasVotruba.
+* `klo` #5127 : Use double quotes instead of escaped single quotes by @TomasVotruba.
+* `klo` #5128 : Make ApplyXmpMapping and TitleSplitResult readonly by @TomasVotruba.
+* `klo` #5130 : Turn negated && conditions into positive || by @TomasVotruba.
+* `klo` #5134 : Rector - Support promoted properties and parameters by @ildyria.
+* `klo` #5131 : Add missing types and clean up small leftovers by @TomasVotruba.
+* `klo` #5140 : Put promoted constructor properties on their own lines by @TomasVotruba.
+* `klo` #5141 : Use self inside of the class itself by @TomasVotruba.
+* `klo` #5142 : Use explicit braces for variables in strings by @TomasVotruba.
+* `klo` #5143 : Make setUp() and tearDown() protected by @TomasVotruba.
+* `klo` #5138 : Add variable name to inline @var and remove descriptions that repeat the name by @TomasVotruba.
+
+Additionally, we would like to thank @dersefurkan, @TheBullRing, @RahilSahu for reporting the few vulnerability and thus making Lychee more secure.
+
+#### New Contributors
+
+* @zyl71 made their first contribution in https://github.com/LycheeOrg/Lychee/pull/5002
+* @alfa-reza made their first contribution in https://github.com/LycheeOrg/Lychee/pull/5051
+* @TomasVotruba made their first contribution in https://github.com/LycheeOrg/Lychee/pull/5088
+* @defusioner made their first contribution in https://github.com/LycheeOrg/Lychee/pull/5133
+
 ### v7.13.1 - (v8.0.0-rc2)
 
 Released on Nov 20, 2026

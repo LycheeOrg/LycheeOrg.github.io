@@ -8,6 +8,7 @@ export interface Release {
 
 // Release data extracted from releases.md
 export const releases: Release[] = [
+  { version: 'v7.13.2', date: 'Dec 17, 2026', title: '', type: 'security', highlights: ['Import from server improvements', 'Google sitemap of guest-browsable albums', 'Separate share and edit rights from upload rights', 'Make description limit configurable'] },
   { version: 'v7.13.1', date: 'Nov 20, 2026', title: 'Minor fixes and improvements', type: 'enhancement', highlights: ['Search header fix on mobile', 'S3 loading fix', 'Async upload status query'] },
   { version: 'v7.13.0', date: 'Nov 9, 2026', title: 'Version 8 release candidate', type: 'enhancement', highlights: ['Version 8 opt-in preview', 'Struct-of-Arrays & virtual scrolling', 'Album tile size and gap configuration', 'Inline feedback for throttled login password', 'SSRF hardening'] },
   { version: 'v7.12.1', date: 'Nov 3, 2026', title: 'Fixes', type: 'bugfix', highlights: ['On this day index', 'client side caching', 'improved support of live photos'] },
