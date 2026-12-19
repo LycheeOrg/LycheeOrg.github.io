@@ -73,7 +73,7 @@ By default, photos in [sensitive albums](/docs/features/sensitive-albums/) (mark
 Unlike the built-in ones above, these are albums you explicitly create, with your own title and (optionally) a chosen cover photo — they just don't have photos manually assigned to them. Instead, you pick a set of tags or people and a match mode:
 
 - **Tag Albums** — automatically include every photo carrying one or more chosen tags, matched with AND/OR logic. See [Tagging](/docs/features/tagging/).
-- **Person Albums** — automatically include every photo containing one or more chosen people, matched with AND/OR logic. See [Facial Recognition](/docs/features/facial-recognition/#people-and-person-albums).
+- **Person Albums** — automatically include every photo containing one or more chosen people, matched with AND/OR logic. See [Facial Recognition](/docs/features/facial-recognition/#person-albums).
 
 Like the built-in albums, both re-evaluate live — tag or re-tag a photo (or re-run face detection) and matching tag/person albums update immediately. Expert settings `TA_override_visibility` and `PA_override_visibility` mirror `SA_override_visibility` above for tag albums and person albums.
 

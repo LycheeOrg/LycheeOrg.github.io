@@ -390,8 +390,8 @@ These options configure the connection to the external AI Vision microservices u
 | `AI_VISION_ENABLED`                           | Enable AI Vision features (facial recognition, person management, photo clustering). | `true`  |
 | `AI_VISION_FACE_URL`                          | URL of the external facial-recognition service.                                  | _empty_ |
 | `AI_VISION_FACE_API_KEY`                      | API key for the facial-recognition service.                                      | _empty_ |
-| `AI_VISION_FACE_RESCAN_IOU_THRESHOLD`         | Intersection-over-union threshold used to decide whether a detected face needs rescanning. | `0.3` |
-| `AI_VISION_FACE_STUCK_SCAN_THRESHOLD_MINUTES` | Minutes after which a face-scan job that hasn't progressed is considered stuck.   | `720`   |
+| `AI_VISION_FACE_RESCAN_IOU_THRESHOLD`         | When a photo is scanned again, a new face that overlaps an old one by more than this (intersection over union) keeps the old face's person. | `0.3` |
+| `AI_VISION_FACE_STUCK_SCAN_THRESHOLD_MINUTES` | Minutes after which a face-scan job that hasn't progressed is considered stuck (Reset Face Scan Status currently always uses 720). | `720`   |
 | `AI_VISION_NSFW_URL`                          | URL of the external NSFW-classification service.                                 | _empty_ |
 | `AI_VISION_NSFW_API_KEY`                      | API key for the NSFW-classification service.                                     | _empty_ |
 
