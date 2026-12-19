@@ -7,14 +7,18 @@ sidebar:
 
 The Map module displays your geotagged photos on an interactive map, showing where your photos were taken.
 
+<a href="/docs/img/features/map.webp" title="Open the full-size screenshot"><img src="/docs/img/features/map.webp" alt="The map of an album: its photos placed across Europe." width="1440" height="810" loading="lazy" /></a>
+
 ## Features
 
 - Interactive map with photo markers
 - Cluster markers for areas with many photos
 - Click markers to preview photos
 - Map of the whole gallery, or of a single album (optionally including its sub-albums, `map_include_subalbums`)
-- GPX tracks attached to an album are drawn on the album's map. v8 supports several tracks per album, managed in the **Tracks** tab of the album settings and shown with a legend; v7 has one track per album (**Upload track** in the album's **+** menu)
-- **Map header** (v8) — an album can use a map of its geotagged photos and tracks as its header (**Use map header** in the album settings)
+- GPX tracks attached to an album are drawn on the album's map. An album can have several tracks, added in the **Tracks** section of the album settings and shown with a legend
+- **Map header** — an album can use a map of its geotagged photos and tracks as its header (**Use map header** in the album settings)
+
+<a href="/docs/img/features/map-header.webp" title="Open the full-size screenshot"><img src="/docs/img/features/map-header.webp" alt="An album whose header is a map of its photos." width="1440" height="420" loading="lazy" /></a>
 
 ## Requirements
 
