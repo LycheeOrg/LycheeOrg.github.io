@@ -2,7 +2,7 @@
 title: Watermarking
 description: Apply a custom watermark image to uploaded and existing photos.
 sidebar:
-  order: 7
+  order: 8
   badge:
     text: SE
     variant: tip

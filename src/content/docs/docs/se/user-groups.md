@@ -2,7 +2,7 @@
 title: User Groups
 description: Share albums with a whole group of users at once, and let group admins manage its members.
 sidebar:
-  order: 11
+  order: 12
   badge:
     text: SE
     variant: tip

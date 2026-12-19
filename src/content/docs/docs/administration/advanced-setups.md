@@ -2,7 +2,7 @@
 title: "Advanced Setups"
 description: "Advanced deployment scenarios including S3, subpath hosting, and third-party distributions."
 sidebar:
-  order: 4
+  order: 6
 ---
 
 In this page we describe additional ways to install and potentially to develop on Lychee.

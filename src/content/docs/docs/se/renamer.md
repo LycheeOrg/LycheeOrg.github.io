@@ -2,7 +2,7 @@
 title: Renaming Rules
 description: Turn camera file names into readable titles with Lychee SE renaming rules, at upload or on photos and albums already in your library.
 sidebar:
-  order: 9
+  order: 10
   badge:
     text: SE
     variant: tip

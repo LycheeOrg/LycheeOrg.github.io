@@ -2,7 +2,7 @@
 title: "Honeypot & Fail2Ban"
 description: "Set up honeypot security and Fail2Ban integration for Lychee."
 sidebar:
-  order: 6
+  order: 8
 ---
 
 If you have had a look at your logs, you will notice that you get quite a few requests to pages that do not exists such as 

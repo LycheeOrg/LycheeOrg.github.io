@@ -2,7 +2,7 @@
 title: Comments
 description: Comments on albums and photos in Lychee Pro, from signed-in users and, if you allow it, visitors.
 sidebar:
-  order: 4
+  order: 5
   badge:
     text: Pro
     variant: caution

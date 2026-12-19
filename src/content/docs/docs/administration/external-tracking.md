@@ -2,7 +2,7 @@
 title: "External Tracking"
 description: "Integrate Matomo, Google Analytics, Umami, and other analytics tools with Lychee."
 sidebar:
-  order: 5
+  order: 7
 ---
 
 This guide will help you to set up Matomo, Google Analytics or other analytics tools with Lychee.

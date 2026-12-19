@@ -2,7 +2,7 @@
 title: Culling
 description: Pick, reject and colour-label photos in Lychee Pro, on your own or with your clients.
 sidebar:
-  order: 3
+  order: 4
   badge:
     text: Pro
     variant: caution

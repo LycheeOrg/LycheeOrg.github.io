@@ -2,7 +2,7 @@
 title: Contact Form
 description: Let visitors write to you from your Lychee with the contact form of Lychee SE, and read their messages in Lychee.
 sidebar:
-  order: 12
+  order: 13
   badge:
     text: SE
     variant: tip

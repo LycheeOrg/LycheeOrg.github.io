@@ -1,44 +1,14 @@
 ---
-title: Insights & Statistics
-description: The Insights page, the statistics of an album, and view, download and share counts in Lychee SE.
+title: Statistics & Metrics
+description: The statistics of an album, and how often albums and photos are viewed, downloaded and shared, in Lychee SE.
 sidebar:
-  order: 2
+  order: 3
   badge:
     text: SE
     variant: tip
 ---
 
-Lychee SE tells you two kinds of things: what your library is made of (**Insights** and the **album statistics**), and how people use it (**view, download and share counts**, and a live feed).
-
-## Insights
-
-Open **Insights** in the left menu (signed-in users).
-
-<a href="/docs/img/se/insights.webp" title="Open the full-size screenshot"><img src="/docs/img/se/insights.webp" alt="The Insights page: the My library, All albums and Library selectors at the top, the Your media section (185 photos, 7 highlighted, 16 albums, 1 not in an album), and the Storage section with a sunburst diagram of the space per album." width="1440" height="810" loading="lazy" /></a>
-
-The selectors at the top choose what is counted:
-
-- **Library of** (admins): **My library**, **Whole instance**, or the library of any user;
-- the album: **All albums**, or one album with its sub-albums (yours; admins can pick any album);
-- the period: the whole **Library**, one **Year**, or a **Range** of dates (**From**, **To**). Periods follow the date each photo was taken.
-
-The page then shows, from top to bottom:
-
-| Section | What it shows |
-|---|---|
-| **Your media** | Photos and videos, highlighted photos, albums, photos in no album |
-| **Storage** | Space used by originals, per photo and per video; per size variant and per album, with a **Sunburst** or **Treemap** diagram (for the whole library period) |
-| **People** | Photos with people, people and faces, when [facial recognition](/docs/features/facial-recognition/) is on |
-| **Places** | How many photos have a location, and where |
-| **Time span** | First and last capture, busiest day, longest break, longest daily and weekly streaks |
-| **Timeline** | Notable moments: first and last captures, first photo with each camera, milestones, records, breaks and streaks |
-| **Calendar** | A heatmap of photos per day, or per week |
-| **Rhythm** | The hours of a typical week; photos by month, weekday and hour |
-| **Devices** | Cameras, makers and lenses, by photos, videos, highlighted photos, located photos or photos with people |
-| **Focal lengths**, **Exposure** | Your five most frequent focal lengths, with their angle of view; the apertures, shutter speeds and ISO values you use |
-| **Image formats** | Portrait, landscape, square and panorama photos, aspect ratios, and the most common dimensions |
-
-Regular users see their own library only; admins can see any user's, or the whole installation's.
+Besides [Insights](/docs/se/insights/), which describes your whole library, Lychee SE gives the statistics of each album, and counts how people use your gallery: views, downloads, shares, and a live feed of activity.
 
 ## Album statistics
 

@@ -2,7 +2,7 @@
 title: Uploads & Library
 description: "Lychee SE upload and library tools: guest uploads, ZIP archives, auto-resized originals, colour palettes and the duplicate finder."
 sidebar:
-  order: 8
+  order: 9
   badge:
     text: SE
     variant: tip
@@ -66,7 +66,7 @@ Search by colour with `colour:` (or `color:`) followed by a colour name or a hex
 
 ## Duplicate finder
 
-On the **Maintenance** page, the **Duplicates** card counts the photos uploaded twice (**Load counts**), and **Show duplicates** lists them, found by their checksum: an identical file. Lychee SE adds two conditions to that list:
+The duplicate finder lists the photos uploaded twice, found by their checksum: an identical file. Admins open it at the address `/duplicatesFinder` of their Lychee. Lychee SE adds two conditions:
 
 - **Title must match.**: photos with the same title, whatever their file, for example the same shot exported twice;
 - **Must be in the same album.**: only duplicates within one album.

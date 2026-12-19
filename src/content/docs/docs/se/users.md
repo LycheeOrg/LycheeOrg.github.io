@@ -2,7 +2,7 @@
 title: Users & Sign-in
 description: "Lychee SE and Pro options for accounts: several administrators, upload quotas, admin notes, and signing in with a link sent by email."
 sidebar:
-  order: 10
+  order: 11
   badge:
     text: SE
     variant: tip

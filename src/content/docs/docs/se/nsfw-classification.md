@@ -2,7 +2,7 @@
 title: NSFW Classification
 description: Automatically detect and moderate sensitive content in uploaded photos.
 sidebar:
-  order: 13
+  order: 14
   badge:
     text: SE
     variant: tip
@@ -29,6 +29,14 @@ Unlike every other LycheeOrg repository (MIT licensed), the **Lychee-NSFW-Classi
    - **Sensitive** — keep the photo visible, but mark its album(s) as sensitive.
 3. A photo can match more than one tier at once (e.g. both block and sensitive), and what actually happens depends on the uploader's trust level — see below.
 
+## Set it up
+
+1. Run the classification service next to Lychee and connect them: see [Self-hosting the AI Vision service](#self-hosting-the-ai-vision-service).
+2. Turn on AI Vision in Lychee (`ai_vision_enabled`, the same switch as facial recognition), with `AI_VISION_ENABLED` and the service's address and key in your `.env`: see [AI Vision](/docs/getting-started/configuration/#ai-vision-facial-recognition--nsfw-classification).
+3. On the admin dashboard, open **NSFW Detection & Moderation**, turn on **Enable NSFW Classification**, and choose a **Detection Preset** (see [Presets](#presets)).
+4. Decide what happens for each trust level (see the matrix below), and give your users the right [upload trust level](/docs/administration/moderation/#which-photos-are-held).
+5. New uploads are scanned from now on. To scan the photos already in your library, run **Bulk NSFW Scan** on the **Maintenance** page.
+
 ## Trust level × finding matrix
 
 Lychee already assigns each user an [upload trust level](/docs/usage/users/) (`check`, `monitor`, `trust_but_verify`, `trusted`). NSFW outcomes are decided per trust level, mostly via [Settings](#settings):
@@ -42,19 +50,29 @@ Lychee already assigns each user an [upload trust level](/docs/usage/users/) (`c
 
 For Monitor, Trust-but-verify, and Trusted users, if a sensitive finding fires on a photo with no album (unsorted), the fallback is controlled separately by `ai_vision_nsfw_sensitive_no_album_action` (skip with a warning, or hold for review).
 
-On the admin dashboard, the **NSFW Detection & Moderation** tile opens these settings on one page, with the matrix of what happens for each trust level and finding, and the **Presets** tab:
+On the admin dashboard, the **NSFW Detection & Moderation** tile opens these settings on one page. Each change is saved at once.
 
 <a href="/docs/img/se/nsfw-settings.webp" title="Open the full-size screenshot"><img src="/docs/img/se/nsfw-settings.webp" alt="The NSFW Detection & Moderation page: the Enable NSFW Classification switch, the Detection Preset and Scan Trusted Users settings, and the Trust-Tier × Finding Matrix showing, for each trust level, the action taken on block, review and sensitive findings." width="1440" height="810" loading="lazy" /></a>
 
+- **General**: **Enable NSFW Classification**, the **Detection Preset**, and **Scan Trusted Users**.
+- **Trust-Tier × Finding Matrix**: what happens, per trust level, to a block, review or sensitive finding: **Block** (the photo is deleted), **Moderate** (held for review), **Approve** (accepted, the finding is logged), **Mark album** (its albums are marked sensitive) or **Nothing**. It reads your choices below.
+- **Actions**: the block action for each trust level, and what sensitive findings do (**Sensitive: album action**, **Sensitive: no album fallback**).
+- **Hide During Scan**: hide the photos of Monitor, Trust but verify or Trusted users until their scan is done. If the service is down, they stay hidden until an admin approves them.
+
 ## Review the findings
 
-The **NSFW findings** tile lists the photos the classifier flagged, with what it found and their albums. Dismiss a wrong finding with its **×**, or select several and dismiss them at once; a later scan can find them again. Photos held for review wait on the **Moderation** page, as described in [Guest uploads](/docs/se/uploads/#guest-uploads).
+The **NSFW findings** tile lists the photos the classifier flagged, latest first: the photo, its title, owner and scan date, its status (**Hidden**, **NSFW Review**), its findings with their confidence (red for block, orange for review, yellow for sensitive), and its albums.
+
+- The **×** of a finding dismisses that finding at once.
+- The **×** at the end of a row dismisses every finding of the photo, after you confirm; so does **Dismiss selected** for the photos you ticked.
+
+Dismissing only deletes the findings: a photo that was hidden stays hidden, and a later scan can find them again. Photos held for review wait on the [Moderation](/docs/administration/moderation/) page.
 
 <a href="/docs/img/se/nsfw-findings.webp" title="Open the full-size screenshot"><img src="/docs/img/se/nsfw-findings.webp" alt="The NSFW findings page: two photos of flowers wrongly flagged (BUTTOCKS_EXPOSED 30%, BELLY_EXPOSED 33%) in the Botanical album, each with a dismiss button." width="1140" height="360" loading="lazy" /></a>
 
 ## Albums and sensitivity warnings
 
-When a photo's sensitive finding marks its album, the album is flagged internally (`is_nsfw`), unless it or one of its parent albums is already flagged (sensitivity applies to sub-albums anyway). Visiting a sensitive album shows a dismissable content warning overlay before revealing its contents — admins can customize the warning text and whether the backdrop is blurred or solid.
+When a photo's sensitive finding marks its album, the album becomes [sensitive](/docs/features/sensitive-albums/), unless it or one of its parent albums already is (sensitivity applies to sub-albums anyway). Sensitive albums are left out of smart albums, search, the map and more, and can be blurred and shown behind a warning: turn on **Enable sensitive albums warning** (off by default) to show it. See [Sensitive Albums](/docs/features/sensitive-albums/#what-viewers-see).
 
 ## Settings
 
@@ -79,7 +97,10 @@ For the `*_hide_on_scan` settings: if the classification service is unavailable,
 
 ## Presets
 
-`ai_vision_nsfw_preset` (and the service-side `VISION_NSFW_PRESET`, see below) selects a named bundle of block/review/sensitive labels:
+`ai_vision_nsfw_preset` (and the service-side `VISION_NSFW_PRESET`, see below) selects a named bundle of block/review/sensitive labels. The **Presets** tab of the NSFW Detection & Moderation page shows the service's current settings and every preset with its labels, the active one marked **Active**; choose the preset in the Settings tab.
+
+<a href="/docs/img/se/nsfw-presets.webp" title="Open the full-size screenshot"><img src="/docs/img/se/nsfw-presets.webp" alt="The Presets tab: the default preset, marked Active, blocks exposed genitalia and anus, sends exposed buttocks and female breast to review, and flags covered parts and an exposed belly as sensitive; the strict preset below blocks all exposed nudity." width="990" height="720" loading="lazy" /></a>
+
 
 | Preset         | Block                                          | Review                          | Sensitive                                  |
 |------------------|--------------------------------------------------|--------------------------------------|----------------------------------------------|

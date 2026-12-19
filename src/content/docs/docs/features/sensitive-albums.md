@@ -9,11 +9,21 @@ Any album can be flagged **sensitive**. This is a built-in feature — toggled d
 
 ## Marking an album as sensitive
 
-- **Manually** — toggle it in the album's protection policy, the same place you set an album to public/private, require a link, or set a password.
+- **Manually** — open the album's **Album Settings** (the cog), section **Visibility**, and turn on **Sensitive**: the same place where you make an album public, hidden or password protected (see [Sharing](/docs/usage/sharing/#who-can-see-an-album)).
 - **Automatically** — [NSFW Classification](/docs/se/nsfw-classification/) can mark an album as sensitive on its own when a "sensitive"-tier finding is detected in one of its photos.
 - **Recursively** — sub-albums of a sensitive album are treated as sensitive too, without needing the flag set on each of them individually. Marking a sub-album of an already-sensitive album is skipped, since the parent already covers it.
 
 ## What viewers see
+
+With the warning turned on, a visitor opening a sensitive album first sees this, over the album:
+
+<a href="/docs/img/features/sensitive-warning.webp" title="Open the full-size screenshot"><img src="/docs/img/features/sensitive-warning.webp" alt="The sensitive content warning: a dark red screen over the album with the heading Sensitive content, the text This album contains sensitive content which some people may find offensive or disturbing., and Tap to consent." width="1440" height="810" loading="lazy" /></a>
+
+With **Blur background instead of dark red opaque.** on, the album shows blurred behind the same text:
+
+<a href="/docs/img/features/sensitive-warning-blur.webp" title="Open the full-size screenshot"><img src="/docs/img/features/sensitive-warning-blur.webp" alt="The same warning over a blurred view of the album: its header photo and first photos show through, out of focus." width="1440" height="810" loading="lazy" /></a>
+
+These settings are in **Settings → Sensitive**:
 
 | Behavior                  | Setting                    | Default | Effect when on                                                                 |
 |-------------------------------|---------------------------------|---------|--------------------------------------------------------------------------------------|
@@ -24,7 +34,7 @@ Any album can be flagged **sensitive**. This is a built-in feature — toggled d
 | Custom warning text          | `nsfw_banner_override`        | _empty_ | Raw HTML shown in the warning overlay instead of the built-in translated text. **Not sanitized** — only put trusted content here. |
 | Blur instead of solid backdrop | `nsfw_banner_blur_backdrop` | off     | The warning overlay blurs the album behind it instead of showing a solid dark-red panel. |
 
-The warning overlay (when shown) requires a single click anywhere on it to dismiss; the album's contents are blurred/hidden behind it until then. Consent is only remembered for the current browser session — it isn't persisted, so the warning reappears on the next visit.
+The warning overlay (when shown) requires a single click anywhere on it to dismiss; the album's contents are blurred/hidden behind it until then. Consent is remembered per album while the visitor moves around the gallery, but not kept: reloading the page or opening a new tab shows the warning again.
 
 Viewers can also show or hide sensitive albums in listings with the `h` key (see [Keyboard Shortcuts](/docs/usage/keyboard/)).
 
@@ -45,7 +55,7 @@ By default, sensitive content is left out of most aggregate views across the gal
 | Flow            | `hide_nsfw_in_flow` (when off, `flow_blur_nsfw_enabled` blurs them instead) |
 | Tag albums      | `hide_nsfw_in_tag_albums`          |
 | Tag listing     | `hide_nsfw_in_tag_listing`         |
-| Person albums (v8) | `hide_nsfw_in_person_albums`    |
+| Person albums   | `hide_nsfw_in_person_albums`    |
 | Landing page    | `hide_nsfw_in_landing_page`        |
 | Sitemap         | `hide_nsfw_in_sitemap`             |
 

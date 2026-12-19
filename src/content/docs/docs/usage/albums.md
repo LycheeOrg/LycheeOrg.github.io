@@ -62,7 +62,7 @@ Click **Album Settings** (the cog at the top right of an album) or press `i`. Th
 
 <a href="/docs/img/usage/album-settings.webp" title="Open the full-size screenshot"><img src="/docs/img/usage/album-settings.webp" alt="The album settings: the list of sections on the left, and the About Album section with the title, the description, the sorting and the layouts." width="920" height="690" loading="lazy" /></a>
 
-- **About Album**: the title and the description; how the photos and the sub-albums are sorted (**Order photos by**, **Order albums by**, ascending or descending); the shape of the album thumbnails (**Set album thumbs aspect ratio**); the layout of the photos (**Set photo layout**); and whether the [date scrubber](/docs/features/timeline/) shows (**Date scrubber**: Default, Enabled or Disabled). With comments turned on <span class="pro-tag">Pro</span>, it also decides whether the album takes comments.
+- **About Album**: the title and the description; how the photos and the sub-albums are sorted (**Order photos by**, **Order albums by**, ascending or descending); the shape of the album thumbnails (**Set album thumbs aspect ratio**); the layout of the photos (**Set photo layout**, see [Layouts & Gallery Sizes](/docs/features/layouts/)); and whether the [date scrubber](/docs/features/timeline/) shows (**Date scrubber**: Default, Enabled or Disabled). With comments turned on <span class="pro-tag">Pro</span>, it also decides whether the album takes [comments](/docs/se/comments/).
 - **Visibility**: who can see the album, with or without a password. See [Sharing](/docs/usage/sharing/#who-can-see-an-album).
 - **Move Album**: choose an album to move this one into.
 - **Tracks**: add GPX tracks with **Add tracks...**; they are drawn on the album's [map](/docs/features/map/).
@@ -95,7 +95,7 @@ Click **Download Album** among the album buttons and choose a size: the original
 - Unlimited albums, nested as deep as you like
 - Cover photo and header photo of your choice, a compact header, or a map header
 - Sorting of photos and sub-albums by date, title and more, per album
-- Thumbnail aspect ratio and photo layout (square, justified, masonry, grid, list), per album
+- Thumbnail aspect ratio and photo layout (square, justified, masonry, grid, list), per album: see [Layouts & Gallery Sizes](/docs/features/layouts/)
 - Timeline: photos and sub-albums grouped under dates; per-album granularity <span class="se-tag">SE</span>
 - Filters by tags, rating, highlight <span class="se-tag">SE</span>, colour label and pick status <span class="pro-tag">Pro</span>
 - Tags on albums (see [Tagging](/docs/features/tagging/))

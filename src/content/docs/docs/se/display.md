@@ -2,7 +2,7 @@
 title: Display Options
 description: "Lychee SE and Pro options for how albums and photos look and what visitors may see: album headers, highlights, ratings, favourites, Lightroom edits, timeline and downloads."
 sidebar:
-  order: 6
+  order: 7
   badge:
     text: SE
     variant: tip

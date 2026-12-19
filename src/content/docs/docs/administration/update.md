@@ -2,7 +2,7 @@
 title: "Updating Lychee"
 description: "How to update Lychee to the latest version."
 sidebar:
-  order: 1
+  order: 3
 ---
 
 The way you can update Lychee depends on how you did your installation:
