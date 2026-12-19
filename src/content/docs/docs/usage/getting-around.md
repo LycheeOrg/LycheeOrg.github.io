@@ -42,7 +42,7 @@ At the bottom of the menu:
 
 - **User**: your profile, where you change your username and password.
 - **Sharing**: an overview of the albums you share with other users. See [Sharing](/docs/usage/sharing/#share-with-users).
-- **Insights** <span class="se-tag">SE</span>: charts about your whole library. See [Statistics](/docs/se/statistics/).
+- **Insights** <span class="se-tag">SE</span>: charts about your whole library. See [Insights & Statistics](/docs/se/statistics/).
 - Your username, and the button to sign out.
 
 An entry only shows when its feature is turned on and you are allowed to use it.

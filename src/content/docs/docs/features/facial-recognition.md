@@ -3,13 +3,10 @@ title: Facial Recognition
 description: Automatically detect, cluster, and organize photos by the people in them.
 sidebar:
   order: 10
-  badge:
-    text: v8
-    variant: note
 ---
 
 :::note
-Facial recognition is part of Lychee v8 and is **disabled by default** while it matures. It also requires a separate microservice — it does not run inside the main Lychee application.
+Facial recognition is **disabled by default** while it matures. It also requires a separate microservice — it does not run inside the main Lychee application.
 :::
 
 Lychee can automatically detect faces in your photos, group similar-looking faces together, and let you label them as **People**. Once people are tagged you can browse "all photos of X" the same way you browse albums or tags, and even build [Person Albums](#people-and-person-albums) — smart albums that match one or more people.

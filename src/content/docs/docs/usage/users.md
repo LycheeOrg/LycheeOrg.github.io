@@ -13,7 +13,7 @@ Administrators open the menu, choose **Admin**, then **Users**.
 
 <img src="/docs/img/usage/users.webp" alt="The Users page: the Invite user and Create a new user buttons, and the list of users with their rights shown as ticks, the space they use, and the Edit and Delete buttons." width="800" height="370" loading="lazy" />
 
-Each line shows a user, a tick for each of their rights, and the space their photos take. The **?** button at the top right explains the icons of the columns. **Edit** changes a user; **Delete** removes them. A crown marks the administrators; the owner of the gallery cannot be edited or deleted from this page.
+Each line shows a user, a tick for each of their rights, and the space their photos take. The **?** button at the top right explains the icons of the columns. **Edit** changes a user; **Delete** removes them. A crown marks the administrators: red for the owner of the installation, orange for the others. The owner cannot be edited or deleted from this page.
 
 ## Create a user
 

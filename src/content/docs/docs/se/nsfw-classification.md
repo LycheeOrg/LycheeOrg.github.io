@@ -2,14 +2,14 @@
 title: NSFW Classification
 description: Automatically detect and moderate sensitive content in uploaded photos.
 sidebar:
-  order: 10
+  order: 13
   badge:
-    text: v8
-    variant: note
+    text: SE
+    variant: tip
 ---
 
 :::note
-NSFW Classification is a [Supporter Edition](/docs/se/overview/) feature, part of Lychee v8, and is **disabled by default** while it matures. Like [Facial Recognition](/docs/features/facial-recognition/), it requires a separate microservice — it does not run inside the main Lychee application.
+NSFW Classification is a [Supporter Edition](/docs/se/overview/) feature, **disabled by default** while it matures. Like [Facial Recognition](/docs/features/facial-recognition/), it requires a separate microservice — it does not run inside the main Lychee application.
 :::
 
 Lychee can automatically scan uploaded photos for explicit content and react based on how much you trust the uploader: silently hard-delete it, hold it for admin review, mark the containing album as sensitive, or just log the finding and let it through. Detection runs in a dedicated [Lychee-NSFW-Classification](https://github.com/LycheeOrg/Lychee-NSFW-Classification) microservice using [NudeNet](https://github.com/notAI-tech/NudeNet), kept separate from the main PHP application.
@@ -41,6 +41,16 @@ Lychee already assigns each user an [upload trust level](/docs/usage/users/) (`c
 | Trusted          | Configurable, default **approve** (logged only — and only scanned at all if `ai_vision_nsfw_scan_trusted_users` is on) | Auto-approved | Configurable (default: mark the album(s) as sensitive)    |
 
 For Monitor, Trust-but-verify, and Trusted users, if a sensitive finding fires on a photo with no album (unsorted), the fallback is controlled separately by `ai_vision_nsfw_sensitive_no_album_action` (skip with a warning, or hold for review).
+
+On the admin dashboard, the **NSFW Detection & Moderation** tile opens these settings on one page, with the matrix of what happens for each trust level and finding, and the **Presets** tab:
+
+<a href="/docs/img/se/nsfw-settings.webp" title="Open the full-size screenshot"><img src="/docs/img/se/nsfw-settings.webp" alt="The NSFW Detection & Moderation page: the Enable NSFW Classification switch, the Detection Preset and Scan Trusted Users settings, and the Trust-Tier × Finding Matrix showing, for each trust level, the action taken on block, review and sensitive findings." width="1440" height="810" loading="lazy" /></a>
+
+## Review the findings
+
+The **NSFW findings** tile lists the photos the classifier flagged, with what it found and their albums. Dismiss a wrong finding with its **×**, or select several and dismiss them at once; a later scan can find them again. Photos held for review wait on the **Moderation** page, as described in [Guest uploads](/docs/se/uploads/#guest-uploads).
+
+<a href="/docs/img/se/nsfw-findings.webp" title="Open the full-size screenshot"><img src="/docs/img/se/nsfw-findings.webp" alt="The NSFW findings page: two photos of flowers wrongly flagged (BUTTOCKS_EXPOSED 30%, BELLY_EXPOSED 33%) in the Botanical album, each with a dismiss button." width="1140" height="360" loading="lazy" /></a>
 
 ## Albums and sensitivity warnings
 

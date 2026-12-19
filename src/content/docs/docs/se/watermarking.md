@@ -2,35 +2,40 @@
 title: Watermarking
 description: Apply a custom watermark image to uploaded and existing photos.
 sidebar:
-  order: 4
+  order: 7
   badge:
     text: SE
     variant: tip
 ---
 
-Lychee can stamp a custom watermark image onto photo variants, to deter people from reusing photos pulled from your gallery. The original file is never touched — Lychee generates a separate watermarked copy of each size variant and serves that one instead, depending on who's viewing.
+Lychee can stamp your watermark onto the photos visitors see, to deter people from reusing them. The original file is never touched: Lychee makes a watermarked copy of each size of the photo and serves it, depending on who is viewing.
+
+<a href="/docs/img/se/watermark-visitor.webp" title="Open the full-size screenshot"><img src="/docs/img/se/watermark-visitor.webp" alt="A photo as a visitor sees it, with the studio's watermark, © Demo Studio, in its bottom-right corner." width="1440" height="810" loading="lazy" /></a>
 
 ## Setting it up
 
-The watermark itself is just another photo in your library:
+Watermarking needs the PHP Imagick extension, and the `imagick` setting on. **Settings → Diagnostics** warns if either is missing.
 
-1. Upload the image you want to use as a watermark (a PNG with a transparent background gives the best results).
-2. Open it and copy its **photo ID** — the 24-character identifier at the end of its URL.
-3. Paste that ID into the `watermark_photo_id` setting and turn on `watermark_enabled`.
+The watermark is a photo of your library:
 
-On v8, once `watermark_enabled` is on, the **Watermark Preview** page of the admin dashboard lets you set the photo ID, size, opacity, position, and shift (see below) while previewing the result on one of your photos.
+1. Upload the image to use as a watermark: a PNG with a transparent background gives the best results.
+2. Open it and copy its **photo ID**, the 24 characters at the end of its address.
+3. In **Settings → Watermarker**, paste the ID into `watermark_photo_id` and turn on `watermark_enabled`.
 
-Watermarking requires the `imagick` setting to be on and the PHP Imagick extension to actually be installed — the admin diagnostics page will warn you if either is missing, or if `watermark_photo_id` doesn't resolve to a real photo.
+Then fine-tune it on the **Watermark Preview** page (a tile of the admin dashboard): the watermark's image, size, opacity, position and shift, previewed on any photo of your library, before you **Save Settings**.
+
+<a href="/docs/img/se/watermark-preview.webp" title="Open the full-size screenshot"><img src="/docs/img/se/watermark-preview.webp" alt="The Watermark Preview page: on the left the Watermark Image ID, the Size (38%) and Opacity (70%) sliders, the nine Position buttons with Bottom Right selected, the Shift Unit and the horizontal and vertical shifts; on the right the Live Preview of the watermark on a photo of a Highland cow." width="1440" height="810" loading="lazy" /></a>
+
+With **Preview Lychee SE features** on and no licence, the page lets you try settings, but not save them.
 
 :::caution[Doubles your storage usage]
-Lychee keeps the original, un-watermarked variants around and additionally generates a watermarked copy of each one. Enabling this roughly **doubles** the file-storage usage for any photo it's applied to.
+Lychee keeps the original variants and adds a watermarked copy of each one. Watermarking roughly **doubles** the storage used by the photos it is applied to.
 :::
 
 ## When watermarks are applied
 
-- **At upload time** — every new photo is watermarked automatically once `watermark_enabled` is on, for every generated size variant except the placeholder and RAW files (the original itself is only watermarked if `watermark_original` is also on).
-- **Retroactively** — admins/editors can trigger watermarking for an existing album or a selection of existing photos; this dispatches a background job per size variant rather than blocking the request.
-- **Per-upload opt-out** — uploaders can skip watermarking for an individual upload, unless an admin has turned on `watermark_optout_disabled` to force it for everyone.
+- **At upload**: once `watermark_enabled` is on, every new photo is watermarked, in every size except the placeholder and RAW files (the original only with `watermark_original` on). The upload dialog has an **Apply watermark** switch to skip it for one upload, unless `watermark_optout_disabled` is on.
+- **On existing photos**: the **Watermark** button of the album header watermarks the photos directly in the album (not those of its sub-albums), after you confirm with **Apply Watermark**; the **Watermark** button of the photo view watermarks one photo. This runs in the background, and needs the right to edit the album.
 
 ## Who sees the watermark
 
