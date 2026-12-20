@@ -9,10 +9,12 @@ import Stats from '~/components/widgets/Stats.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import showcase from '../assets/images/showcase.jpg';
 import Features4 from '~/components/widgets/Features4.astro';
-import show0 from '~/assets/images/showcase/0.jpg';
-import show1 from '~/assets/images/showcase/1.jpg';
-import show2 from '~/assets/images/showcase/2.jpg';
-import show3 from '~/assets/images/showcase/3.jpg';
+import showUpload from '~/assets/images/showcase/upload.jpg';
+import showSubalbums from '~/assets/images/showcase/subalbums.jpg';
+import showDetails from '~/assets/images/showcase/details.jpg';
+import showSelection from '~/assets/images/showcase/selection.jpg';
+import showShare from '~/assets/images/showcase/share.jpg';
+import showLanding from '~/assets/images/showcase/landing.jpg';
 import { getRepoStats } from '~/utils/repoStats';
 
 const metadata = {
@@ -84,7 +86,14 @@ const repoStats = await getRepoStats();
                 >
               </div>
             </div>
-            <Image src={showcase} alt="Screenshot of Lychee" class={'window__content'} width="1194" height="525" />
+            <Image
+              src={showcase}
+              alt="Lychee showing the photos of an album"
+              class={'window__content'}
+              width="1194"
+              height="525"
+              densities={[1, 2]}
+            />
           </div>
         </div>
       </div>
@@ -132,21 +141,39 @@ const repoStats = await getRepoStats();
       },
       {
         icon: 'tabler:number-2',
-        title: 'See all the information from your photo',
+        title: 'Organise your albums into sub-albums, as deep as you need.',
       },
       {
         icon: 'tabler:number-3',
-        title: 'Batch selection with Desktop-like multi-select',
+        title: 'See all the information from your photo',
       },
       {
         icon: 'tabler:number-4',
+        title: 'Batch selection with Desktop-like multi-select',
+      },
+      {
+        icon: 'tabler:number-5',
         title: 'Share your albums or photos with your favourite service.',
       },
+      {
+        icon: 'tabler:number-6',
+        title: 'Welcome your visitors with a landing page.',
+      },
     ]}
-    img1={{ src: show0, alt: 'Showcase 1' }}
-    img2={{ src: show1, alt: 'Showcase 2' }}
-    img3={{ src: show2, alt: 'Showcase 3' }}
-    img4={{ src: show3, alt: 'Showcase 4' }}
+    images={[
+      { src: showUpload, alt: 'The Add menu of an album: upload or import photos, or create an album' },
+      {
+        src: showSubalbums,
+        alt: 'The Travel album and its sub-albums Europe, New York and Iceland, with the album tree open',
+      },
+      { src: showDetails, alt: 'The About panel of a photo: description, tags, EXIF data and location' },
+      { src: showSelection, alt: 'Three photos selected, with the menu of actions on the selection' },
+      { src: showShare, alt: 'The share dialog of a photo' },
+      {
+        src: showLanding,
+        alt: 'A landing page: a full-screen mountain photo, the site title and a link into the gallery',
+      },
+    ]}
   />
   <!-- Content Widget **************** -->
 

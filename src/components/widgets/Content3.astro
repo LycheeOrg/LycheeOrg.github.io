@@ -17,10 +17,8 @@ const {
   isReversed = false,
   isAfterContent = false,
 
-  img1 = await Astro.slots.render('img1'),
-  img2 = await Astro.slots.render('img2'),
-  img3 = await Astro.slots.render('img3'),
-  img4 = await Astro.slots.render('img4'),
+  // One image per item, in the same order: shown in turn, and when its item is hovered or clicked.
+  images = [],
 
   id,
   isDark = false,
@@ -89,46 +87,20 @@ const {
                 </div>
               </div>
               <div class="relative bg-black">
-                  <Image
-                    class="showcase__feature__image transition-opacity duration-300 block mx-auto w-full rounded-br-lg bg-gray-500 shadow-lg"
-                    width={500}
-                    height={500}
-                    widths={[400, 768]}
-                    sizes="(max-width: 768px) 100vw, 432px"
-                    layout="responsive"
-                    data-id="0"
-                    {...img1}
-                  />
-                  <Image
-                    class="showcase__feature__image transition-opacity duration-300 block absolute top-0 mx-auto w-full rounded-br-lg bg-gray-500 shadow-lg opacity-0"
-                    width={500}
-                    height={500}
-                    widths={[400, 768]}
-                    sizes="(max-width: 768px) 100vw, 432px"
-                    layout="responsive"
-                    data-id="1"
-                    {...img2}
-                  />
-                  <Image
-                    class="showcase__feature__image transition-opacity duration-300 block absolute top-0 mx-auto w-full rounded-br-lg bg-gray-500 shadow-lg opacity-0"
-                    width={500}
-                    height={500}
-                    widths={[400, 768]}
-                    sizes="(max-width: 768px) 100vw, 432px"
-                    layout="responsive"
-                    data-id="2"
-                    {...img3}
-                  />
-                  <Image
-                    class="showcase__feature__image transition-opacity duration-300 block absolute top-0 mx-auto w-full rounded-br-lg bg-gray-500 shadow-lg opacity-0"
-                    width={500}
-                    height={500}
-                    widths={[400, 768]}
-                    sizes="(max-width: 768px) 100vw, 432px"
-                    layout="responsive"
-                    data-id="3"
-                    {...img4}
-                  />
+                  {
+                    images.map((img, idx) => (
+                      <Image
+                        class={`showcase__feature__image transition-opacity duration-300 block mx-auto w-full rounded-br-lg bg-gray-500 shadow-lg ${idx === 0 ? '' : 'absolute top-0 opacity-0'}`}
+                        width={500}
+                        height={500}
+                        widths={[400, 768]}
+                        sizes="(max-width: 768px) 100vw, 432px"
+                        layout="responsive"
+                        data-id={String(idx)}
+                        {...img}
+                      />
+                    ))
+                  }
                 </div>
             </div>
         </div>
@@ -138,11 +110,8 @@ const {
   <script>
 let currentFeatureId = 0;
 function nextFeatureId() {
-  if (currentFeatureId >= 3) {
-    currentFeatureId = 0;
-  } else {
-    currentFeatureId += 1;
-  }
+  const count = document.querySelectorAll('.showcase__feature__image').length;
+  currentFeatureId = (currentFeatureId + 1) % count;
   return currentFeatureId;
 }
 
