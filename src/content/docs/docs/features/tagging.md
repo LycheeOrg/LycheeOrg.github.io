@@ -11,6 +11,8 @@ Tags provide a flexible way to categorize and find photos across your entire lib
 Tags are shared, global entities — if two users both tag a photo `car`, they're using the same underlying tag. Management actions (rename, merge, delete) only ever touch **your own** photos; other users' photos keep the tag untouched, unless you're an admin, in which case they apply gallery-wide. A tag is only fully removed once no photo anywhere references it anymore.
 :::
 
+<a href="/docs/img/features/tag.webp" title="Open the full-size screenshot"><img src="/docs/img/features/tag.webp" alt="The page of the tag night, with its photos." width="1440" height="560" loading="lazy" /></a>
+
 ## Tag Management
 
 Any user allowed to edit their own content (which upload rights include), not just admins, can manage tags from the Tag Management view:
@@ -18,7 +20,7 @@ Any user allowed to edit their own content (which upload rights include), not ju
 - **Rename tags** — internally this finds (or creates) a tag with the new name and migrates your photos to it, then removes the old name from your photos. If another user still has photos under the old name, their tag is left alone.
 - **Merge tags** — combine one tag into another; your photos (and any of your [Tag Albums](#tag-albums)) referencing the source tag are moved to the destination tag.
 - **Delete tags** — remove a tag from your own photos. The tag itself disappears once no one's photos reference it anymore.
-- **Tag management view** — lists every tag with a photo count (and, in v8, an album count). As a non-admin, the count and the tag's photo listing only ever reflect **your own** photos, even though the tag name may be shared with other users.
+- **Tag management view** — lists every tag with a photo count (and an album count). As a non-admin, the count and the tag's photo listing only ever reflect **your own** photos, even though the tag name may be shared with other users.
 
 ## Using Tags
 
@@ -27,7 +29,7 @@ Any user allowed to edit their own content (which upload rights include), not ju
 - **Auto-completion** — the tag input suggests existing tags (with their photo counts) as you type. When tagging a photo, you can also add a brand-new tag by typing a name that doesn't exist yet; when picking tags to build a Tag Album, only existing tags are offered.
 - **Bulk tagging** — apply tags to multiple selected photos at once, either adding them alongside existing tags or overriding (replacing) whatever tags those photos already had.
 - **Filter an album by tags** — when an album holds tagged photos, a tag filter in the album view narrows the photos shown to one or more tags, with AND/OR logic.
-- **Album tags** (v8) — regular albums can carry tags too, set in the album settings. Tagged albums are listed on the tag's page and found by [Search](/docs/features/search/) (`tag:` or plain text). They are album metadata only: they don't tag the photos inside the album.
+- **Album tags** — regular albums can carry tags too, set in the album settings. Tagged albums are listed on the tag's page and found by [Search](/docs/features/search/) (`tag:` or plain text). They are album metadata only: they don't tag the photos inside the album.
 
 ## Tag Albums
 

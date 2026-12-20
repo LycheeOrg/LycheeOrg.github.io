@@ -78,7 +78,7 @@ These options enable or disable entire features of Lychee. Most of them are adva
 | `DISABLE_BASIC_AUTH`                    | Disable username/password login. Only API tokens, WebAuthn or OAuth can then be used to authenticate. Only enable this after setting up another login method. | `false` |
 | `DISABLE_WEBAUTHN`                      | Disable WebAuthn login.                                                                                          | `false` |
 | `DISABLE_IMPORT_FROM_SERVER`            | Disable the "import from server" feature, reducing the attack surface if the admin account is ever compromised. | `false` |
-| `WEBSHOP_ENABLED`                       | Enable the [webshop](/docs/webshop/) feature.                                                                    | `true`  |
+| `WEBSHOP_ENABLED`                       | Enable the [webshop](/docs/webshop/overview/) feature.                                                                    | `true`  |
 | `WEBHOOK_ENABLED`                       | Enable outgoing webhooks, triggered on photo lifecycle events (`photo.add`, `photo.move`, `photo.delete`).       | `false` |
 | `WEBHOOK_TIMEOUT_SECONDS`               | Seconds Lychee waits for a webhook endpoint to respond before treating the request as failed.                    | `10`    |
 | `LOCATION_DECODING_REQUESTS_PER_SECOND` | Rate limit for reverse-geocoding requests sent to the Nominatim service. Only raise this if you run your own instance. | `1` |
@@ -390,8 +390,8 @@ These options configure the connection to the external AI Vision microservices u
 | `AI_VISION_ENABLED`                           | Enable AI Vision features (facial recognition, person management, photo clustering). | `true`  |
 | `AI_VISION_FACE_URL`                          | URL of the external facial-recognition service.                                  | _empty_ |
 | `AI_VISION_FACE_API_KEY`                      | API key for the facial-recognition service.                                      | _empty_ |
-| `AI_VISION_FACE_RESCAN_IOU_THRESHOLD`         | Intersection-over-union threshold used to decide whether a detected face needs rescanning. | `0.3` |
-| `AI_VISION_FACE_STUCK_SCAN_THRESHOLD_MINUTES` | Minutes after which a face-scan job that hasn't progressed is considered stuck.   | `720`   |
+| `AI_VISION_FACE_RESCAN_IOU_THRESHOLD`         | When a photo is scanned again, a new face that overlaps an old one by more than this (intersection over union) keeps the old face's person. | `0.3` |
+| `AI_VISION_FACE_STUCK_SCAN_THRESHOLD_MINUTES` | Minutes after which a face-scan job that hasn't progressed is considered stuck (Reset Face Scan Status currently always uses 720). | `720`   |
 | `AI_VISION_NSFW_URL`                          | URL of the external NSFW-classification service.                                 | _empty_ |
 | `AI_VISION_NSFW_API_KEY`                      | API key for the NSFW-classification service.                                     | _empty_ |
 
@@ -407,11 +407,11 @@ By default, Lychee sends reverse-geocoding requests to the public `nominatim.ope
 
 ### Payments
 
-Payment options gate the [webshop](/docs/webshop/) checkout (requires Pro). See [Payments](/docs/webshop/payments/) for the full setup guide for each provider.
+Payment options gate the [webshop](/docs/webshop/overview/) checkout (requires Pro). See [Payment Setup](/docs/webshop/payments/) for the full setup guide for each provider.
 
 | Option                  | Description                                                                  | Default |
 |--------------------------|----------------------------------------------------------------------------------|---------|
-| `OMNIPAY_TEST_MODE`     | Use sandbox/test mode for payment gateways: no real money is moved. Set it to `true` while setting up and testing, and back to `false` (or unset) once you're ready to accept real payments. | `false` |
+| `OMNIPAY_TEST_MODE`     | Test mode: the PayPal sandbox, and Mollie's test mode (use a Mollie `test_` API key as well). Set it to `true` while setting up and testing, and back to `false` (or unset) once you're ready to accept real payments. | `false` |
 | `MOLLIE_API_KEY`        | Mollie API key.                                                              | _empty_ |
 | `MOLLIE_PROFILE_ID`     | Mollie profile ID.                                                           | _empty_ |
 | `PAYPAL_CLIENT_ID`      | PayPal client ID.                                                            | _empty_ |

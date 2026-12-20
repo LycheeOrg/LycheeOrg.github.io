@@ -276,10 +276,7 @@ export interface Content extends Omit<Headline, 'classes'>, Widget {
 
 export interface Content3 extends Omit<Headline, 'classes'>, Widget {
   content?: string;
-  img1?: string | unknown;
-  img2?: string | unknown;
-  img3?: string | unknown;
-  img4?: string | unknown;
+  images?: Array<{ src: ImageMetadata | string; alt: string }>;
   items?: Array<Item>;
   columns?: number;
   isReversed?: boolean;

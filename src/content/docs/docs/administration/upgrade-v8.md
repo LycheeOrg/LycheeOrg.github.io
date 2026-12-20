@@ -2,7 +2,7 @@
 title: "Upgrading to version 8"
 description: "How to switch an existing Lychee installation to version 8, what changes, and how to go back."
 sidebar:
-  order: 2
+  order: 4
   badge:
     text: v8
     variant: note

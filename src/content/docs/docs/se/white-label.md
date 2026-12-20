@@ -2,7 +2,7 @@
 title: White Label
 description: Remove all Lychee branding for a fully custom look.
 sidebar:
-  order: 6
+  order: 15
   badge:
     text: SE
     variant: tip

@@ -1,6 +1,12 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import { releases } from '~/data/releases';
+import Button from '~/components/ui/Button.astro';
+import { releases, LYCHEEORG_START, yearsSince } from '~/data/releases';
+
+// Ages at build time: the journey counts from LycheeOrg's start (like the release count),
+// the evolution banner from v4.0.0, the Laravel rewrite.
+const journeyYears = yearsSince(LYCHEEORG_START);
+const evolutionYears = yearsSince(releases.find((r) => r.version === 'v4.0.0')?.date ?? '2020-04-18', 0.5);
 
 const metadata = {
   title: 'Roadmap - Lychee Release History',
@@ -32,10 +38,10 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
 
 <Layout metadata={metadata}>
   <!-- Page Header -->
-  <section class="py-16 md:py-20 bg-linear-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-800">
+  <section class="py-16 md:py-20">
     <div class="mx-auto max-w-3xl px-4 sm:px-6">
       <div class="text-center mb-12">
-        <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">
+        <h1 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tight font-heading mb-4">
           <span class="text-primary">Roadmap</span> & Release History
         </h1>
         <p class="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
@@ -56,7 +62,7 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
           <div class="text-sm text-gray-600 dark:text-gray-400 uppercase tracking-wide">Total Releases</div>
         </div>
         <div class="space-y-2">
-          <div class="text-4xl font-bold text-primary">6</div>
+          <div class="text-4xl font-bold text-primary">{journeyYears}</div>
           <div class="text-sm text-gray-600 dark:text-gray-400 uppercase tracking-wide">Years Journey</div>
         </div>
         <div class="space-y-2">
@@ -68,11 +74,11 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
   </section>
 
   <!-- Milestones Section -->
-  <section class="py-16 md:py-20 bg-linear-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-800">
+  <section class="py-16 md:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <!-- Section Header -->
       <div class="mb-12 text-center">
-        <h2 class="text-4xl md:text-5xl font-bold leading-tight mb-4">
+        <h2 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tight font-heading mb-4">
           Major Milestones
         </h2>
         <p class="text-lg text-gray-600 dark:text-gray-400 max-w-6xl mx-auto">
@@ -83,7 +89,7 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
       <!-- Milestones Grid -->
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- v4.0.0 -->
-        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border-l-4 border-purple-500">
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
           <div class="flex items-center gap-3 mb-3">
             <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center">
               <svg class="w-6 h-6 text-purple-600 dark:text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -105,7 +111,7 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
         </div>
 
         <!-- v5.0.0 -->
-        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border-l-4 border-blue-500">
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
           <div class="flex items-center gap-3 mb-3">
             <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center">
               <svg class="w-6 h-6 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -127,7 +133,7 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
         </div>
 
         <!-- v6.0.0 -->
-        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border-l-4 border-green-500">
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
           <div class="flex items-center gap-3 mb-3">
             <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center">
               <svg class="w-6 h-6 text-green-600 dark:text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -149,7 +155,7 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
         </div>
 
         <!-- v7.0.0 -->
-        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border-l-4 border-amber-500">
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
           <div class="flex items-center gap-3 mb-3">
             <div class="w-12 h-12 bg-amber-100 dark:bg-amber-900 rounded-lg flex items-center justify-center">
               <svg class="w-6 h-6 text-amber-600 dark:text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -215,7 +221,7 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path>
           </svg>
           <span class="text-sm font-semibold text-gray-700 dark:text-gray-300">
-            From Laravel backend to Vue3 frontend to FrankenPHP — 5.5 years of continuous evolution
+            From Laravel backend to Vue3 frontend to FrankenPHP — {evolutionYears} years of continuous evolution
           </span>
         </div>
       </div>
@@ -223,11 +229,11 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
   </section>
 
   <!-- Timeline Section -->
-  <section class="py-8 md:py-12 bg-linear-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-800">
+  <section class="py-8 md:py-12">
     <div class="mx-auto max-w-3xl px-4 sm:px-6">
       <!-- Section Header -->
       <div class="mb-8 text-center">
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight mb-3">
+        <h2 class="text-3xl md:text-4xl font-bold leading-tighter tracking-tight font-heading mb-3">
           Release Timeline
         </h2>
         <p class="text-base text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
@@ -294,23 +300,14 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
       <!-- Call to Action -->
       <div class="mt-12 text-center">
         <div class="inline-flex flex-col sm:flex-row gap-4 items-center justify-center">
-          <a
+          <Button
+            variant="primary"
+            text="All Releases on GitHub"
             href="https://github.com/LycheeOrg/Lychee/releases"
             target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary"
-          >
-            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-            </svg>
-            All Releases on GitHub
-          </a>
-          <a
-            href="/support"
-            class="btn bg-white dark:bg-gray-800 text-gray-900 dark:text-white border-2 border-gray-300 dark:border-gray-600 hover:border-primary dark:hover:border-primary"
-          >
-            Support Development
-          </a>
+            icon="tabler:brand-github"
+          />
+          <Button variant="secondary" text="Support Development" href="/support" />
         </div>
         <p class="mt-6 text-gray-600 dark:text-gray-400">
           Want to contribute? Check out our <a href="https://github.com/LycheeOrg/Lychee" class="text-primary hover:underline">GitHub repository</a>
@@ -332,13 +329,3 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
   </section>
 </Layout>
 
-<style>
-  @reference "../assets/styles/tailwind.css";
-  .btn {
-    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold transition-all duration-200 transform hover:scale-105;
-  }
-
-  .btn-primary {
-    @apply bg-primary text-white hover:bg-secondary shadow-lg hover:shadow-xl;
-  }
-</style>

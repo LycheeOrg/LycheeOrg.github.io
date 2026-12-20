@@ -52,6 +52,13 @@ import { UI } from 'astrowind:config';
     });
 
     attachEvent('[data-aw-toggle-menu]', 'click', function (_, elem) {
+      // The open menu is laid out from the top of the screen: scroll the announcement bar
+      // out of the way first, so the header sits at the top.
+      const header = document.getElementById('header');
+      if (header && !header.classList.contains('expanded')) {
+        const top = header.getBoundingClientRect().top;
+        if (top > 0) window.scrollTo({ top: window.scrollY + top, behavior: 'instant' });
+      }
       elem.classList.toggle('expanded');
       document.body.classList.toggle('overflow-hidden');
       document.getElementById('header')?.classList.toggle('h-screen');
@@ -70,6 +77,8 @@ import { UI } from 'astrowind:config';
 
       document.documentElement.classList.toggle('dark');
       localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      // Keep the docs (Starlight) in step.
+      localStorage.setItem('starlight-theme', localStorage.theme);
     });
 
     attachEvent('[data-aw-social-share]', 'click', function (_, elem) {
@@ -105,7 +114,7 @@ import { UI } from 'astrowind:config';
       newlink.click();
     });
 
-    const screenSize = window.matchMedia('(max-width: 767px)');
+    const screenSize = window.matchMedia('(max-width: 1023px)');
     screenSize.addEventListener('change', function () {
       document.querySelector('[data-aw-toggle-menu]')?.classList.remove('expanded');
       document.body.classList.remove('overflow-hidden');

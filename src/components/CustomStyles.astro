@@ -21,9 +21,9 @@ import '@fontsource-variable/inter';
 
 <style is:inline>
   :root {
-    --aw-font-sans: 'InterVariable';
-    --aw-font-serif: 'InterVariable';
-    --aw-font-heading: 'InterVariable';
+    --aw-font-sans: 'Inter Variable';
+    --aw-font-serif: 'Inter Variable';
+    --aw-font-heading: 'Inter Variable';
 
     --aw-color-primary: #0ea5e9;
     --aw-color-secondary: #64748b;
@@ -34,7 +34,8 @@ import '@fontsource-variable/inter';
     --aw-color-text-muted: rgb(16 16 16 / 66%);
     --aw-color-bg-page: rgb(255 255 255);
 
-    --aw-color-bg-page-dark: rgb(3 6 32);
+    /* Dark sections, the footer and menus in dark mode: zinc-900, a shade below the page. */
+    --aw-color-bg-page-dark: rgb(24 24 27);
 
     ::selection {
       background-color: lavender;
@@ -42,18 +43,43 @@ import '@fontsource-variable/inter';
   }
 
   .dark {
-    --aw-font-sans: 'InterVariable';
-    --aw-font-serif: 'InterVariable';
-    --aw-font-heading: 'InterVariable';
+    --aw-font-sans: 'Inter Variable';
+    --aw-font-serif: 'Inter Variable';
+    --aw-font-heading: 'Inter Variable';
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    /* The same sky blue as in light mode, the docs and Lychee itself. */
+    --aw-color-primary: #0ea5e9;
+    --aw-color-secondary: #0284c7;
+    --aw-color-accent: #6366f1;
 
     --aw-color-text-heading: rgb(247, 248, 248);
     --aw-color-text-default: rgb(229 236 246);
     --aw-color-text-muted: rgb(229 236 246 / 66%);
-    --aw-color-bg-page: rgb(29, 29, 30);
+    --aw-color-bg-page: rgb(29 29 30);
+
+    /* Dark mode is charcoal, as in Lychee: the blue-tinted slate and gray turn to zinc. */
+    --color-slate-50: oklch(98.5% 0 none);
+    --color-slate-100: oklch(96.7% 0.001 286.375);
+    --color-slate-200: oklch(92% 0.004 286.32);
+    --color-slate-300: oklch(87.1% 0.006 286.286);
+    --color-slate-400: oklch(70.5% 0.015 286.067);
+    --color-slate-500: oklch(55.2% 0.016 285.938);
+    --color-slate-600: oklch(44.2% 0.017 285.786);
+    --color-slate-700: oklch(37% 0.013 285.805);
+    --color-slate-800: oklch(27.4% 0.006 286.033);
+    --color-slate-900: oklch(21% 0.006 285.885);
+    --color-slate-950: oklch(14.1% 0.005 285.823);
+    --color-gray-50: oklch(98.5% 0 none);
+    --color-gray-100: oklch(96.7% 0.001 286.375);
+    --color-gray-200: oklch(92% 0.004 286.32);
+    --color-gray-300: oklch(87.1% 0.006 286.286);
+    --color-gray-400: oklch(70.5% 0.015 286.067);
+    --color-gray-500: oklch(55.2% 0.016 285.938);
+    --color-gray-600: oklch(44.2% 0.017 285.786);
+    --color-gray-700: oklch(37% 0.013 285.805);
+    --color-gray-800: oklch(27.4% 0.006 286.033);
+    --color-gray-900: oklch(21% 0.006 285.885);
+    --color-gray-950: oklch(14.1% 0.005 285.823);
 
     ::selection {
       background-color: black;

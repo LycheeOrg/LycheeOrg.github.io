@@ -7,6 +7,8 @@ sidebar:
 
 Frame turns Lychee into a digital photo frame: opening `/frame` goes fullscreen and cycles through random photos one at a time, each shown centered over a blurred, full-bleed copy of itself.
 
+<a href="/docs/img/features/frame.webp" title="Open the full-size screenshot"><img src="/docs/img/features/frame.webp" alt="Frame showing a photo over a blurred copy of itself, with the clock and the photo information." width="1440" height="810" loading="lazy" /></a>
+
 ## How it works
 
 - Each cycle picks a random photo — from a specific album if `random_album_id` is configured, or otherwise from every photo you're allowed to search across the whole gallery.
@@ -32,9 +34,9 @@ Frame turns Lychee into a digital photo frame: opening `/frame` goes fullscreen 
 
 `hide_nsfw_in_frame`, under [Sensitive Albums](/docs/getting-started/settings/#sensitive-albums), additionally controls whether sensitive photos can appear in the rotation.
 
-## Clock and photo information (v8)
+## Clock and photo information
 
-The v8 Frame can show two optional boxes over the photo:
+Frame can show two optional boxes over the photo:
 
 - a **clock box** with the current time (`24h` or `12h`) and/or date, from the device clock;
 - an **info box** with the photo title, the albums holding the photo (in frames drawing from the whole gallery or from sub-albums) and EXIF data (exposure, camera and lens, date taken).

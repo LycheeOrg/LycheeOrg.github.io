@@ -13,7 +13,7 @@ layout: '~/layouts/MarkdownLayout.astro'
 
 LycheeOrg is committed to protecting the privacy of its users. This Privacy Policy outlines how we handle personal data and what measures we take to ensure your privacy.
 
-#### On LycheeOrg and pr.lycheeorg.dev
+#### On LycheeOrg and lycheeorg.dev
 
 - LycheeOrg does not collect any personal data from its users.
 - LycheeOrg does not use cookies or any other tracking technologies.

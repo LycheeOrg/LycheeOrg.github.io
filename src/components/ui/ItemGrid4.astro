@@ -5,6 +5,16 @@ import Button from './Button.astro';
 
 const { items = [], columns, classes = {} } = Astro.props;
 
+// Images show at 80 px: ask GitHub for 160 px avatars (sharp on 2x screens) instead of the
+// full size, about 4 KB each instead of 20 KB.
+const AVATAR_SIZE = 160;
+const avatarSrc = (src: string): string => {
+  if (!src.startsWith('https://avatars.githubusercontent.com/')) return src;
+  const url = new URL(src);
+  url.searchParams.set('s', String(AVATAR_SIZE));
+  return url.toString();
+};
+
 const {
   container: containerClass = '',
   panel: panelClass = '',
@@ -35,7 +45,15 @@ const {
           <div class={twMerge('flex flex-col max-w-md', panelClass, itemClasses?.panel)}>
             <div class="flex justify-center">
               {(image) && (
-                <img src={image.src} alt="A bird." class=" rounded-full h-20 w-20" />
+                <img
+                  src={avatarSrc(image.src)}
+                  alt={image.alt ?? ''}
+                  width="80"
+                  height="80"
+                  loading="lazy"
+                  decoding="async"
+                  class="rounded-full h-20 w-20"
+                />
               )}
             </div>
             <div class="mt-0.5">

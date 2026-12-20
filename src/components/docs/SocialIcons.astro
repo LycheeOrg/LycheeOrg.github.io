@@ -1,0 +1,46 @@
+---
+// Replaces Starlight's SocialIcons: the docs header gets the site's own menu links,
+// so the docs read as part of lycheeorg.dev rather than a separate product.
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+
+const links = [
+  { text: 'Blog', href: '/blog/' },
+  { text: 'About us', href: '/support/' },
+  { text: 'Roadmap', href: '/roadmap/' },
+  { text: 'Lychee <span class="se">SE</span>', href: '/get-supporter-edition/' },
+];
+---
+
+<nav class="site-links" aria-label="Lychee website">
+  {links.map(({ text, href }) => <a href={href} set:html={text} />)}
+</nav>
+<Default />
+
+<style>
+  .site-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+  }
+  .site-links a {
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .site-links a:hover {
+    color: var(--sl-color-white);
+  }
+  /* Inserted with set:html, so out of reach of the scoped styles. */
+  .site-links :global(.se) {
+    color: #0ea5e9;
+  }
+  /* In the header between the phone and wide layouts, the search box needs the room. */
+  @media (min-width: 50rem) and (max-width: 72rem) {
+    :global(.header) .site-links {
+      display: none;
+    }
+  }
+</style>

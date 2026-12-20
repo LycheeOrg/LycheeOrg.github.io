@@ -12,6 +12,8 @@ Smart Albums collect photos automatically based on a condition, instead of requi
 
 Both kinds re-evaluate their contents live, so a photo appears or disappears the moment it stops/starts matching — there's nothing to keep in sync manually.
 
+<a href="/docs/img/features/smart-albums.webp" title="Open the full-size screenshot"><img src="/docs/img/features/smart-albums.webp" alt="The smart albums at the top of the gallery: Highlighted, On This Day and 5 Stars." width="900" height="400" loading="lazy" /></a>
+
 ## Built-in smart albums
 
 | Album              | Shows                                                                                          | Setting (default)            |
@@ -71,7 +73,7 @@ By default, photos in [sensitive albums](/docs/features/sensitive-albums/) (mark
 Unlike the built-in ones above, these are albums you explicitly create, with your own title and (optionally) a chosen cover photo — they just don't have photos manually assigned to them. Instead, you pick a set of tags or people and a match mode:
 
 - **Tag Albums** — automatically include every photo carrying one or more chosen tags, matched with AND/OR logic. See [Tagging](/docs/features/tagging/).
-- **Person Albums** (v8) — automatically include every photo containing one or more chosen people, matched with AND/OR logic. See [Facial Recognition](/docs/features/facial-recognition/#people-and-person-albums).
+- **Person Albums** — automatically include every photo containing one or more chosen people, matched with AND/OR logic. See [Facial Recognition](/docs/features/facial-recognition/#person-albums).
 
 Like the built-in albums, both re-evaluate live — tag or re-tag a photo (or re-run face detection) and matching tag/person albums update immediately. Expert settings `TA_override_visibility` and `PA_override_visibility` mirror `SA_override_visibility` above for tag albums and person albums.
 

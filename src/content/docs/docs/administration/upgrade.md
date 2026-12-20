@@ -2,7 +2,7 @@
 title: "Upgrading to version 7"
 description: "Migration guides for upgrading between major Lychee versions."
 sidebar:
-  order: 3
+  order: 5
 ---
 
 :::tip[Already on version 7?]

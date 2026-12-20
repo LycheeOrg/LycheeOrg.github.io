@@ -4,42 +4,32 @@
   --sl-color-accent: #0ea5e9;
   --sl-color-accent-high: #e0f2fe;
 
+  /* Dark mode: charcoal, like the rest of the site and Lychee (zinc greys, #1d1d1e page). */
   --sl-color-white: #ffffff;
-  --sl-color-gray-1: #e2e8f0;
-  --sl-color-gray-2: #cbd5e1;
-  --sl-color-gray-3: #94a3b8;
-  --sl-color-gray-4: #475569;
-  --sl-color-gray-5: #334155;
-  --sl-color-gray-6: #1e293b;
-  --sl-color-gray-7: #0f172a;
-  --sl-color-black: #020617;
+  --sl-color-gray-1: #e4e4e7;
+  --sl-color-gray-2: #d4d4d8;
+  --sl-color-gray-3: #a1a1aa;
+  --sl-color-gray-4: #52525b;
+  --sl-color-gray-5: #3f3f46;
+  --sl-color-gray-6: #27272a;
+  --sl-color-gray-7: #222224;
+  --sl-color-black: #1d1d1e;
 
-  --sl-font: 'InterVariable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+  --sl-font: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
 }
 
-.sl-markdown-content h2,
-.sl-markdown-content h3 {
-  position: relative;
+/* The header bar is the page colour in both themes, as on the rest of the site. */
+:root {
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-sidebar: var(--sl-color-black);
 }
 
-.sl-markdown-content h2::before {
-  font-size: 2.5rem;
-  margin-left: -30px;
-  margin-top: -4px;
-}
-.sl-markdown-content h3::before {
-  font-size: 2rem;
-  margin-left: -25px;
-  margin-top: -2px;
-}
-
-.sl-markdown-content h2::before,
-.sl-markdown-content h3::before {
-  content: '#';
-  font-weight: 400;
-  position: absolute;
-  color: var(--sl-color-accent);
+/* The wordmark as on the site: bold, black in light mode and white in dark mode. */
+.site-title {
+  color: var(--sl-color-white);
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
 .se-tag,

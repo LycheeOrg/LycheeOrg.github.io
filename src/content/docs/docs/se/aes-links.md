@@ -2,7 +2,7 @@
 title: Secure Image Links
 description: Encrypt and sign image links to prevent hotlinking, URL tampering, and path traversal.
 sidebar:
-  order: 5
+  order: 16
   badge:
     text: SE on v7
     variant: tip

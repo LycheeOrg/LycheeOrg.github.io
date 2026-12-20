@@ -2,7 +2,7 @@
 title: "API"
 description: "Lychee API documentation and entry points."
 sidebar:
-  order: 7
+  order: 9
 ---
 
 The current API provide the following entry points:
