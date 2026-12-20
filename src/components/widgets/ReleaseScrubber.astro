@@ -1,0 +1,377 @@
+---
+/**
+ * A date scrubber for the release timeline, after the one in Lychee's own timeline
+ * (TimelineDatesV3.vue): a rail on the right edge with a label per year and a dot per month,
+ * an area graph of the releases per month behind them,
+ * a playhead that follows the scroll, and, while hovering or dragging, a lens that magnifies
+ * the releases around the pointer plus a pill with the release under it.
+ *
+ * It reads the page: every `[data-release]` element inside `[data-release-list]`, with the
+ * version in `data-release` and the date in `data-date`.
+ */
+---
+
+<div
+  data-release-scrubber
+  class="fixed right-0 bottom-0 z-30 w-14 select-none touch-none bg-page opacity-0 pointer-events-none transition-opacity duration-200 print:hidden"
+  aria-hidden="true"
+>
+  <!-- Releases per month: a smooth area growing from the right edge, behind the years. -->
+  <svg data-scrubber-graph class="absolute inset-0 w-full h-full pointer-events-none">
+    <path data-scrubber-area fill="var(--aw-color-primary)" fill-opacity="0.25"></path>
+  </svg>
+  <div data-scrubber-ticks></div>
+
+  <!-- Playhead: follows the scroll position. -->
+  <div data-scrubber-playhead class="absolute inset-x-0 h-0 pointer-events-none">
+    <div
+      class="absolute left-2 right-2 -top-px h-0.5 rounded-full bg-primary shadow-[0_0_10px_var(--aw-color-primary)]"
+    >
+    </div>
+  </div>
+
+  <!-- Lens: the releases around the pointer, magnified. -->
+  <div
+    data-scrubber-lens
+    class="absolute right-0 w-52 origin-right pointer-events-none transition duration-150 opacity-0 scale-x-50 motion-reduce:transition-none"
+  >
+    <div class="absolute inset-0 backdrop-blur-sm mask-[linear-gradient(90deg,transparent,#000_26%)]"></div>
+    <div data-scrubber-lens-items class="absolute inset-0 overflow-hidden text-right"></div>
+    <div data-scrubber-focal class="absolute left-[48%] right-2 h-0 pointer-events-none">
+      <div class="absolute inset-0 -top-px h-0.5 rounded-full bg-primary shadow-[0_0_10px_var(--aw-color-primary)]">
+      </div>
+    </div>
+  </div>
+
+  <!-- Pill: the release under the pointer. -->
+  <div
+    data-scrubber-pill
+    class="absolute right-29 -translate-y-1/2 rounded-lg border border-gray-200 dark:border-slate-700 bg-page px-3 py-1.5 text-xs font-semibold whitespace-nowrap shadow-lg pointer-events-none opacity-0 transition-opacity duration-150 max-sm:hidden"
+  >
+  </div>
+</div>
+
+<script>
+  // Lychee's defaults: timeline_lens_height, timeline_lens_magnification, timeline_lens_falloff.
+  const LENS_HEIGHT = 230;
+  const LENS_MAGNIFICATION = 5.5;
+  const LENS_FALLOFF = 1.7;
+
+  type Release = { el: HTMLElement; version: string; date: string; year: string; month: number; top: number };
+  type LensItem = { release: Release; y: number; w: number; fs: number; d: number };
+
+  let teardown: AbortController | null = null;
+
+  function init(): void {
+    teardown?.abort();
+    const rail = document.querySelector<HTMLElement>('[data-release-scrubber]');
+    const list = document.querySelector<HTMLElement>('[data-release-list]');
+    if (!rail || !list) return;
+
+    const ticks = rail.querySelector<HTMLElement>('[data-scrubber-ticks]')!;
+    const graph = rail.querySelector<SVGPathElement>('[data-scrubber-area]')!;
+    const playhead = rail.querySelector<HTMLElement>('[data-scrubber-playhead]')!;
+    const lens = rail.querySelector<HTMLElement>('[data-scrubber-lens]')!;
+    const lensItems = rail.querySelector<HTMLElement>('[data-scrubber-lens-items]')!;
+    const focalLine = rail.querySelector<HTMLElement>('[data-scrubber-focal]')!;
+    const pill = rail.querySelector<HTMLElement>('[data-scrubber-pill]')!;
+    const header = document.getElementById('header');
+
+    teardown = new AbortController();
+    const { signal } = teardown;
+
+    const releases: Release[] = [...list.querySelectorAll<HTMLElement>('[data-release]')].map((el) => {
+      const date = el.dataset.date ?? '';
+      const parsed = new Date(date);
+      return {
+        el,
+        version: el.dataset.release ?? '',
+        date,
+        year: String(parsed.getFullYear()),
+        month: parsed.getFullYear() * 12 + parsed.getMonth(),
+        top: 0,
+      };
+    });
+    if (releases.length === 0) return;
+
+    // Geometry, in page pixels: where the list sits, how tall it is, and the rail's own box.
+    let listTop = 0;
+    let listHeight = 1;
+    let railTop = 0;
+    let railHeight = 1;
+    let hovering = false;
+    let dragging = false;
+    let cursorY = 0;
+    let highlighted = '';
+
+    const clamp = (value: number, min: number, max: number): number => Math.max(min, Math.min(max, value));
+    /** A position in the list (px from its top) → a position on the rail. */
+    const toRail = (contentTop: number): number => (contentTop / listHeight) * railHeight;
+    /** The release whose row holds this position in the list: the last one starting at or above it. */
+    function releaseAt(contentPx: number): Release {
+      let lo = 0;
+      let hi = releases.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (releases[mid].top <= contentPx) lo = mid;
+        else hi = mid - 1;
+      }
+      return releases[lo];
+    }
+    /** The list position at the top of the visible page, below the sticky header. */
+    const scrollOffset = (): number => window.scrollY + railTop - listTop;
+
+    /** The rail starts under the header, wherever that is now (the banner above it scrolls away). */
+    function placeRail(): boolean {
+      const top = header ? Math.round(Math.max(0, header.getBoundingClientRect().bottom)) : 0;
+      const height = Math.max(1, window.innerHeight - top);
+      if (top === railTop && height === railHeight) return false;
+      railTop = top;
+      railHeight = height;
+      rail!.style.top = `${railTop}px`;
+      return true;
+    }
+
+    function measure(): void {
+      placeRail();
+      const box = list!.getBoundingClientRect();
+      listTop = box.top + window.scrollY;
+      listHeight = Math.max(1, box.height);
+      for (const release of releases) {
+        release.top = release.el.getBoundingClientRect().top + window.scrollY - listTop;
+      }
+      drawTicks();
+      sync();
+    }
+
+    // Resting state: a label where each year starts, a dot where each month starts.
+    // Ticks that would collide are dropped, so the ones shown stay true to the page.
+    function drawTicks(): void {
+      const html: string[] = [];
+      // Labels first, so that dots can keep clear of the labels on both sides.
+      const labels: number[] = [];
+      let year = '';
+      for (const release of releases) {
+        if (release.year === year) continue;
+        year = release.year;
+        const y = clamp(toRail(release.top), 10, railHeight - 10);
+        if (labels.length > 0 && y - labels[labels.length - 1] < 16) continue;
+        labels.push(y);
+        html.push(
+          `<span data-year="${year}" class="absolute right-3 -translate-y-1/2 text-xs font-bold text-muted pointer-events-none" style="top:${y}px">${year}</span>`
+        );
+      }
+      let month = -1;
+      let lastDot = -Infinity;
+      for (const release of releases) {
+        if (release.month === month) continue;
+        month = release.month;
+        const y = clamp(toRail(release.top), 10, railHeight - 10);
+        if (y - lastDot < 6 || labels.some((label) => Math.abs(label - y) < 12)) continue;
+        lastDot = y;
+        html.push(
+          `<span class="absolute right-3 -translate-y-1/2 block w-1 h-1 rounded-full bg-gray-400 dark:bg-slate-500 pointer-events-none" style="top:${y}px"></span>`
+        );
+      }
+      ticks.innerHTML = html.join('');
+      drawGraph();
+      highlighted = '';
+    }
+
+    // The number of releases per month, as a smooth area: each month sits where its releases
+    // are on the rail, and reaches further left the more releases it had.
+    function drawGraph(): void {
+      const width = rail!.clientWidth;
+      const months: { y: number; count: number; month: number }[] = [];
+      for (const release of releases) {
+        const y = toRail(release.top);
+        const current = months[months.length - 1];
+        if (current && current.month === release.month) {
+          current.y = (current.y * current.count + y) / (current.count + 1);
+          current.count += 1;
+          continue;
+        }
+        // Months without a release in between: back to zero, halfway.
+        if (current && Math.abs(current.month - release.month) > 1) {
+          months.push({ y: (toRail(release.top) + current.y) / 2, count: 0, month: release.month });
+        }
+        months.push({ y, count: 1, month: release.month });
+      }
+      // The zero months above only mark the gap: they do not stand for the next month.
+      const peak = Math.max(...months.map((month) => month.count));
+      const points = [
+        { x: width, y: 0 },
+        ...months.map((month) => ({ x: width - (month.count / peak) * (width - 6), y: month.y })),
+        { x: width, y: railHeight },
+      ];
+      // Smooth: each segment leaves and arrives vertically, so the curve never overshoots.
+      let path = `M${width} 0`;
+      for (let i = 1; i < points.length; i++) {
+        const middle = (points[i - 1].y + points[i].y) / 2;
+        path += ` C${points[i - 1].x.toFixed(1)} ${middle.toFixed(1)} ${points[i].x.toFixed(1)} ${middle.toFixed(1)} ${points[i].x.toFixed(1)} ${points[i].y.toFixed(1)}`;
+      }
+      graph.setAttribute('d', `${path} Z`);
+    }
+
+    function highlight(year: string): void {
+      if (year === highlighted) return;
+      highlighted = year;
+      for (const label of ticks.querySelectorAll<HTMLElement>('[data-year]')) {
+        const active = label.dataset.year === year;
+        label.classList.toggle('text-primary', active);
+        label.classList.toggle('text-muted', !active);
+      }
+    }
+
+    // Shown only while the list is on screen; the playhead follows the scroll.
+    function sync(): void {
+      if (placeRail()) drawTicks();
+      const offset = scrollOffset();
+      const visible = offset > -railHeight * 0.6 && offset < listHeight - railHeight * 0.3;
+      rail!.classList.toggle('opacity-0', !visible);
+      rail!.classList.toggle('pointer-events-none', !visible);
+      playhead.style.top = `${clamp(toRail(offset), 0, railHeight)}px`;
+      if (!hovering) highlight(releaseAt(clamp(offset, 0, listHeight)).year);
+    }
+
+    // The lens: a fisheye view of the releases around the pointer (the maths is Lychee's).
+    function drawLens(): void {
+      const lensTop = clamp(cursorY - LENS_HEIGHT / 2, 0, Math.max(0, railHeight - LENS_HEIGHT));
+      const focal = cursorY - lensTop;
+      const reach = (LENS_HEIGHT / 2 / LENS_MAGNIFICATION) * 2.4;
+
+      const candidates: LensItem[] = [];
+      for (const release of releases) {
+        const source = toRail(release.top) - cursorY;
+        if (Math.abs(source) > reach) continue;
+        const t = source / reach;
+        const span = t < 0 ? focal : LENS_HEIGHT - focal;
+        const y = (Math.tanh(t * LENS_FALLOFF) / Math.tanh(LENS_FALLOFF)) * span + focal;
+        if (y < 8 || y > LENS_HEIGHT - 8) continue;
+        const w = 1 - Math.min(1, Math.abs(t) * 1.25);
+        candidates.push({ release, y, w, fs: 9.5 + w * 5, d: Math.abs(y - focal) });
+      }
+
+      // Keep the release nearest the focal line, then sweep outwards and drop what would overlap.
+      const kept: LensItem[] = [];
+      if (candidates.length > 0) {
+        let focalIndex = 0;
+        candidates.forEach((candidate, i) => {
+          if (candidate.d < candidates[focalIndex].d) focalIndex = i;
+        });
+        kept.push(candidates[focalIndex]);
+        for (const step of [1, -1]) {
+          let last = candidates[focalIndex];
+          for (let i = focalIndex + step; i >= 0 && i < candidates.length; i += step) {
+            const candidate = { ...candidates[i] };
+            const needed = Math.max(candidate.fs, last.fs) * 1.35;
+            if (Math.abs(i - focalIndex) === 1 && Math.abs(candidate.y - last.y) < needed) {
+              // The direct neighbours always show: nudged clear of the focal release if need be.
+              candidate.y = last.y + step * needed;
+            } else if (Math.abs(candidate.y - last.y) < needed) {
+              continue;
+            }
+            kept.push(candidate);
+            last = candidate;
+          }
+        }
+      }
+
+      lens.style.top = `${lensTop}px`;
+      lens.style.height = `${LENS_HEIGHT}px`;
+      focalLine.style.top = `${focal}px`;
+      lensItems.innerHTML = kept
+        .map(
+          ({ release, y, w, fs }) =>
+            `<span class="absolute right-3 -translate-y-1/2 whitespace-nowrap font-mono ${w > 0.75 ? '' : 'text-muted'}" style="top:${y}px;font-size:${fs}px;opacity:${0.34 + Math.pow(w, 4) * 0.66};font-weight:${w > 0.55 ? 700 : 400}">${release.version}</span>`
+        )
+        .join('');
+    }
+
+    function drawHover(): void {
+      lens.classList.toggle('opacity-0', !hovering);
+      lens.classList.toggle('scale-x-50', !hovering);
+      pill.classList.toggle('opacity-0', !hovering);
+      if (!hovering) {
+        sync();
+        return;
+      }
+      const release = releaseAt((cursorY / railHeight) * listHeight);
+      pill.style.top = `${cursorY}px`;
+      pill.innerHTML = `${release.version}<span class="ml-2 font-mono font-normal text-muted">${release.date}</span>`;
+      highlight(release.year);
+      drawLens();
+    }
+
+    function track(event: PointerEvent): void {
+      cursorY = clamp(event.clientY - railTop, 0, railHeight);
+      hovering = true;
+      drawHover();
+    }
+
+    let scrubPending = false;
+    function scrub(): void {
+      if (scrubPending) return;
+      scrubPending = true;
+      requestAnimationFrame(() => {
+        scrubPending = false;
+        const target = listTop - railTop + (cursorY / railHeight) * listHeight;
+        window.scrollTo({ top: target, behavior: 'instant' });
+      });
+    }
+
+    rail.addEventListener(
+      'pointerdown',
+      (event) => {
+        track(event);
+        dragging = true;
+        rail.setPointerCapture(event.pointerId);
+        scrub();
+      },
+      { signal }
+    );
+    rail.addEventListener(
+      'pointermove',
+      (event) => {
+        track(event);
+        if (dragging) scrub();
+      },
+      { signal }
+    );
+    const release = (event: PointerEvent): void => {
+      if (dragging) {
+        dragging = false;
+        rail.releasePointerCapture(event.pointerId);
+      }
+      // After a touch there is no pointer left over the rail: close the lens.
+      if (event.pointerType !== 'mouse') {
+        hovering = false;
+        drawHover();
+      }
+    };
+    rail.addEventListener('pointerup', release, { signal });
+    rail.addEventListener('pointercancel', release, { signal });
+    rail.addEventListener(
+      'pointerleave',
+      () => {
+        if (dragging) return;
+        hovering = false;
+        drawHover();
+      },
+      { signal }
+    );
+
+    window.addEventListener('scroll', sync, { passive: true, signal });
+    window.addEventListener('resize', measure, { signal });
+    // The header changes height once scrolled, and fonts or images may shift the list.
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    if (header) observer.observe(header);
+    signal.addEventListener('abort', () => observer.disconnect());
+
+    measure();
+  }
+
+  // The site uses view transitions: set up on every navigation, not only the first load.
+  document.addEventListener('astro:page-load', init);
+</script>
