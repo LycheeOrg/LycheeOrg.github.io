@@ -111,7 +111,7 @@ Additionally, we would like to thank @dersefurkan, @TheBullRing, @RahilSahu for 
 
 #### New Contributors
 
-* @zyl71 made their first contribution in https://github.com/LycheeOrg/Lychee/pull/5002
+* @zyl71 made their first contribution in #5002 ([a2bbfea](https://github.com/LycheeOrg/Lychee/commit/a2bbfea89c9d0dcca38e3962c735809679f8041b))
 * @alfa-reza made their first contribution in https://github.com/LycheeOrg/Lychee/pull/5051
 * @TomasVotruba made their first contribution in https://github.com/LycheeOrg/Lychee/pull/5088
 * @defusioner made their first contribution in https://github.com/LycheeOrg/Lychee/pull/5133
@@ -1523,7 +1523,7 @@ This is a small update which contains a few quality of life improvements, bug fi
 More importantly, it fixes the migrations from any older versions so that you are not blocked anymore due to an error 500.
 
 One of the notable change, is that we are now creating `.sigstore.json` files instead of `.asc` files when signing the releases.
-This means that you will need to update your verification process accordingly. Please check out our [Code Signing documentation](https://github.com/LycheeOrg/Lychee/blob/master/docs/Code-signing.md).
+This means that you will need to update your verification process accordingly. Please check out our [Code Signing documentation](https://github.com/LycheeOrg/Lychee/blob/137893cffa99a2d2a51b0322b36440e98e828677/docs/Code-signing.md).
 
 #### Most notable changes
 
@@ -1563,7 +1563,7 @@ This means that you will need to update your verification process accordingly. P
   > This option is available in the gallery settings.
 * `new` #3773 : create sigstore.json instead of .asc by @ildyria.
   > As per the update of cosign, we are no longer creating `.asc` files but `.sigstore.json` files instead.
-  > Have a look at our [Code Signing documentation](https://github.com/LycheeOrg/Lychee/blob/master/docs/Code-signing.md) for more information.
+  > Have a look at our [Code Signing documentation](https://github.com/LycheeOrg/Lychee/blob/137893cffa99a2d2a51b0322b36440e98e828677/docs/Code-signing.md) for more information.
 
 #### New Contributors
 
@@ -3621,7 +3621,7 @@ Released on Jan 4, 2023
   > This reduces the risk of bugs.
 * `rm` #1673 : Nuke demo generator, does not reflect the latest version by @ildyria
   > This removes the /demo page which was used to generate AJAX response in order to mock a
-  > server response on the [demo](https://lychee-demo.fly.dev/) page of Lychee.
+  > server response on the demo page of Lychee.
 * `new` #1671 : Ensure php version is correct prior migrations by @ildyria
   > Before running any migration, we are not verifying that the required minimum version of PHP is used.
 * `fixes` #1684 : Fix on HasAdminUser by @ildyria
