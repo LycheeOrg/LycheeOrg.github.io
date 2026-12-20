@@ -1,6 +1,11 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import { releases } from '~/data/releases';
+import { releases, LYCHEEORG_START, yearsSince } from '~/data/releases';
+
+// Ages at build time: the journey counts from LycheeOrg's start (like the release count),
+// the evolution banner from v4.0.0, the Laravel rewrite.
+const journeyYears = yearsSince(LYCHEEORG_START);
+const evolutionYears = yearsSince(releases.find((r) => r.version === 'v4.0.0')?.date ?? '2020-04-18', 0.5);
 
 const metadata = {
   title: 'Roadmap - Lychee Release History',
@@ -56,7 +61,7 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
           <div class="text-sm text-gray-600 dark:text-gray-400 uppercase tracking-wide">Total Releases</div>
         </div>
         <div class="space-y-2">
-          <div class="text-4xl font-bold text-primary">6</div>
+          <div class="text-4xl font-bold text-primary">{journeyYears}</div>
           <div class="text-sm text-gray-600 dark:text-gray-400 uppercase tracking-wide">Years Journey</div>
         </div>
         <div class="space-y-2">
@@ -215,7 +220,7 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path>
           </svg>
           <span class="text-sm font-semibold text-gray-700 dark:text-gray-300">
-            From Laravel backend to Vue3 frontend to FrankenPHP — 5.5 years of continuous evolution
+            From Laravel backend to Vue3 frontend to FrankenPHP — {evolutionYears} years of continuous evolution
           </span>
         </div>
       </div>

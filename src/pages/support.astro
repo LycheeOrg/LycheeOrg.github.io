@@ -8,10 +8,63 @@ import Hero from '~/components/widgets/Hero.astro';
 import Stats from '~/components/widgets/Stats.astro';
 // import Steps2 from '~/components/widgets/Steps2.astro';
 import Layout from '~/layouts/PageLayout.astro';
+import { LYCHEEORG_START } from '~/data/releases';
 
 const metadata = {
   title: 'Supporting Lychee',
 };
+
+// Meet the team: the Devs figure counts this list.
+const team = [
+  {
+    title: 'ildyria (Benoît Viguier)',
+    image: {
+      src: 'https://avatars.githubusercontent.com/u/627094?s=400&v=4',
+      alt: 'ildyria',
+    },
+    description: 'Main dev.',
+  },
+  {
+    title: 'd7415 (Martin Stone)',
+    image: {
+      src: 'https://avatars.githubusercontent.com/u/1611702?v=4',
+      alt: 'd7415',
+    },
+    description: 'Main reviewer.',
+  },
+  {
+    title: 'mlapaglia (Matt LaPaglia)',
+    image: {
+      src: 'https://avatars.githubusercontent.com/u/4184746?v=4',
+      alt: 'mlapaglia',
+    },
+    description: 'dev.',
+  },
+  {
+    title: 'JasonMillward (Jason)',
+    image: {
+      src: 'https://avatars.githubusercontent.com/u/1149781?v=4',
+      alt: 'JasonMillward',
+    },
+    description: 'reviewer.',
+  },
+  {
+    title: 'cdzombak (Chris Dzombak)',
+    image: {
+      src: 'https://avatars.githubusercontent.com/u/102904?v=4',
+      alt: 'cdzombak',
+    },
+    description: 'dev.',
+  },
+  {
+    title: 'tkulev (Tihomil Kulev)',
+    image: {
+      src: 'https://avatars.githubusercontent.com/u/149415?v=4',
+      alt: 'tkulev',
+    },
+    description: 'dev.',
+  },
+];
 ---
 
 <Layout metadata={metadata}>
@@ -36,8 +89,8 @@ const metadata = {
   <Stats
     title="Statistics."
     stats={[
-      { title: 'Started', amount: '2018' },
-      { title: 'Devs', amount: '5' },
+      { title: 'Started', amount: String(LYCHEEORG_START.getFullYear()) },
+      { title: 'Devs', amount: String(team.length) },
       { title: 'Lines of Code', amount: '380K' },
     ]}
   />
@@ -45,56 +98,7 @@ const metadata = {
   <Features5
     title="Meet the team"
     columns={2}
-    items={[
-      {
-        title: 'ildyria (Benoît Viguier)',
-        image: {
-          src: 'https://avatars.githubusercontent.com/u/627094?s=400&v=4',
-          alt: 'ildyria',
-        },
-        description: 'Main dev.',
-      },
-      {
-        title: 'd7415 (Martin Stone)',
-        image: {
-          src: 'https://avatars.githubusercontent.com/u/1611702?v=4',
-          alt: 'd7415',
-        },
-        description: 'Main reviewer.',
-      },
-      {
-        title: 'mlapaglia (Matt LaPaglia)',
-        image: {
-          src: 'https://avatars.githubusercontent.com/u/4184746?v=4',
-          alt: 'mlapaglia',
-        },
-        description: 'dev.',
-      },
-      {
-        title: 'JasonMillward (Jason)',
-        image: {
-          src: 'https://avatars.githubusercontent.com/u/1149781?v=4',
-          alt: 'JasonMillward',
-        },
-        description: 'reviewer.',
-      },
-      {
-        title: 'cdzombak (Chris Dzombak)',
-        image: {
-          src: 'https://avatars.githubusercontent.com/u/102904?v=4',
-          alt: 'cdzombak',
-        },
-        description: 'dev.',
-      },
-      {
-        title: 'tkulev (Tihomil Kulev)',
-        image: {
-          src: 'https://avatars.githubusercontent.com/u/149415?v=4',
-          alt: 'tkulev',
-        },
-        description: 'dev.',
-      },
-    ]}
+    items={team}
   />
 
   <Features3

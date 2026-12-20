@@ -161,3 +161,12 @@ export function releaseVersionToNumber(version: string): number {
   const [major, minor, patch] = version.replace(/^v/, '').split('.').map(Number);
   return major * 10000 + minor * 100 + (patch ?? 0);
 }
+
+/** LycheeOrg was created on GitHub on 29 March 2018. */
+export const LYCHEEORG_START = new Date('2018-03-29');
+
+/** Years from a date to the build, rounded down to `step` (1: whole years, 0.5: half years). */
+export function yearsSince(from: Date | string, step = 1): number {
+  const years = (Date.now() - new Date(from).getTime()) / (365.25 * 24 * 60 * 60 * 1000);
+  return Math.floor(years / step) * step;
+}
