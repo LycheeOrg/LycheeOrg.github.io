@@ -1,0 +1,194 @@
+---
+// The four things Lychee does, one screenshot each. On large screens the screenshot stays in
+// place while the texts scroll past it; on small screens each text has its screenshot under it.
+import { Icon } from 'astro-icon/components';
+import BrowserFrame from './BrowserFrame.astro';
+
+export interface Scene {
+  id: string;
+  label: string;
+  title: string;
+  text: string;
+  link: { text: string; href: string };
+  image: { src: string; alt: string };
+}
+
+export interface Props {
+  scenes: Scene[];
+}
+
+const { scenes } = Astro.props;
+---
+
+<section class="home-split not-prose" data-split>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:grid lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      {
+        scenes.map((scene, idx) => (
+          <article
+            id={scene.id}
+            class="home-split__block scroll-mt-24 py-10 lg:py-0"
+            data-scene={idx}
+            data-active={idx === 0 ? '' : undefined}
+          >
+            <p class="text-sm font-semibold uppercase tracking-widest text-primary">{scene.label}</p>
+            <h2 class="mt-3 font-heading font-bold tracking-tight text-3xl md:text-4xl">{scene.title}</h2>
+            <p class="mt-4 text-lg text-muted">{scene.text}</p>
+            <a
+              href={scene.link.href}
+              class="mt-5 inline-flex items-center gap-1 font-medium text-primary hover:underline"
+            >
+              {scene.link.text}
+              <Icon name="tabler:arrow-right" class="w-4 h-4" />
+            </a>
+            <BrowserFrame class="mt-8 lg:hidden">
+              <img
+                src={scene.image.src}
+                alt={scene.image.alt}
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+                class="block w-full aspect-video object-cover object-top"
+              />
+            </BrowserFrame>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="hidden lg:block lg:col-span-7" aria-hidden="true">
+      <div class="home-split__sticky">
+        <nav class="mb-5 flex justify-center gap-2">
+          {
+            scenes.map((scene, idx) => (
+              <a
+                href={`#${scene.id}`}
+                tabindex="-1"
+                class="home-split__tab"
+                data-scene-tab={idx}
+                data-active={idx === 0 ? '' : undefined}
+              >
+                {scene.label}
+              </a>
+            ))
+          }
+        </nav>
+        <BrowserFrame>
+          <div class="relative aspect-video">
+            {
+              scenes.map((scene, idx) => (
+                <img
+                  src={scene.image.src}
+                  alt=""
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  class="home-split__image"
+                  data-scene-image={idx}
+                  data-active={idx === 0 ? '' : undefined}
+                />
+              ))
+            }
+          </div>
+        </BrowserFrame>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-split__tab {
+    padding: 0.3rem 0.9rem;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--aw-color-text-muted);
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+  .home-split__tab:hover {
+    color: var(--aw-color-text-heading);
+  }
+  .home-split__tab[data-active] {
+    color: var(--aw-color-primary);
+    border-color: rgb(14 165 233 / 0.45);
+    background: rgb(14 165 233 / 0.1);
+  }
+
+  .home-split__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .home-split__image[data-active] {
+    opacity: 1;
+  }
+
+  @media (min-width: 1024px) {
+    .home-split__block {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 75vh;
+      transition: opacity 0.3s ease;
+    }
+    /* Only dim the other texts once the script is following the scroll. */
+    [data-split][data-live] .home-split__block:not([data-active]) {
+      opacity: 0.35;
+    }
+    .home-split__sticky {
+      position: sticky;
+      /* Half the viewport, minus half the height of the tabs and the window. */
+      top: max(6rem, calc(50vh - 15rem));
+      padding-bottom: 4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-split__image,
+    .home-split__block {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  function initSplit() {
+    const root = document.querySelector<HTMLElement>('[data-split]');
+    if (!root || root.dataset.live !== undefined) return;
+    root.dataset.live = '';
+
+    const blocks = [...root.querySelectorAll<HTMLElement>('[data-scene]')];
+    const activate = (idx: string) => {
+      root.querySelectorAll<HTMLElement>('[data-scene], [data-scene-image], [data-scene-tab]').forEach((el) => {
+        const own = el.dataset.scene ?? el.dataset.sceneImage ?? el.dataset.sceneTab;
+        el.toggleAttribute('data-active', own === idx);
+      });
+    };
+
+    // The active text is the one that crosses the middle of the viewport.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) activate((entry.target as HTMLElement).dataset.scene ?? '0');
+        }
+      },
+      { rootMargin: '-50% 0px -50% 0px' }
+    );
+    blocks.forEach((block) => observer.observe(block));
+  }
+
+  document.addEventListener('astro:page-load', initSplit);
+  // When this script arrives after the page has loaded (see the swap in pages/index.astro).
+  if (document.readyState === 'complete') initSplit();
+</script>

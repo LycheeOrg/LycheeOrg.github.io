@@ -1,0 +1,185 @@
+---
+// The lower half of the redesigned homepages, shared by options A and B.
+import { Icon } from 'astro-icon/components';
+import OpenSource from './OpenSource.astro';
+import Wall from './Wall.astro';
+import Button from '~/components/ui/Button.astro';
+import { getRepoStats } from '~/utils/repoStats';
+
+const settings = [
+  {
+    title: 'Your gallery',
+    text: 'Set the layout, the gaps, the row heights and the column widths while the album redraws behind the panel.',
+    link: { text: 'Layouts and sizes', href: '/docs/features/layouts/' },
+    image: {
+      src: '/docs/img/features/gallery-sizes-live.webp',
+      alt: 'The gallery sizes panel open beside an album: sliders for the gap, row height and column widths',
+    },
+  },
+  {
+    title: 'Each album',
+    text: 'Give an album its own sort order, thumbnail ratio and photo layout, without touching the others.',
+    link: { text: 'Album settings', href: '/docs/usage/albums/' },
+    image: {
+      src: '/docs/img/usage/album-settings.webp',
+      alt: 'The settings of an album: title, description, sort orders, thumbnail aspect ratio and photo layout',
+    },
+  },
+  {
+    title: 'Your landing page',
+    text: 'Choose a layout, a background and what the first screen says, and watch the preview follow.',
+    link: { text: 'The landing page', href: '/docs/se/landing-page/' },
+    image: {
+      src: '/docs/img/se/landing-config.webp',
+      alt: 'The settings of the landing page: layout, animation and hero text on the left, a live preview on the right',
+    },
+  },
+];
+
+const values = [
+  {
+    icon: 'tabler:brand-github',
+    title: 'Open',
+    text: 'Lychee is completely <a href="https://github.com/LycheeOrg/Lychee">open-source</a>. Everyone can take advantage of the work we have already done and improve it. We are open for every suggestion or help.',
+  },
+  {
+    icon: 'tabler:lock',
+    title: 'Secure',
+    text: 'Your server, your data, your rules. Never depend on someone else. Lychee is a self-hosted solution, so you are in the full control of your photos.',
+  },
+  {
+    icon: 'tabler:heart',
+    title: 'Beautiful',
+    text: 'Our goal was to create a web app everyone can use. Lychee works intuitive and comes with a stunning, beautiful interface.',
+  },
+  {
+    icon: 'tabler:code',
+    title: 'High quality software',
+    text: 'We pride ourselves on applying best practices in software development. This includes testing, static analysis, proper design pattern &amp; architecture.',
+  },
+  {
+    icon: 'tabler:shield-check',
+    title: 'Ethical Practices',
+    text: 'Lychee is all about staying in control of your data. The gallery comes out of the box without any analytics or other tracking mechanism. Your privacy is one of our priorities.',
+  },
+];
+
+// The figures of the repository, in the style of the Stats widget of the current homepage.
+const stats = await getRepoStats();
+
+const figures = [
+  { amount: stats.downloads, label: 'Downloads' },
+  { amount: stats.stars, label: 'Stars' },
+  { amount: stats.forks, label: 'Forks' },
+  { amount: stats.dockerPulls, label: 'Docker pulls', disclaimer: 'LinuxServer & LycheeOrg combined' },
+];
+---
+
+<!-- Make it your own -->
+<section id="make-it-your-own" class="not-prose scroll-mt-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-16 md:py-24">
+    <div class="max-w-2xl">
+      <h2 class="font-heading font-bold tracking-tight text-3xl md:text-5xl">Make it your own</h2>
+      <p class="mt-4 text-lg text-muted">
+        Lychee comes with sensible defaults, and a setting for nearly everything else.
+      </p>
+    </div>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        settings.map((item) => (
+          <div class="flex flex-col rounded-xl border border-gray-200 dark:border-slate-700 overflow-hidden">
+            <img
+              src={item.image.src}
+              alt={item.image.alt}
+              width="1600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              class="block w-full aspect-video object-cover object-top bg-zinc-900"
+            />
+            <div class="flex flex-col grow p-6">
+              <h3 class="font-heading font-bold text-xl">{item.title}</h3>
+              <p class="mt-2 text-muted grow">{item.text}</p>
+              <a
+                href={item.link.href}
+                class="mt-5 inline-flex items-center gap-1 font-medium text-primary hover:underline"
+              >
+                {item.link.text}
+                <Icon name="tabler:arrow-right" class="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<Wall />
+
+<OpenSource />
+
+<!-- Open, Secure, Beautiful, High quality software, Ethical Practices: the texts of the current homepage, in the cards of this one. -->
+<section id="values" class="not-prose scroll-mt-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 pt-16 md:pt-24">
+    <div class="grid gap-6 md:grid-cols-6">
+      {
+        values.map((item, idx) => (
+          <div
+            class:list={[
+              'home-value rounded-xl border border-gray-200 dark:border-slate-700 p-6 md:p-8',
+              // Three cards on the first row, two wider ones on the second.
+              idx < 3 ? 'md:col-span-2' : 'md:col-span-3',
+            ]}
+          >
+            <Icon name={item.icon} class="w-9 h-9 text-primary icon-light" />
+            <h3 class="mt-5 font-heading font-bold text-xl">{item.title}</h3>
+            <p class="mt-2 text-muted" set:html={item.text} />
+          </div>
+        ))
+      }
+    </div>
+
+    <dl class="mt-16 flex flex-wrap justify-center -m-4 text-center">
+      {
+        figures.map(({ amount, label, disclaimer }) => (
+          <div class="flex flex-col p-4 md:w-1/4 sm:w-1/2 w-full min-w-55 md:border-r md:last:border-none dark:md:border-slate-500">
+            <dt class="order-2 text-sm font-medium uppercase tracking-widest text-gray-800 dark:text-slate-400 lg:text-base">
+              {label}
+            </dt>
+            <dd class="order-1 font-heading text-primary text-[2.6rem] font-bold dark:text-white lg:text-5xl xl:text-6xl">
+              {amount}
+            </dd>
+            {disclaimer && <dd class="order-3 text-xxs text-gray-600 dark:text-slate-500">{disclaimer}</dd>}
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<!-- The call to action of the current homepage, without its raised card: nothing else here is raised. -->
+<section class="not-prose">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 py-16 md:py-24 text-center">
+    <h2 class="font-heading font-bold tracking-tight text-3xl md:text-4xl">Lychee on Docker</h2>
+    <p class="mt-4 text-xl text-muted">Deploy in a matter of seconds with our docker-compose file.</p>
+    <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4 max-w-xs sm:max-w-none mx-auto">
+      <Button
+        variant="primary"
+        href="https://github.com/LycheeOrg/Lychee/blob/master/docker-compose.yaml"
+        target="_blank"
+        icon="tabler:download">Deploy now!</Button
+      >
+      <Button variant="secondary" href="/wizard/" icon="tabler:wand">Docker Compose Wizard</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-value :global(a) {
+    color: var(--aw-color-primary);
+  }
+  .home-value :global(a:hover) {
+    text-decoration: underline;
+  }
+</style>

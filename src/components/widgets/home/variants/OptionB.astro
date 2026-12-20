@@ -1,0 +1,13 @@
+---
+// Option B: one window that starts under the hero, docks to the right and follows the scroll.
+import Hero from '../Hero.astro';
+import Scenes from '../Scenes.astro';
+import Sections from '../Sections.astro';
+import { scenesB } from '~/data/homeScenes';
+---
+
+<Hero pinned />
+
+<Scenes scenes={scenesB} />
+
+<Sections />

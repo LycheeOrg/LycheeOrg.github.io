@@ -1,0 +1,251 @@
+---
+// The four things Lychee does, shown in one browser window. On large screens the window starts
+// full width under the hero, shrinks to the right and stays in place while the texts scroll
+// past it: its content steps from view to view, as if someone were using Lychee. On small
+// screens each text has a screenshot under it.
+import { Icon } from 'astro-icon/components';
+import BrowserFrame from './BrowserFrame.astro';
+
+export interface View {
+  src: string;
+  alt: string;
+  // The path shown in the address bar of the window.
+  path: string;
+}
+
+export interface Scene {
+  id: string;
+  label: string;
+  title: string;
+  text: string;
+  link: { text: string; href: string };
+  views: View[];
+}
+
+export interface Props {
+  scenes: Scene[];
+  host?: string;
+}
+
+const { scenes, host = 'demo.lycheeorg.dev' } = Astro.props;
+---
+
+<section class="home-scenes not-prose" data-scenes data-host={host}>
+  <div class="home-scenes__window" aria-hidden="true">
+    <BrowserFrame url={host + scenes[0].views[0].path}>
+      <div class="relative aspect-video">
+        {
+          scenes.map((scene, sceneIdx) =>
+            scene.views.map((view, viewIdx) => (
+              <img
+                src={view.src}
+                alt=""
+                width="1600"
+                height="900"
+                loading={sceneIdx + viewIdx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                class="home-scenes__image"
+                data-view={`${sceneIdx}-${viewIdx}`}
+                data-path={view.path}
+                data-active={sceneIdx + viewIdx === 0 ? '' : undefined}
+              />
+            ))
+          )
+        }
+      </div>
+    </BrowserFrame>
+  </div>
+
+  <div class="home-scenes__texts">
+    {
+      scenes.map((scene, idx) => (
+        <article
+          id={scene.id}
+          class="home-scenes__block scroll-mt-24 py-10 lg:py-0"
+          data-scene={idx}
+          data-views={scene.views.length}
+          data-active={idx === 0 ? '' : undefined}
+          style={`--views: ${scene.views.length}`}
+        >
+          <div class="home-scenes__copy">
+            <p class="text-sm font-semibold uppercase tracking-widest text-primary">{scene.label}</p>
+            <h2 class="mt-3 font-heading font-bold tracking-tight text-3xl md:text-4xl">{scene.title}</h2>
+            <p class="mt-4 text-lg text-muted">{scene.text}</p>
+            <a
+              href={scene.link.href}
+              class="mt-5 inline-flex items-center gap-1 font-medium text-primary hover:underline"
+            >
+              {scene.link.text}
+              <Icon name="tabler:arrow-right" class="w-4 h-4" />
+            </a>
+            <BrowserFrame class="mt-8 lg:hidden" url={host + scene.views[0].path}>
+              <img
+                src={scene.views[0].src}
+                alt={scene.views[0].alt}
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+                class="block w-full aspect-video object-cover object-top"
+              />
+            </BrowserFrame>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .home-scenes {
+    margin-inline: auto;
+    padding-inline: 1rem;
+    max-width: 80rem;
+  }
+  .home-scenes__window {
+    display: none;
+  }
+
+  .home-scenes__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .home-scenes__image[data-active] {
+    opacity: 1;
+  }
+
+  @media (min-width: 1024px) {
+    .home-scenes {
+      /* --p goes from 0 (the window is full width, under the hero) to 1 (it is docked on the
+         right): the script sets it from the scroll position. */
+      --p: 0;
+      --w: min(100vw - 3rem, 72rem);
+      --shrink: 0.44;
+      --bar: 2.4rem;
+      --full-h: calc(var(--w) * 0.5625 + var(--bar));
+      --small-h: calc(var(--w) * (1 - var(--shrink)) * 0.5625 + var(--bar));
+      --top0: 6rem;
+      /* Docked, the window is centred in the height of the viewport. */
+      --top1: max(var(--top0), calc(50vh - var(--small-h) / 2));
+
+      display: grid;
+      width: var(--w);
+      max-width: none;
+      padding-inline: 0;
+      padding-bottom: 4rem;
+    }
+    .home-scenes__window {
+      display: block;
+      grid-area: 1 / 1;
+      justify-self: end;
+      align-self: start;
+      position: sticky;
+      top: calc(var(--top0) + (var(--top1) - var(--top0)) * var(--p));
+      width: calc(var(--w) * (1 - var(--shrink) * var(--p)));
+      z-index: 1;
+      pointer-events: none;
+    }
+    .home-scenes__texts {
+      grid-area: 1 / 1;
+      width: calc(var(--w) * var(--shrink) - 4rem);
+      /* The first text comes up under the full-width window, and reaches the left column
+         as the window leaves it. */
+      padding-top: calc(var(--full-h) + max(0px, var(--top1) - var(--top0) - 0.12 * var(--full-h)) + 2rem);
+    }
+    /* A text stays in place while the window goes through its views: the more views,
+       the longer the scroll. */
+    .home-scenes__block {
+      min-height: calc(30vh + 30vh * var(--views, 1));
+      transition: opacity 0.3s ease;
+    }
+    .home-scenes__copy {
+      position: sticky;
+      top: calc(50vh - 7rem);
+      padding-bottom: 4rem;
+    }
+    /* Only dim the other texts once the script is following the scroll. */
+    [data-scenes][data-live] .home-scenes__block:not([data-active]) {
+      opacity: 0.35;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-scenes__image,
+    .home-scenes__block {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  let detach: (() => void) | undefined;
+
+  function initScenes() {
+    detach?.();
+    const root = document.querySelector<HTMLElement>('[data-scenes]');
+    if (!root) return;
+    root.dataset.live = '';
+
+    const blocks = [...root.querySelectorAll<HTMLElement>('[data-scene]')];
+    const images = [...root.querySelectorAll<HTMLElement>('[data-view]')];
+    const address = root.querySelector<HTMLElement>('.home-scenes__window .browser-frame__url');
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const clamp = (value: number, max: number) => Math.min(Math.max(value, 0), max);
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      if (!wide.matches) return;
+
+      // How far the window has shrunk: it starts when it reaches its sticky position, and
+      // is done once the page has scrolled 30% of its full height further.
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const top0 = 6 * rem;
+      const fullHeight = root.clientWidth * 0.5625 + 2.4 * rem;
+      const progress = clamp((top0 - root.getBoundingClientRect().top) / (0.3 * fullHeight), 1);
+      root.style.setProperty('--p', progress.toFixed(4));
+
+      // The active text is the last one whose top has passed the middle of the viewport;
+      // its views share its height between them.
+      const middle = window.innerHeight / 2;
+      let scene = 0;
+      let view = 0;
+      blocks.forEach((block, idx) => {
+        const rect = block.getBoundingClientRect();
+        if (idx > 0 && rect.top > middle) return;
+        const count = Number(block.dataset.views ?? 1);
+        scene = idx;
+        view = Math.floor(clamp((middle - rect.top) / rect.height, 0.999) * count);
+      });
+
+      const key = `${scene}-${view}`;
+      blocks.forEach((block, idx) => block.toggleAttribute('data-active', idx === scene));
+      images.forEach((image) => {
+        const active = image.dataset.view === key;
+        image.toggleAttribute('data-active', active);
+        if (active && address) address.textContent = (root.dataset.host ?? '') + (image.dataset.path ?? '');
+      });
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    detach = () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+    update();
+  }
+
+  document.addEventListener('astro:page-load', initScenes);
+  // When this script arrives after the page has loaded (see the swap in HomeVariant.astro).
+  if (document.readyState === 'complete') initScenes();
+</script>

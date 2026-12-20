@@ -1,0 +1,62 @@
+---
+// A dark browser window around a screenshot of Lychee.
+export interface Props {
+  url?: string;
+  class?: string;
+}
+
+const { url = 'demo.lycheeorg.dev', class: className = '' } = Astro.props;
+---
+
+<div class:list={['browser-frame', className]}>
+  <div class="browser-frame__bar" aria-hidden="true">
+    <span class="browser-frame__dot"></span>
+    <span class="browser-frame__dot"></span>
+    <span class="browser-frame__dot"></span>
+    <span class="browser-frame__url">{url}</span>
+  </div>
+  <div class="browser-frame__body">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .browser-frame {
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: #18181b;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.25),
+      0 30px 60px -20px rgb(0 0 0 / 0.45);
+  }
+  .browser-frame__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.85rem;
+    background: #232326;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .browser-frame__dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.18);
+  }
+  .browser-frame__url {
+    margin: 0 auto;
+    /* Balance the three dots, so the address sits in the middle of the bar. */
+    transform: translateX(-1.5rem);
+    padding: 0.1rem 1.25rem;
+    border-radius: 0.4rem;
+    background: rgb(255 255 255 / 0.07);
+    color: rgb(255 255 255 / 0.55);
+    font-size: 0.7rem;
+    line-height: 1.1rem;
+  }
+  .browser-frame__body {
+    position: relative;
+    background: #18181b;
+  }
+</style>

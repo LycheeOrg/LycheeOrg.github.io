@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import Button from '~/components/ui/Button.astro';
+import BrowserFrame from './BrowserFrame.astro';
+import showcase from '~/assets/images/showcase.jpg';
+
+export interface Props {
+  // The scenes bring their own window on large screens: hide the screenshot of the hero there.
+  pinned?: boolean;
+}
+
+const { pinned = false } = Astro.props;
+---
+
+<section class="home-hero relative not-prose overflow-hidden">
+  <div class="home-hero__glow" aria-hidden="true"></div>
+  <div class:list={['relative mx-auto max-w-7xl px-4 sm:px-6 pt-14 md:pt-20', { 'lg:pb-14': pinned }]}>
+    <div class="mx-auto max-w-4xl text-center">
+      <h1 class="font-heading font-bold tracking-tight text-balance text-4xl sm:text-5xl md:text-6xl leading-[1.1]">
+        <span class="sr-only">Lychee: </span>Self-hosted photo-management <span class="text-primary">done right</span>.
+      </h1>
+
+      <p class="mt-6 mx-auto max-w-2xl text-lg md:text-xl text-muted">
+        Lychee is the open-source photo gallery you host yourself.{' '}
+        <a href="#organise" class="home-hero__link">Organise</a>{' '}your library,{' '}
+        <a href="#explore" class="home-hero__link">explore</a>{' '}it by place and date,{' '}
+        <a href="#share" class="home-hero__link">share</a>{' '}it on your terms, and{' '}
+        <a href="#present" class="home-hero__link">present</a>{' '}it the way it deserves.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4 max-w-xs sm:max-w-none mx-auto">
+        <Button variant="primary" href="/docs/getting-started/installation/" icon="tabler:download">Get Lychee</Button>
+        <Button variant="secondary" href="https://demo.lycheeorg.dev" target="_blank" icon="tabler:external-link"
+          >Try the live demo</Button
+        >
+      </div>
+
+      <p class="mt-5 text-sm text-muted">Free and open source. Runs on Docker or any PHP host.</p>
+    </div>
+
+    <div class:list={['home-hero__shot relative mx-auto mt-12 md:mt-16 max-w-6xl', { 'lg:hidden': pinned }]}>
+      <BrowserFrame url="demo.lycheeorg.dev">
+        <Image
+          src={showcase}
+          alt="Lychee showing the Travel album: three sub-albums and a justified grid of photos"
+          widths={[640, 1024, 1536, 2388]}
+          sizes="(max-width: 1200px) 100vw, 1152px"
+          loading="eager"
+          fetchpriority="high"
+          class="block w-full h-auto"
+        />
+      </BrowserFrame>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-hero__glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(55% 45% at 50% 0%, rgb(14 165 233 / 0.2), transparent 70%),
+      radial-gradient(40% 30% at 50% 78%, rgb(14 165 233 / 0.16), transparent 70%);
+  }
+  .home-hero__link {
+    color: var(--aw-color-text-heading);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--aw-color-primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .home-hero__link:hover {
+    color: var(--aw-color-primary);
+  }
+  /* The screenshot runs off the bottom of the hero, like a window peeking over the fold. */
+  .home-hero__shot {
+    margin-bottom: -1px;
+    mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+  }
+</style>
