@@ -1,4 +1,4 @@
-// The scenes of the two redesigned homepages (see src/data/homeExperiment.ts).
+// The scenes of the two redesigned homepages (see src/components/widgets/home/HomeVariant.astro).
 
 // Option A: one screenshot per scene.
 export const scenesA = [

@@ -1,0 +1,65 @@
+---
+// Serves the homepage of master, unless another version is asked for by its link:
+// /?home=a or /?home=b (/?home=current is the default).
+import Current from './variants/Current.astro';
+import OptionA from './variants/OptionA.astro';
+import OptionB from './variants/OptionB.astro';
+
+// The default is in the page itself; the other versions wait in <template> elements, which
+// cost nothing until the script below swaps one in.
+const others = { a: OptionA, b: OptionB };
+const ids = Object.keys(others);
+---
+
+<!-- Picks the version before anything is painted. -->
+<script is:inline data-astro-rerun define:vars={{ ids }}>
+  (function () {
+    const asked = new URLSearchParams(location.search).get('home');
+    window.__homeVariant = ids.indexOf(asked) !== -1 ? asked : null;
+    if (window.__homeVariant) document.documentElement.setAttribute('data-home-swap', '');
+  })();
+</script>
+<style is:inline>
+  html[data-home-swap] [data-home-default] {
+    display: none;
+  }
+</style>
+
+<div data-home-variant="current" data-home-default>
+  <Current />
+</div>
+{
+  Object.entries(others).map(([id, Variant]) => (
+    <template data-home-variant={id}>
+      <Variant />
+    </template>
+  ))
+}
+
+<!-- Swaps the version asked for in. A script that already ran on an earlier visit of this page is not run twice. -->
+<script is:inline data-astro-rerun>
+  (function () {
+    const variant = window.__homeVariant;
+    const live = document.querySelector('[data-home-default]');
+    if (!live) return;
+    if (variant) {
+      const source = document.querySelector('template[data-home-variant="' + variant + '"]');
+      if (source) {
+        const content = source.content.cloneNode(true);
+        const ran = window.__homeScripts || (window.__homeScripts = {});
+        content.querySelectorAll('script').forEach(function (script) {
+          const id = script.src || script.textContent;
+          if (ran[id]) script.remove();
+          else ran[id] = true;
+        });
+        live.replaceChildren(content);
+        live.setAttribute('data-home-variant', variant);
+      }
+      live.removeAttribute('data-home-default');
+      document.documentElement.removeAttribute('data-home-swap');
+    }
+    document.querySelectorAll('template[data-home-variant]').forEach(function (el) {
+      el.remove();
+    });
+  })();
+</script>
