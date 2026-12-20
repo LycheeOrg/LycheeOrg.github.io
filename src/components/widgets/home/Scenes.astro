@@ -246,4 +246,6 @@ const { scenes, host = 'photos.example.com' } = Astro.props;
   }
 
   document.addEventListener('astro:page-load', initScenes);
+  // When this script arrives after the page has loaded (see the swap in pages/index.astro).
+  if (document.readyState === 'complete') initScenes();
 </script>

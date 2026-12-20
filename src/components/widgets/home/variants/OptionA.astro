@@ -1,0 +1,15 @@
+---
+// Option A: hero with its own screenshot, then a small window beside the texts.
+import Hero from '../Hero.astro';
+import ScenesSplit from '../ScenesSplit.astro';
+import Sections from '../Sections.astro';
+import { scenesA } from '~/data/homeScenes';
+---
+
+<Hero />
+
+<div class="pt-10 lg:pt-0">
+  <ScenesSplit scenes={scenesA} />
+</div>
+
+<Sections />

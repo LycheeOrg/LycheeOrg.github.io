@@ -120,6 +120,7 @@ function selectFeature(t) {
     f.classList.add('opacity-0');
   });
   const c = document.querySelector('.showcase__feature__image[data-id="' + t + '"]');
+  if (!c) return;
   c.classList.remove('opacity-0');
 }
 const i = setInterval(function () {
