@@ -79,7 +79,7 @@ You can find the corresponding Lychee image [here](https://fleet.linuxserver.io/
 ### With Yunohost (Free)
 
 [Yunohost](https://yunohost.org/) is a simple operating system for self-hosting your applications.
-[Lychee is available from their app store](https://yunohost.org/de/app_lychee) and can be installed by clicking [this installation link](https://install-app.yunohost.org/?app=lychee).
+[Lychee is available from their app store](https://apps.yunohost.org/app/lychee) and can be installed by clicking [this installation link](https://install-app.yunohost.org/?app=lychee).
 You can find the source code of the app under <https://github.com/YunoHost-Apps/lychee_ynh>.
 
 ### With Cloudron (Paid)

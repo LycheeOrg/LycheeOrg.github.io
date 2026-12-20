@@ -18,30 +18,6 @@
     'Helvetica Neue', Arial, sans-serif;
 }
 
-.sl-markdown-content h2,
-.sl-markdown-content h3 {
-  position: relative;
-}
-
-.sl-markdown-content h2::before {
-  font-size: 2.5rem;
-  margin-left: -30px;
-  margin-top: -4px;
-}
-.sl-markdown-content h3::before {
-  font-size: 2rem;
-  margin-left: -25px;
-  margin-top: -2px;
-}
-
-.sl-markdown-content h2::before,
-.sl-markdown-content h3::before {
-  content: '#';
-  font-weight: 400;
-  position: absolute;
-  color: var(--sl-color-accent);
-}
-
 .se-tag,
 .pro-tag,
 .expert-tag {

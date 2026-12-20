@@ -31,7 +31,7 @@ It will also ban you from your own website if you do a bad request.
 ## Setting up Fail2Ban.
 
 :::tip
-**Fail2ban is not provided with Lychee**. It is an additional software that you will need to [install it yourself](https://www.fail2ban.org/wiki/index.php/Downloads).
+**Fail2ban is not provided with Lychee**. It is an additional software that you will need to [install it yourself](https://github.com/fail2ban/fail2ban#installation).
 :::
 
 

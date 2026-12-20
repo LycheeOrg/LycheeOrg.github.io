@@ -1378,7 +1378,7 @@ If you are using the release build (with nginx/apache + PHP), please make sure t
 
 Version 7 docker image is now powered by FrankenPHP with Laravel Octane instead of the traditional nginx + PHP-FPM stack. **Upgrading will require you to update your docker-compose setup.**
 
-Check the upgrade documentation for more information: [https://lycheeorg.dev/docs/upgrade.html](https://lycheeorg.dev/docs/upgrade.html)
+Check the upgrade documentation for more information: [Upgrading to version 7](/docs/administration/upgrade/)
 
 #### Major release: Webshop, star ratings, and more!
 
@@ -3744,7 +3744,7 @@ Released on Aug 07, 2022
 - The internal representation of Albums changed with version 4.5.0.  
 We strongly recommend that you **BACK UP YOUR DATABASE BEFORE UPDATING**.
 - The folder structure changed for images; **please check the required directory permissions**.  
-Read more [here  &#187;](https://lycheeorg.dev/docs/#directory-permissions).
+Read more [here  &#187;](/docs/getting-started/manual-installation/#directory-permissions).
 
 #### Changes
 
@@ -4519,7 +4519,7 @@ Released July 17, 2015
 
 Released June 28, 2015
 
-- `New` Skip duplicates on upload (e#367, [How to activate](settings.md))
+- `New` Skip duplicates on upload (e#367, [How to activate](/docs/getting-started/settings/#skip_duplicates))
 
 ### v3.0.2
 

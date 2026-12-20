@@ -20,6 +20,12 @@ import { UI } from 'astrowind:config';
     }
   }
 
+  // The docs (Starlight) store their own choice: use it when this site has none.
+  const docsTheme = localStorage.getItem('starlight-theme');
+  if (!('theme' in localStorage) && (docsTheme === 'dark' || docsTheme === 'light')) {
+    localStorage.theme = docsTheme;
+  }
+
   if ((defaultTheme && defaultTheme.endsWith(':only')) || (!localStorage.theme && defaultTheme !== 'system')) {
     applyTheme(defaultTheme.replace(':only', ''));
   } else if (

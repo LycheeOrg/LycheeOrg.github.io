@@ -45,6 +45,24 @@ export default defineConfig({
         baseUrl: 'https://github.com/LycheeOrg/LycheeOrg.github.io/edit/master/',
       },
       customCss: ['./src/styles/starlight.css'],
+      head: [
+        {
+          // The main site stores its theme as `theme`, Starlight as `starlight-theme`.
+          // Runs before Starlight's theme script: the main site's choice wins on load,
+          // and a choice made in the docs is saved back for the main site.
+          tag: 'script',
+          content: `(() => {
+  const siteTheme = localStorage.getItem('theme');
+  if (siteTheme === 'dark' || siteTheme === 'light') localStorage.setItem('starlight-theme', siteTheme);
+  document.addEventListener('change', (event) => {
+    const select = event.target;
+    if (!(select instanceof HTMLSelectElement) || !select.closest('starlight-theme-select')) return;
+    if (select.value === 'dark' || select.value === 'light') localStorage.setItem('theme', select.value);
+    else localStorage.removeItem('theme');
+  });
+})();`,
+        },
+      ],
       disable404Route: true,
       sidebar: [
         {
