@@ -17,6 +17,13 @@ const FETCH_TIMEOUT_MS = 10_000;
 
 const GITHUB_REPO_URL = 'https://api.github.com/repos/LycheeOrg/Lychee';
 const GITHUB_RELEASES_URL = 'https://api.github.com/repos/LycheeOrg/Lychee/releases?per_page=100';
+const GITHUB_LANGUAGES_URL = 'https://api.github.com/repos/LycheeOrg/Lychee/languages';
+
+// GitHub counts bytes per language, not lines. Lychee's code averages 38.6 bytes a line:
+// on 2026-12-20 GitHub reported 23.9 MB of PHP, Vue and TypeScript, and the files come to
+// 618K lines (tests, translations and migrations included).
+const CODE_LANGUAGES = ['PHP', 'Vue', 'TypeScript', 'JavaScript', 'CSS'];
+const BYTES_PER_LINE = 38.6;
 // GHCR (ghcr.io/lycheeorg/lychee, ghcr.io/linuxserver/lychee) does not expose pull/download
 // counts through any public or authenticated API, nor on the package page itself — so only
 // the two Docker Hub mirrors, which do report a pull_count, are counted here.
@@ -31,6 +38,7 @@ const FALLBACK = {
   stars: 4_250,
   forks: 374,
   dockerPulls: 4_090_000 + 19_636_000,
+  linesOfCode: 618_000,
 };
 
 export interface RepoStats {
@@ -38,6 +46,7 @@ export interface RepoStats {
   stars: string;
   forks: string;
   dockerPulls: string;
+  linesOfCode: string;
 }
 
 function formatCount(n: number): string {
@@ -76,6 +85,19 @@ async function fetchGitHubReleaseDownloads(signal: AbortSignal): Promise<number>
   return total;
 }
 
+async function fetchLinesOfCode(signal: AbortSignal): Promise<number> {
+  const res = await fetch(GITHUB_LANGUAGES_URL, { headers: { Accept: 'application/vnd.github+json' }, signal });
+  if (!res.ok) throw new Error(`GitHub languages request failed: ${res.status}`);
+  const bytes: Record<string, number> = await res.json();
+  const total = CODE_LANGUAGES.reduce((sum, language) => sum + (bytes[language] ?? 0), 0);
+  return total / BYTES_PER_LINE;
+}
+
+/** An estimate, so rounded to the nearest 10K: 618,000 → "620K". */
+function formatLines(n: number): string {
+  return formatCount(Math.round(n / 10_000) * 10_000);
+}
+
 async function fetchDockerPulls(signal: AbortSignal): Promise<number> {
   const counts = await Promise.all(
     DOCKER_HUB_URLS.map(async (url) => {
@@ -96,7 +118,9 @@ interface Cache {
 function readCache(): RepoStats | null {
   try {
     const cache: Cache = JSON.parse(readFileSync(CACHE_FILE, 'utf-8'));
-    if (Date.now() - cache.timestamp < CACHE_TTL_MS) return cache.stats;
+    // A cache written before a figure was added lacks it: fetch again.
+    const complete = Object.keys(FALLBACK).every((key) => key in cache.stats);
+    if (complete && Date.now() - cache.timestamp < CACHE_TTL_MS) return cache.stats;
   } catch {
     // no cache yet, or unreadable — fall through to a fresh fetch
   }
@@ -117,10 +141,11 @@ export async function getRepoStats(): Promise<RepoStats> {
   if (cached) return cached;
 
   const signal = AbortSignal.timeout(FETCH_TIMEOUT_MS);
-  const [repo, downloads, dockerPulls] = await Promise.all([
+  const [repo, downloads, dockerPulls, linesOfCode] = await Promise.all([
     fetchGitHubRepo(signal).catch(() => ({ stars: FALLBACK.stars, forks: FALLBACK.forks })),
     fetchGitHubReleaseDownloads(signal).catch(() => FALLBACK.downloads),
     fetchDockerPulls(signal).catch(() => FALLBACK.dockerPulls),
+    fetchLinesOfCode(signal).catch(() => FALLBACK.linesOfCode),
   ]);
 
   const stats: RepoStats = {
@@ -128,6 +153,7 @@ export async function getRepoStats(): Promise<RepoStats> {
     stars: formatCount(repo.stars),
     forks: formatCount(repo.forks),
     dockerPulls: formatCount(dockerPulls),
+    linesOfCode: formatLines(linesOfCode),
   };
 
   writeCache(stats);

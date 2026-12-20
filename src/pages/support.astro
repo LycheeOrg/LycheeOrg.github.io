@@ -9,10 +9,14 @@ import Stats from '~/components/widgets/Stats.astro';
 // import Steps2 from '~/components/widgets/Steps2.astro';
 import Layout from '~/layouts/PageLayout.astro';
 import { LYCHEEORG_START } from '~/data/releases';
+import { getRepoStats } from '~/utils/repoStats';
 
 const metadata = {
   title: 'Supporting Lychee',
 };
+
+// Lines of code: estimated at build time from GitHub's language statistics.
+const repoStats = await getRepoStats();
 
 // Meet the team: the Devs figure counts this list.
 const team = [
@@ -91,7 +95,7 @@ const team = [
     stats={[
       { title: 'Started', amount: String(LYCHEEORG_START.getFullYear()) },
       { title: 'Devs', amount: String(team.length) },
-      { title: 'Lines of Code', amount: '380K' },
+      { title: 'Lines of Code', amount: repoStats.linesOfCode },
     ]}
   />
 
