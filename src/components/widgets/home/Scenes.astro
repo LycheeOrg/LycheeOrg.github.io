@@ -65,28 +65,31 @@ const { scenes, host = 'photos.example.com' } = Astro.props;
           data-scene={idx}
           data-views={scene.views.length}
           data-active={idx === 0 ? '' : undefined}
+          style={`--views: ${scene.views.length}`}
         >
-          <p class="text-sm font-semibold uppercase tracking-widest text-primary">{scene.label}</p>
-          <h2 class="mt-3 font-heading font-bold tracking-tight text-3xl md:text-4xl">{scene.title}</h2>
-          <p class="mt-4 text-lg text-muted">{scene.text}</p>
-          <a
-            href={scene.link.href}
-            class="mt-5 inline-flex items-center gap-1 font-medium text-primary hover:underline"
-          >
-            {scene.link.text}
-            <Icon name="tabler:arrow-right" class="w-4 h-4" />
-          </a>
-          <BrowserFrame class="mt-8 lg:hidden" url={host + scene.views[0].path}>
-            <img
-              src={scene.views[0].src}
-              alt={scene.views[0].alt}
-              width="1600"
-              height="900"
-              loading="lazy"
-              decoding="async"
-              class="block w-full aspect-video object-cover object-top"
-            />
-          </BrowserFrame>
+          <div class="home-scenes__copy">
+            <p class="text-sm font-semibold uppercase tracking-widest text-primary">{scene.label}</p>
+            <h2 class="mt-3 font-heading font-bold tracking-tight text-3xl md:text-4xl">{scene.title}</h2>
+            <p class="mt-4 text-lg text-muted">{scene.text}</p>
+            <a
+              href={scene.link.href}
+              class="mt-5 inline-flex items-center gap-1 font-medium text-primary hover:underline"
+            >
+              {scene.link.text}
+              <Icon name="tabler:arrow-right" class="w-4 h-4" />
+            </a>
+            <BrowserFrame class="mt-8 lg:hidden" url={host + scene.views[0].path}>
+              <img
+                src={scene.views[0].src}
+                alt={scene.views[0].alt}
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+                class="block w-full aspect-video object-cover object-top"
+              />
+            </BrowserFrame>
+          </div>
         </article>
       ))
     }
@@ -155,16 +158,16 @@ const { scenes, host = 'photos.example.com' } = Astro.props;
          as the window leaves it. */
       padding-top: calc(var(--full-h) + max(0px, var(--top1) - var(--top0) - 0.12 * var(--full-h)) + 2rem);
     }
+    /* A text stays in place while the window goes through its views: the more views,
+       the longer the scroll. */
     .home-scenes__block {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 80vh;
+      min-height: calc(30vh + 30vh * var(--views, 1));
       transition: opacity 0.3s ease;
     }
-    .home-scenes__block:first-child {
-      justify-content: flex-start;
-      min-height: 65vh;
+    .home-scenes__copy {
+      position: sticky;
+      top: calc(50vh - 7rem);
+      padding-bottom: 4rem;
     }
     /* Only dim the other texts once the script is following the scroll. */
     [data-scenes][data-live] .home-scenes__block:not([data-active]) {
