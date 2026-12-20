@@ -1,10 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import { Icon } from 'astro-icon/components';
 import Button from '~/components/ui/Button.astro';
 import BrowserFrame from './BrowserFrame.astro';
 import showcase from '~/assets/images/showcase.jpg';
-import { releases } from '~/data/releases';
 
 export interface Props {
   // The scenes bring their own window on large screens: hide the screenshot of the hero there.
@@ -12,25 +10,14 @@ export interface Props {
 }
 
 const { pinned = false } = Astro.props;
-const latest = releases[0];
 ---
 
 <section class="home-hero relative not-prose overflow-hidden">
   <div class="home-hero__glow" aria-hidden="true"></div>
   <div class:list={['relative mx-auto max-w-7xl px-4 sm:px-6 pt-14 md:pt-20', { 'lg:pb-14': pinned }]}>
     <div class="mx-auto max-w-4xl text-center">
-      <a
-        href="/docs/getting-started/releases/"
-        class="inline-flex items-center gap-2 rounded-full border border-gray-300 dark:border-slate-600 px-3 py-1 text-sm text-muted hover:border-primary hover:text-primary transition"
-      >
-        <span class="font-semibold text-primary">Lychee {latest.version.substring(1)}</span>
-        <span class="hidden sm:inline">{latest.title}</span>
-        <Icon name="tabler:arrow-right" class="w-4 h-4" />
-      </a>
-
-      <h1 class="mt-6 font-heading font-bold tracking-tight text-5xl sm:text-6xl md:text-7xl leading-[1.05]">
-        <span class="sr-only">Lychee: </span>Your photos.<br />
-        <span class="text-primary">Your server.</span>
+      <h1 class="font-heading font-bold tracking-tight text-balance text-4xl sm:text-5xl md:text-6xl leading-[1.1]">
+        <span class="sr-only">Lychee: </span>Self-hosted photo-management <span class="text-primary">done right</span>.
       </h1>
 
       <p class="mt-6 mx-auto max-w-2xl text-lg md:text-xl text-muted">

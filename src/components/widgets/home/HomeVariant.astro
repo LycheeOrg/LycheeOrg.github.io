@@ -42,6 +42,18 @@ const ids = Object.keys(others);
     const variant = window.__homeVariant;
     const live = document.querySelector('[data-home-default]');
     if (!live) return;
+    // Icons are drawn once as a <symbol>, wherever the build met them first, and referenced
+    // from everywhere else: keep the symbols of the versions that are thrown away.
+    const symbols = {};
+    const keep = function (root) {
+      root.querySelectorAll('symbol[id]').forEach(function (symbol) {
+        if (!symbols[symbol.id]) symbols[symbol.id] = symbol.cloneNode(true);
+      });
+    };
+    keep(live);
+    document.querySelectorAll('template[data-home-variant]').forEach(function (el) {
+      keep(el.content);
+    });
     if (variant) {
       const source = document.querySelector('template[data-home-variant="' + variant + '"]');
       if (source) {
@@ -61,5 +73,12 @@ const ids = Object.keys(others);
     document.querySelectorAll('template[data-home-variant]').forEach(function (el) {
       el.remove();
     });
+    const sprite = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    sprite.setAttribute('aria-hidden', 'true');
+    sprite.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden');
+    Object.keys(symbols).forEach(function (id) {
+      if (!document.getElementById(id)) sprite.appendChild(symbols[id]);
+    });
+    if (sprite.childNodes.length > 0) live.appendChild(sprite);
   })();
 </script>

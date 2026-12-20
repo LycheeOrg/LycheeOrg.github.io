@@ -1,0 +1,237 @@
+---
+// A wall of crops of the interface, wider than the screen: each tile leads to its documentation.
+// Tiles are placed by hand on a grid of 12 columns and 12 rows (a row is half a column high);
+// small screens get a shorter wall of 4 columns, without the tiles marked `wide`.
+interface Tile {
+  title: string;
+  href: string;
+  src: string;
+  alt: string;
+  // Position on large screens: first column, columns, first row, rows.
+  at: [number, number, number, number];
+  // Only on large screens.
+  wide?: boolean;
+  // Crop around the centre of the screenshot instead of its top left corner.
+  centred?: boolean;
+}
+
+const tiles: Tile[] = [
+  {
+    title: 'Layouts',
+    href: '/docs/features/layouts/',
+    src: '/docs/img/features/layout-masonry.webp',
+    alt: 'An album shown with the masonry layout',
+    at: [3, 4, 1, 4],
+  },
+  {
+    title: 'Photo details',
+    href: '/docs/usage/photos/',
+    src: '/docs/img/usage/photo-details.webp',
+    alt: 'The details panel of a photo: camera, lens, exposure and location',
+    at: [7, 2, 1, 6],
+  },
+  {
+    title: 'Sharing',
+    href: '/docs/usage/sharing/',
+    src: '/docs/img/usage/share-card.webp',
+    alt: 'The QR code that shares an album',
+    centred: true,
+    at: [7, 2, 7, 4],
+  },
+  {
+    title: 'Smart albums',
+    href: '/docs/features/smart-albums/',
+    src: '/docs/img/features/smart-albums.webp',
+    alt: 'The smart albums: recent, starred, on this day',
+    at: [7, 2, 11, 2],
+  },
+  {
+    title: 'Map',
+    href: '/docs/features/map/',
+    src: '/docs/img/features/map.webp',
+    alt: 'The photos of the gallery placed on a map of Europe',
+    at: [3, 4, 7, 4],
+  },
+  {
+    title: 'People',
+    href: '/docs/features/facial-recognition/',
+    src: '/docs/img/features/face-clusters.webp',
+    alt: 'Faces grouped by person, ready to be named',
+    at: [9, 4, 3, 4],
+  },
+  {
+    title: 'Sensitive albums',
+    href: '/docs/features/sensitive-albums/',
+    src: '/docs/img/features/sensitive-warning-blur.webp',
+    alt: 'A sensitive album, blurred behind its warning',
+    at: [9, 4, 7, 4],
+    wide: true,
+  },
+  {
+    title: 'Search',
+    href: '/docs/features/search/',
+    src: '/docs/img/features/search.webp',
+    alt: 'The search bar and its results',
+    at: [3, 4, 5, 2],
+    wide: true,
+  },
+  {
+    title: 'Tags',
+    href: '/docs/features/tagging/',
+    src: '/docs/img/features/tag.webp',
+    alt: 'The photos that carry a tag',
+    at: [3, 4, 11, 2],
+    wide: true,
+  },
+  {
+    title: 'Who is in this album',
+    href: '/docs/features/facial-recognition/',
+    src: '/docs/img/features/album-people.webp',
+    alt: 'The people who appear in an album',
+    at: [9, 4, 1, 2],
+    wide: true,
+  },
+  {
+    title: 'Keyboard shortcuts',
+    href: '/docs/usage/keyboard/',
+    src: '/docs/img/usage/keyboard-shortcuts.webp',
+    alt: 'The list of keyboard shortcuts',
+    at: [9, 4, 11, 2],
+    wide: true,
+  },
+  {
+    title: 'On your phone',
+    href: '/docs/usage/getting-around/',
+    src: '/docs/img/usage/phone-gallery.webp',
+    alt: 'The gallery on a phone',
+    at: [1, 2, 1, 6],
+    wide: true,
+  },
+  {
+    title: 'The menu',
+    href: '/docs/usage/getting-around/',
+    src: '/docs/img/usage/left-menu.webp',
+    alt: 'The left menu of Lychee',
+    at: [1, 2, 7, 6],
+    wide: true,
+  },
+];
+---
+
+<section id="closer-look" class="not-prose scroll-mt-24 pb-16 md:pb-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <h2 class="font-heading font-bold tracking-tight text-3xl md:text-5xl">Take a closer look</h2>
+      <p class="mt-4 text-lg text-muted">
+        Layouts, search, tags, people, sharing: every corner of Lychee is made for looking at photos.
+      </p>
+    </div>
+  </div>
+  <div class="home-wall mt-10">
+    <div class="home-wall__grid">
+      {
+        tiles.map((tile) => (
+          <a
+            href={tile.href}
+            class:list={['home-wall__tile group', { 'home-wall__tile--wide': tile.wide }]}
+            style={`--c:${tile.at[0]};--cs:${tile.at[1]};--r:${tile.at[2]};--rs:${tile.at[3]}`}
+          >
+            <img
+              src={tile.src}
+              alt={tile.alt}
+              loading="lazy"
+              decoding="async"
+              class:list={{ 'home-wall__centred': tile.centred }}
+            />
+            <span class="home-wall__label">{tile.title}</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-wall {
+    overflow: hidden;
+  }
+  .home-wall__grid {
+    --w: calc(100vw - 2rem);
+    display: grid;
+    width: var(--w);
+    margin-inline: auto;
+    gap: 0.75rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: calc((var(--w) - 5.25rem) / 8);
+    grid-auto-flow: dense;
+  }
+  .home-wall__tile {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    grid-column: span var(--cs);
+    grid-row: span var(--rs);
+    border-radius: 0.75rem;
+    border: 1px solid rgb(63 63 70 / 0.7);
+    background: #18181b;
+    box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.5);
+    transition:
+      border-color 0.2s,
+      transform 0.2s;
+  }
+  .home-wall__tile--wide {
+    display: none;
+  }
+  .home-wall__tile:hover,
+  .home-wall__tile:focus-visible {
+    border-color: var(--aw-color-primary);
+    transform: translateY(-2px);
+  }
+  .home-wall__tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+  .home-wall__tile img.home-wall__centred {
+    object-position: center;
+  }
+  .home-wall__label {
+    position: absolute;
+    left: 0.5rem;
+    bottom: 0.5rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    background: rgb(9 9 11 / 0.8);
+    color: #fafafa;
+    font-size: 0.8rem;
+    font-weight: 600;
+    backdrop-filter: blur(6px);
+  }
+
+  @media (min-width: 768px) {
+    .home-wall {
+      /* The wall runs off both sides of the screen and fades out at the bottom. */
+      mask-image: linear-gradient(to bottom, #000 88%, transparent);
+    }
+    .home-wall__grid {
+      --w: clamp(1000px, 125vw, 2400px);
+      gap: 1.25rem;
+      margin-left: 50%;
+      transform: translateX(-50%);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-rows: calc((var(--w) - 13.75rem) / 24);
+    }
+    .home-wall__tile,
+    .home-wall__tile--wide {
+      display: block;
+      grid-column: var(--c) / span var(--cs);
+      grid-row: var(--r) / span var(--rs);
+    }
+    .home-wall__label {
+      left: 0.75rem;
+      bottom: 0.75rem;
+      font-size: 0.875rem;
+    }
+  }
+</style>
