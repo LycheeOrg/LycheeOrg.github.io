@@ -1,358 +1,227 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import { Icon } from 'astro-icon/components';
 
-import Hero from '~/components/widgets/HeroIndex.astro';
-import Content from '~/components/widgets/Content.astro';
-import Content3 from '~/components/widgets/Content3.astro';
-import { Image } from 'astro:assets';
-import Stats from '~/components/widgets/Stats.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
-import showcase from '../assets/images/showcase.jpg';
-import Features4 from '~/components/widgets/Features4.astro';
-import showUpload from '~/assets/images/showcase/upload.jpg';
-import showSubalbums from '~/assets/images/showcase/subalbums.jpg';
-import showDetails from '~/assets/images/showcase/details.jpg';
-import showSelection from '~/assets/images/showcase/selection.jpg';
-import showShare from '~/assets/images/showcase/share.jpg';
-import showLanding from '~/assets/images/showcase/landing.jpg';
-import { getRepoStats } from '~/utils/repoStats';
+import Hero from '~/components/widgets/home/Hero.astro';
+import Scenes from '~/components/widgets/home/Scenes.astro';
+import OpenSource from '~/components/widgets/home/OpenSource.astro';
+import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
+import Button from '~/components/ui/Button.astro';
 
 const metadata = {
   title: 'LycheeOrg — Self-hosted photo-management done right.',
   ignoreTitleTemplate: true,
 };
 
-const repoStats = await getRepoStats();
+const scenes = [
+  {
+    id: 'organise',
+    label: 'Organise',
+    title: 'Organise without limits',
+    text: 'Nest albums as deep as you need. Tag, rate and highlight your photos, and let smart albums gather them for you. Then give each album the layout that suits it: justified, masonry, grid, square or list.',
+    link: { text: 'Learn more about albums', href: '/docs/usage/albums/' },
+    image: {
+      src: '/docs/img/features/layout-justified.webp',
+      alt: 'The Coastlines album in the justified layout',
+    },
+  },
+  {
+    id: 'explore',
+    label: 'Explore',
+    title: 'Find any photo again',
+    text: 'Search your whole library, see your geotagged photos on a map, or jump to any date on the timeline. Face recognition is there if you want it, and it runs on your own hardware.',
+    link: { text: 'Learn more about the map', href: '/docs/features/map/' },
+    image: {
+      src: '/docs/img/features/map.webp',
+      alt: 'The map of an album, with its photos placed across Europe',
+    },
+  },
+  {
+    id: 'share',
+    label: 'Share',
+    title: 'Share on your terms',
+    text: 'Make an album public, hide it behind a link, or lock it with a password. You decide whether visitors see the originals and whether they can download them. Other users get exactly the rights you give them.',
+    link: { text: 'Learn more about sharing', href: '/docs/usage/sharing/' },
+    image: {
+      src: '/docs/img/usage/album-visibility.webp',
+      alt: 'The visibility switches of an album: public, original, hidden, downloadable, password protected',
+    },
+  },
+  {
+    id: 'present',
+    label: 'Present',
+    title: 'Give your photos the stage',
+    text: 'Welcome visitors with a landing page, run a slideshow, or turn any screen into a photo frame. Your originals are stored untouched, with their EXIF data one click away.',
+    link: { text: 'Learn more about Frame', href: '/docs/features/frame/' },
+    image: {
+      src: '/docs/img/features/frame.webp',
+      alt: 'Frame showing a mountain photo full screen, with the clock and the photo information',
+    },
+  },
+];
+
+const freedoms = [
+  {
+    icon: 'tabler:server-2',
+    title: 'Any server',
+    text: 'One Docker image built on FrankenPHP, or a manual install on any PHP host. MariaDB, MySQL, PostgreSQL or SQLite: your choice.',
+    link: { text: 'Deploy with Docker', href: '/docs/getting-started/docker/' },
+  },
+  {
+    icon: 'tabler:photo',
+    title: 'Any format',
+    text: 'JPEG, PNG, WebP, AVIF, HEIC and JPEG XL. Videos, Live Photos and motion photos. Camera RAW files too, with Imagick.',
+    link: { text: 'Supported files', href: '/docs/usage/photos/' },
+  },
+  {
+    icon: 'tabler:fingerprint',
+    title: 'Any sign-in',
+    text: 'Passwords, passkeys with WebAuthn, OAuth providers or your LDAP directory. As many users as you like, each with their own rights.',
+    link: { text: 'Users and rights', href: '/docs/usage/users/' },
+  },
+];
+
+const proFeatures = [
+  {
+    title: 'Watermarking',
+    badge: 'SE',
+    text: 'Visitors see your mark. Your originals stay untouched.',
+    href: '/docs/se/watermarking/',
+    image: {
+      src: '/docs/img/se/watermark-visitor.webp',
+      alt: 'A photo of a highland cow as a visitor sees it, with a watermark in the corner',
+    },
+  },
+  {
+    title: 'Culling with clients',
+    badge: 'Pro',
+    text: 'Pick, reject and colour-label a shoot, and let your client choose.',
+    href: '/docs/se/culling/',
+    image: {
+      src: '/docs/img/se/culling-grid.webp',
+      alt: 'An album being culled: picked photos are framed in green, with colour labels in the toolbar',
+    },
+  },
+  {
+    title: 'Webshop',
+    badge: 'Pro',
+    text: 'Sell digital files and prints straight from your gallery.',
+    href: '/docs/webshop/overview/',
+    image: {
+      src: '/docs/img/webshop/checkout.webp',
+      alt: 'The checkout of the webshop: the summary of an order and the buyer details',
+    },
+  },
+];
 ---
 
 <Layout metadata={metadata}>
-  <!-- Hero Widget ******************* -->
-  <Hero
-    actions={[
-      {
-        variant: 'secondary',
-        text: 'Live Demo',
-        href: 'https://demo.lycheeorg.dev',
-        target: '_blank',
-      },
-      {
-        variant: 'primary',
-        text: 'See on GitHub',
-        href: 'https://github.com/LycheeOrg/Lychee',
-      },
-    ]}
-  >
-    <Fragment slot="title">
-      Self-hosted photo-management <span class="text-primary">done right</span>.
-    </Fragment>
+  <Hero />
 
-    <Fragment slot="subtitle">
-      <span class="font-semibold">Lychee</span> is a free photo-management tool, which runs on your server or web-space. Installing
-      is a matter of seconds. Upload, manage and share photos like from a native application. Lychee comes with everything
-      you need and all your photos are stored securely.
-    </Fragment>
+  <div class="pt-10 lg:pt-0">
+    <Scenes scenes={scenes} />
+  </div>
 
-    <Fragment slot="bg">
-      <div style="background: linear-gradient(150deg, #061827, #2293ec)" class="md:mt-[76px] h-96 overflow-hidden">
-        <div class="hero__inner">
-          <div
-            class="window skrollable skrollable-before"
-            data-top="transform: translate3D(0px, 0px, 0px)"
-            data-top-bottom="transform: translate3D(0px, 100px, 0px)"
-            style="transform: translate3d(0px, 0px, 0px);"
-          >
-            <div class="window__bar">
-              <div class="window__dots">
-                <div class="window__dot window__dot--red"></div>
-                <div class="window__dot window__dot--orange"></div>
-                <div class="window__dot window__dot--green"></div>
-              </div>
-              <div class="window__menuitem window__button">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512"
-                  ><path d="M352 128.4L319.7 96 160 256l159.7 160 32.3-32.4L224.7 256z"></path></svg
-                >
-              </div>
-              <div class="window__menuitem window__button">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512"
-                  ><path d="M160 128.4L192.3 96 352 256 192.3 416 160 383.6 287.3 256z"></path></svg
-                >
-              </div>
-              <div class="window__menuitem window__adress">
-                lycheeorg.dev
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 512 512"
-                  ><path
-                    d="M256 384.1c-70.7 0-128-57.3-128-128.1s57.3-128.1 128-128.1V84l96 64-96 55.7v-55.8c-59.6 0-108.1 48.5-108.1 108.1 0 59.6 48.5 108.1 108.1 108.1S364.1 316 364.1 256H384c0 71-57.3 128.1-128 128.1z"
-                  ></path></svg
-                >
-              </div>
-            </div>
-            <Image
-              src={showcase}
-              alt="Lychee showing the photos of an album"
-              class={'window__content'}
-              width="1194"
-              height="525"
-              densities={[1, 2]}
-            />
-          </div>
-        </div>
-      </div>
-    </Fragment>
-  </Hero>
-
-  <!-- Note Widget ******************* -->
-
-  <!-- <Note /> -->
-
-  <!-- Features Widget *************** -->
-
-  <Features4
-    isBeforeContent
-    isAfterContent
-    columns={3}
-    items={[
-      {
-        title: 'Manage',
-        description:
-          'Managing your photos has never been easier. Upload, move, rename, describe, delete or search your photos in seconds. All in one place, right from your browser.',
-        icon: 'tabler:folders',
-      },
-      {
-        title: 'Share',
-        description:
-          "Sharing like it should be. One click and every photo and album is ready for the public. You can also protect albums with passwords if you want. It's under your control.",
-        icon: 'tabler:share-2',
-      },
-      {
-        title: 'View',
-        description:
-          'Look at all your images in full-screen mode, navigate forward and backward by using your keyboard or let others enjoy your photos by making them public.',
-        icon: 'tabler:eye',
-      },
-    ]}
-  />
-
-  <Content3
-    isReversed
-    items={[
-      {
-        icon: 'tabler:number-1',
-        title: 'Upload your photos or create new albums.',
-      },
-      {
-        icon: 'tabler:number-2',
-        title: 'Organise your albums into sub‑albums, as deep as you need.',
-      },
-      {
-        icon: 'tabler:number-3',
-        title: 'See all the information from your photo',
-      },
-      {
-        icon: 'tabler:number-4',
-        title: 'Batch selection with Desktop-like multi-select',
-      },
-      {
-        icon: 'tabler:number-5',
-        title: 'Share your albums or photos with your favourite service.',
-      },
-      {
-        icon: 'tabler:number-6',
-        title: 'Welcome your visitors with a landing page.',
-      },
-    ]}
-    images={[
-      { src: showUpload, alt: 'The Add menu of an album: upload or import photos, or create an album' },
-      {
-        src: showSubalbums,
-        alt: 'The Travel album and its sub-albums Europe, New York and Iceland, with the album tree open',
-      },
-      { src: showDetails, alt: 'The About panel of a photo: description, tags, EXIF data and location' },
-      { src: showSelection, alt: 'Three photos selected, with the menu of actions on the selection' },
-      { src: showShare, alt: 'The share dialog of a photo' },
-      {
-        src: showLanding,
-        alt: 'A landing page: a full-screen mountain photo, the site title and a link into the gallery',
-      },
-    ]}
-  />
-  <!-- Content Widget **************** -->
-
-  <Features4
-    isBeforeContent
-    isAfterContent
-    columns={3}
-    items={[
-      {
-        title: 'Open',
-        description:
-          'Lychee is completely <a href="https://github.com/LycheeOrg/Lychee">open-source</a>. Everyone can take advantage of the work we have already done and improve it. We are open for every suggestion or help.',
-        icon: 'tabler:brand-github',
-      },
-      {
-        title: 'Secure',
-        description:
-          'Your server, your data, your rules. Never depend on someone else. Lychee is a self-hosted solution, so you are in the full control of your photos.',
-        icon: 'tabler:lock',
-      },
-      {
-        title: 'Beautiful',
-        description:
-          'Our goal was to create a web app everyone can use. Lychee works intuitive and comes with a stunning, beautiful interface.',
-        icon: 'tabler:heart',
-      },
-    ]}
-  />
-
-  <Content classes={{ container: 'max-w-6xl' }}>
-    <Fragment slot="bg">
-      <div class="madefor__bg"></div>
-      <!-- class={'absolute inset-0 object-cover'} -->
-      <!-- <Image src={photographers} alt={'For photographers by Photographers'} class={'w-full object-cover'} /> -->
-    </Fragment>
-    <Fragment slot="content">
-      <div class="text-white flex flex-col align-middle text-base h-full">
-        <h2 class="text-3xl font-bold mb-5">Made for Photographers,<br />by Photographers.</h2>
-        <p>
-          <span class="font-semibold">Lychee</span> is the perfect place to store all your photos. No storage limit, no compression,
-          no loss in data. We even support and display your EXIF and IPTC Metadata. And if you want, you can make your photos
-          public for your audience. With just one click.
+  <!-- Make it your own -->
+  <section id="make-it-your-own" class="not-prose scroll-mt-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 py-16 md:py-24">
+      <div class="max-w-2xl">
+        <h2 class="font-heading font-bold tracking-tight text-3xl md:text-5xl">Make it your own</h2>
+        <p class="mt-4 text-lg text-muted">
+          Lychee adapts to the server you have, the files you shoot and the people you let in.
         </p>
       </div>
-    </Fragment>
-  </Content>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {
+          freedoms.map((item) => (
+            <div class="flex flex-col rounded-xl border border-gray-200 dark:border-slate-700 p-6 md:p-8">
+              <Icon name={item.icon} class="w-9 h-9 text-primary icon-light" />
+              <h3 class="mt-5 font-heading font-bold text-xl">{item.title}</h3>
+              <p class="mt-2 text-muted grow">{item.text}</p>
+              <a
+                href={item.link.href}
+                class="mt-5 inline-flex items-center gap-1 font-medium text-primary hover:underline"
+              >
+                {item.link.text}
+                <Icon name="tabler:arrow-right" class="w-4 h-4" />
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
-  <!-- Content Widget **************** -->
+  <!-- Supporter Edition -->
+  <section id="supporter-edition" class="not-prose scroll-mt-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 pb-16 md:pb-24">
+      <div class="lg:flex lg:items-end lg:justify-between lg:gap-12">
+        <div class="max-w-2xl">
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">Supporter Edition</p>
+          <h2 class="mt-3 font-heading font-bold tracking-tight text-3xl md:text-5xl">Photography is your job?</h2>
+          <p class="mt-4 text-lg text-muted">
+            Lychee SE and Pro add the tools to work with clients, and every licence pays for the development of the free
+            edition.
+          </p>
+        </div>
+        <div class="mt-6 lg:mt-0 flex flex-col sm:flex-row gap-4 max-w-xs sm:max-w-none shrink-0">
+          <Button variant="primary" href="/get-supporter-edition/">Get Lychee SE</Button>
+          <Button variant="secondary" href="/docs/se/overview/">Compare the editions</Button>
+        </div>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {
+          proFeatures.map((item) => (
+            <a
+              href={item.href}
+              class="group rounded-xl border border-gray-200 dark:border-slate-700 overflow-hidden hover:border-primary transition"
+            >
+              <img
+                src={item.image.src}
+                alt={item.image.alt}
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+                class="block w-full aspect-video object-cover object-top bg-zinc-900"
+              />
+              <div class="p-6">
+                <h3 class="font-heading font-bold text-xl flex items-center gap-2">
+                  {item.title}
+                  <span class="rounded bg-sky-500/15 px-1.5 py-0.5 text-xs font-semibold text-primary">
+                    {item.badge}
+                  </span>
+                </h3>
+                <p class="mt-2 text-muted">{item.text}</p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
-  <Features4
-    isAfterContent
-    columns={3}
-    items={[
-      {
-        title: 'EXIF',
-        description:
-          'Get the most out of your photos. Lychee supports EXIF and IPTC Metadata. Always available one click away. Clearly listed next to all other information.',
-        icon: 'tabler:camera',
-      },
-      {
-        title: 'Import',
-        description:
-          'Import your photos from various sources. From your local computer, server, via URL or even from your Dropbox.',
-        icon: 'tabler:cloud-upload',
-      },
-      {
-        title: 'Tag',
-        description:
-          'Never lose one of your photos in the depth of your albums. Tag them or mark them as important. Every single photo or all selected photos at once.',
-        icon: 'tabler:tag',
-      },
-    ]}
-  />
+  <OpenSource />
 
-  <!-- Stats Widget ****************** -->
+  <BlogLatestPosts title="From the blog" linkText="All posts" />
 
-  <Stats
-    stats={[
-      { title: 'Downloads', amount: repoStats.downloads },
-      { title: 'Stars', amount: repoStats.stars },
-      { title: 'Forks', amount: repoStats.forks },
-      { title: 'Docker pulls', amount: repoStats.dockerPulls, disclaimer: 'LinuxServer & LycheeOrg combined' },
-    ]}
-  />
-
-  <!-- CallToAction Widget *********** -->
-
-  <CallToAction
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Deploy now!',
-        href: 'https://github.com/LycheeOrg/Lychee/blob/master/docker-compose.yaml',
-        target: '_blank',
-        icon: 'tabler:download',
-      },
-      {
-        variant: 'secondary',
-        text: 'Docker Compose Wizard',
-        href: '/wizard/',
-        icon: 'tabler:wand',
-      },
-    ]}
-  >
-    <Fragment slot="title"> Lychee on Docker </Fragment>
-
-    <Fragment slot="subtitle"> Deploy in a matter of seconds with our docker-compose file. </Fragment>
-  </CallToAction>
-
-  <!-- <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    // Check if teaser was already shown today
-    const lastShown = localStorage.getItem('teaserLastShown');
-    const today = new Date().toDateString();
-
-    if (lastShown === today) {
-      return; // Skip showing the teaser
-    }
-
-    // Mark teaser as shown today
-    localStorage.setItem('teaserLastShown', today);
-
-    const teaser = document.createElement('div');
-    teaser.id = 'teaser';
-    teaser.style.position = 'fixed';
-    teaser.style.top = '0';
-    teaser.style.left = '0';
-    teaser.style.width = '100%';
-    teaser.style.height = '100%';
-    teaser.style.backgroundColor = 'black';
-    teaser.style.display = 'flex';
-    teaser.style.justifyContent = 'center';
-    teaser.style.alignItems = 'center';
-    teaser.style.zIndex = '9999';
-    teaser.style.transition = 'opacity 3s ease-in';
-
-    const a = document.createElement('a');
-    a.href = '/2025-12-31-version-7';
-
-    const img = document.createElement('img');
-    img.src = '/Lychee-v7-teasing.png';
-    img.alt = 'Teaser Image';
-    img.style.maxWidth = '90%';
-    img.style.maxHeight = '90%';
-    img.style.transform = 'scale(1)';
-    img.style.opacity = '0';
-    img.style.transition = 'transform 6s ease-in-out, opacity 3s ease';
-
-    a.appendChild(img);
-    teaser.appendChild(a);
-    document.body.appendChild(teaser);
-
-    // Start the zoom animation
-    setTimeout(() => {
-      img.style.opacity = '1';
-      img.style.transform = 'scale(1.5)';
-    }, 0);
-
-    // Fade out the teaser after the zoom animation
-    setTimeout(() => {
-      teaser.style.opacity = '0';
-      img.style.opacity = '0';
-      setTimeout(() => {
-        teaser.remove();
-      }, 3000);
-    }, 3000);
-
-    teaser.addEventListener('click', () => {
-      teaser.remove();
-    });
-
-    // Close teaser on Escape key
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        teaser.remove();
-        document.removeEventListener('keydown', handleEscape);
-      }
-    };
-    document.addEventListener('keydown', handleEscape);
-  });
-</script> -->
+  <!-- Closing call to action -->
+  <section class="not-prose">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 pb-20 md:pb-28 text-center">
+      <h2 class="font-heading font-bold tracking-tight text-4xl md:text-6xl">Happy shooting!</h2>
+      <p class="mt-5 text-lg text-muted">
+        Lychee runs in minutes with Docker. Not sure which options you need? The wizard writes the{' '}
+        <code class="text-base">docker-compose.yaml</code>{' '}for you.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4 max-w-xs sm:max-w-none mx-auto">
+        <Button variant="primary" href="/docs/getting-started/docker/" icon="tabler:brand-docker"
+          >Install with Docker</Button
+        >
+        <Button variant="secondary" href="/wizard/" icon="tabler:wand">Docker Compose Wizard</Button>
+        <Button variant="secondary" href="https://demo.lycheeorg.dev" target="_blank" icon="tabler:external-link"
+          >Live demo</Button
+        >
+      </div>
+    </div>
+  </section>
 </Layout>

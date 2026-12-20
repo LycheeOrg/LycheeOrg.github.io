@@ -1,0 +1,101 @@
+---
+// Lychee as an open-source project: the figures of the repository and its latest releases.
+import { Icon } from 'astro-icon/components';
+import Button from '~/components/ui/Button.astro';
+import { releases, type Release } from '~/data/releases';
+import { getRepoStats } from '~/utils/repoStats';
+
+const stats = await getRepoStats();
+const latest = releases.slice(0, 5);
+
+const figures = [
+  { amount: stats.stars, label: 'GitHub stars' },
+  { amount: stats.dockerPulls, label: 'Docker pulls' },
+  { amount: stats.forks, label: 'Forks' },
+  { amount: stats.linesOfCode, label: 'Lines of code' },
+];
+
+const typeColor: Record<Release['type'], string> = {
+  major: 'bg-sky-500',
+  feature: 'bg-emerald-500',
+  enhancement: 'bg-emerald-500',
+  bugfix: 'bg-amber-500',
+  security: 'bg-red-500',
+};
+---
+
+<section
+  id="open-source"
+  class="not-prose scroll-mt-16 border-y border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-dark"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-16 md:py-24 lg:grid lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-6">
+      <p class="text-sm font-semibold uppercase tracking-widest text-primary">Open source</p>
+      <h2 class="mt-3 font-heading font-bold tracking-tight text-3xl md:text-4xl">
+        Built in the open.<br />By photographers, for photographers.
+      </h2>
+      <p class="mt-5 text-lg text-muted max-w-xl">
+        Every line of Lychee is on GitHub, under the MIT license. The roadmap, the issues and the discussions are
+        public: see where Lychee is going, and help steer it.
+      </p>
+
+      <dl class="mt-10 grid grid-cols-2 gap-x-8 gap-y-8 max-w-md">
+        {
+          figures.map(({ amount, label }) => (
+            <div>
+              <dd class="font-heading font-bold text-4xl md:text-5xl tracking-tight">{amount}</dd>
+              <dt class="mt-1 text-sm text-muted">{label}</dt>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 max-w-xs sm:max-w-none">
+        <Button variant="primary" href="https://github.com/LycheeOrg/Lychee" target="_blank" icon="tabler:brand-github"
+          >Star on GitHub</Button
+        >
+        <Button variant="secondary" href="/docs/getting-started/contributions/">How to contribute</Button>
+      </div>
+    </div>
+
+    <div class="mt-14 lg:mt-0 lg:col-span-6">
+      <div class="rounded-xl border border-gray-200 dark:border-slate-700 bg-page overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-3 border-b border-gray-200 dark:border-slate-700">
+          <h3 class="font-semibold">Latest releases</h3>
+          <a href="/docs/getting-started/releases/" class="text-sm text-primary hover:underline">All release notes</a>
+        </div>
+        <ol>
+          {
+            latest.map((release) => (
+              <li class="border-b last:border-b-0 border-gray-200 dark:border-slate-700">
+                <a
+                  href={`https://github.com/LycheeOrg/Lychee/releases/tag/${release.version}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-start gap-4 px-5 py-4 hover:bg-gray-50 dark:hover:bg-slate-800 transition"
+                >
+                  <span class:list={['mt-2 h-2 w-2 shrink-0 rounded-full', typeColor[release.type]]} />
+                  <span class="min-w-0 flex-1">
+                    <span class="flex items-baseline justify-between gap-3">
+                      <span class="font-mono text-sm font-semibold">{release.version}</span>
+                      <span class="text-xs text-muted shrink-0">{release.date}</span>
+                    </span>
+                    <span class="block mt-0.5">{release.title}</span>
+                    <span class="block mt-0.5 text-sm text-muted truncate">{release.highlights.join(' · ')}</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <p class="mt-4 text-sm text-muted flex items-center gap-1.5">
+        <Icon name="tabler:map-2" class="w-4 h-4" />
+        <span
+          >Curious about what comes next? <a href="/roadmap/" class="text-primary hover:underline">Read the roadmap</a
+          >.</span
+        >
+      </p>
+    </div>
+  </div>
+</section>
