@@ -38,6 +38,10 @@ export default defineConfig({
         src: './src/assets/images/logo.png',
       },
       favicon: '/favicon.png',
+      components: {
+        // Adds links back to the blog, About, Roadmap and SE pages before the GitHub and Discord icons.
+        SocialIcons: './src/components/docs/SocialIcons.astro',
+      },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/LycheeOrg/Lychee' },
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/JMPvuRQcTf' },
