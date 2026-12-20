@@ -37,6 +37,7 @@ export default defineConfig({
       logo: {
         src: './src/assets/images/logo.png',
       },
+      favicon: '/favicon.png',
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/LycheeOrg/Lychee' },
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/JMPvuRQcTf' },
@@ -44,7 +45,7 @@ export default defineConfig({
       editLink: {
         baseUrl: 'https://github.com/LycheeOrg/LycheeOrg.github.io/edit/master/',
       },
-      customCss: ['./src/styles/starlight.css'],
+      customCss: ['@fontsource-variable/inter', './src/styles/starlight.css'],
       head: [
         {
           // The main site stores its theme as `theme`, Starlight as `starlight-theme`.
