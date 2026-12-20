@@ -11,7 +11,7 @@ const latest = releases[0];
 
 <section class="home-hero relative not-prose overflow-hidden">
   <div class="home-hero__glow" aria-hidden="true"></div>
-  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 pt-14 md:pt-20">
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 pt-14 md:pt-20 lg:pb-14">
     <div class="mx-auto max-w-4xl text-center">
       <a
         href="/docs/getting-started/releases/"
@@ -45,7 +45,8 @@ const latest = releases[0];
       <p class="mt-5 text-sm text-muted">Free and open source. Runs on Docker or any PHP host.</p>
     </div>
 
-    <div class="home-hero__shot relative mx-auto mt-12 md:mt-16 max-w-6xl">
+    <!-- On large screens the window of the scenes comes right under the hero instead. -->
+    <div class="home-hero__shot relative mx-auto mt-12 md:mt-16 max-w-6xl lg:hidden">
       <BrowserFrame url="demo.lycheeorg.dev">
         <Image
           src={showcase}
