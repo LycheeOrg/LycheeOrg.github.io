@@ -5,15 +5,19 @@ import { mission } from './content';
 import { avatar, pastContributors, researchers, team } from '~/data/about';
 import { LYCHEEORG_START } from '~/data/releases';
 import { getContributors } from '~/utils/contributors';
+import { getRepoStats } from '~/utils/repoStats';
 
 // Counted from GitHub; the hand-kept list when GitHub could not be reached.
 const contributors = (await getContributors()).length || team.length + pastContributors.length;
+// Estimated at build time from GitHub's language statistics.
+const { linesOfCode } = await getRepoStats();
 const everyone = [...team, ...pastContributors, ...researchers];
 const figures = [
   { amount: String(LYCHEEORG_START.getFullYear()), label: 'Started' },
   { amount: String(team.length), label: 'In the team' },
   { amount: String(contributors), label: 'Contributors' },
   { amount: String(researchers.length), label: 'Security researchers' },
+  { amount: linesOfCode, label: 'Lines of code' },
 ];
 ---
 
@@ -47,10 +51,10 @@ const figures = [
       }
     </ul>
 
-    <dl class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-y-8 text-center">
+    <dl class="mt-14 grid grid-cols-2 md:grid-cols-5 gap-y-8 text-center">
       {
         figures.map(({ amount, label }) => (
-          <div class="flex flex-col px-4 md:border-r md:last:border-none border-gray-200 dark:border-slate-700">
+          <div class="flex flex-col px-4 last:col-span-2 md:last:col-span-1 md:border-r md:last:border-none border-gray-200 dark:border-slate-700">
             <dt class="order-2 text-sm font-medium uppercase tracking-widest text-muted">{label}</dt>
             <dd class="order-1 font-heading font-bold text-primary text-4xl lg:text-5xl">{amount}</dd>
           </div>

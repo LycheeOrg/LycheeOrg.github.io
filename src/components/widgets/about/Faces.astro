@@ -19,23 +19,28 @@ const badges = {
 
 {
   as === 'grid' ? (
-    <ul class="grid grid-cols-3 sm:grid-cols-4 gap-x-4 gap-y-8">
+    <ul class="grid grid-cols-3 sm:grid-cols-5 gap-x-2 gap-y-6">
       {people.map((person) => (
         <li>
           <a href={profile(person)} target="_blank" rel="noopener" class="group flex flex-col items-center text-center">
             <img
               src={avatar(person)}
               alt=""
-              width="64"
-              height="64"
+              width="48"
+              height="48"
               loading="lazy"
               decoding="async"
-              class="w-16 h-16 rounded-full bg-gray-100 dark:bg-slate-800 ring-2 ring-transparent group-hover:ring-primary transition"
+              class="w-12 h-12 rounded-full bg-gray-100 dark:bg-slate-800 ring-2 ring-transparent group-hover:ring-primary transition"
             />
             <span class="mt-2 max-w-full truncate text-sm font-semibold group-hover:text-primary">{person.login}</span>
             {person.name && <span class="max-w-full truncate text-xs text-muted">{person.name}</span>}
             {person.badge && (
-              <span class:list={['mt-1 rounded-full px-2 py-0.5 text-xxs font-semibold', badges[person.badge]]}>
+              <span
+                class:list={[
+                  'mt-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xxs font-semibold',
+                  badges[person.badge],
+                ]}
+              >
                 {person.badge}
               </span>
             )}
