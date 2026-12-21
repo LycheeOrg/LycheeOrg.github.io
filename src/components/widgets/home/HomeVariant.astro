@@ -1,6 +1,6 @@
 ---
-// Serves the homepage of master, unless another version is asked for by its link:
-// /?home=a, /?home=b or /?home=c (/?home=current is the default).
+// Serves version C of the homepage, unless another version is asked for by its link:
+// /?home=a, /?home=b or /?home=current, the former homepage (/?home=c is the default).
 import Current from './variants/Current.astro';
 import OptionA from './variants/OptionA.astro';
 import OptionB from './variants/OptionB.astro';
@@ -8,7 +8,7 @@ import OptionC from './variants/OptionC.astro';
 
 // The default is in the page itself; the other versions wait in <template> elements, which
 // cost nothing until the script below swaps one in.
-const others = { a: OptionA, b: OptionB, c: OptionC };
+const others = { a: OptionA, b: OptionB, current: Current };
 const ids = Object.keys(others);
 ---
 
@@ -26,8 +26,8 @@ const ids = Object.keys(others);
   }
 </style>
 
-<div data-home-variant="current" data-home-default>
-  <Current />
+<div data-home-variant="c" data-home-default>
+  <OptionC />
 </div>
 {
   Object.entries(others).map(([id, Variant]) => (
