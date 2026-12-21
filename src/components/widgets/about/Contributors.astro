@@ -1,0 +1,56 @@
+---
+// Everyone with a commit in Lychee, from GitHub, apart from those already shown by name on the
+// page. Nothing is shown when GitHub could not be reached at build time.
+import { avatar, pastContributors, profile, team } from '~/data/about';
+import { getContributors, REPOSITORIES } from '~/utils/contributors';
+
+const named = new Set([...team, ...pastContributors].map((person) => person.login.toLowerCase()));
+const others = (await getContributors()).filter((person) => !named.has(person.login.toLowerCase()));
+---
+
+{
+  others.length > 0 && (
+    <div class="mt-16">
+      <h3 class="text-center font-heading font-bold text-xl">And {others.length} more on GitHub</h3>
+      <p class="mt-2 text-center text-muted">
+        Everyone with a commit in{' '}
+        {REPOSITORIES.map((repository, idx) => (
+          <>
+            {idx > 0 && ' or '}
+            <a
+              href={`https://github.com/${repository}/graphs/contributors`}
+              target="_blank"
+              rel="noopener"
+              class="text-primary hover:underline"
+            >
+              {repository.split('/')[1]}
+            </a>
+          </>
+        ))}
+        .
+      </p>
+      <ul class="mt-6 flex flex-wrap justify-center gap-2">
+        {others.map((person) => (
+          <li>
+            <a
+              href={profile(person)}
+              target="_blank"
+              rel="noopener"
+              title={`${person.login}: ${person.contributions} ${person.contributions === 1 ? 'commit' : 'commits'}`}
+            >
+              <img
+                src={avatar(person, 80)}
+                alt={person.login}
+                width="40"
+                height="40"
+                loading="lazy"
+                decoding="async"
+                class="w-10 h-10 rounded-full bg-gray-100 dark:bg-slate-800 ring-2 ring-transparent hover:ring-primary transition"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

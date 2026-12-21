@@ -1,0 +1,74 @@
+---
+// The top of the redesigned About pages: everyone who built Lychee as the picture of the page,
+// team first, then the figures counted from the lists.
+import { mission } from './content';
+import { avatar, pastContributors, researchers, team } from '~/data/about';
+import { LYCHEEORG_START } from '~/data/releases';
+import { getContributors } from '~/utils/contributors';
+
+// Counted from GitHub; the hand-kept list when GitHub could not be reached.
+const contributors = (await getContributors()).length || team.length + pastContributors.length;
+const everyone = [...team, ...pastContributors, ...researchers];
+const figures = [
+  { amount: String(LYCHEEORG_START.getFullYear()), label: 'Started' },
+  { amount: String(team.length), label: 'In the team' },
+  { amount: String(contributors), label: 'Contributors' },
+  { amount: String(researchers.length), label: 'Security researchers' },
+];
+---
+
+<section class="about-hero relative not-prose overflow-hidden">
+  <div class="about-hero__glow" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-5xl px-4 sm:px-6 pt-14 md:pt-20 text-center">
+    <h1 class="font-heading font-bold tracking-tight text-balance text-4xl sm:text-5xl md:text-6xl leading-[1.1]">
+      The people behind <span class="text-primary">Lychee</span>.
+    </h1>
+    <p class="mt-6 mx-auto max-w-2xl text-lg md:text-xl text-muted">{mission.join(' ')}</p>
+
+    <!-- Everyone, team first. -->
+    <ul class="about-hero__faces mt-12 flex flex-wrap justify-center gap-3" aria-hidden="true">
+      {
+        everyone.map((person, idx) => (
+          <li>
+            <img
+              src={avatar(person)}
+              alt=""
+              width="64"
+              height="64"
+              loading={idx < 20 ? 'eager' : 'lazy'}
+              decoding="async"
+              class:list={[
+                'rounded-full bg-gray-100 dark:bg-slate-800',
+                idx < team.length ? 'w-16 h-16 md:w-20 md:h-20 ring-2 ring-primary' : 'w-12 h-12 md:w-14 md:h-14',
+              ]}
+            />
+          </li>
+        ))
+      }
+    </ul>
+
+    <dl class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-y-8 text-center">
+      {
+        figures.map(({ amount, label }) => (
+          <div class="flex flex-col px-4 md:border-r md:last:border-none border-gray-200 dark:border-slate-700">
+            <dt class="order-2 text-sm font-medium uppercase tracking-widest text-muted">{label}</dt>
+            <dd class="order-1 font-heading font-bold text-primary text-4xl lg:text-5xl">{amount}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .about-hero__glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(55% 45% at 50% 0%, rgb(14 165 233 / 0.2), transparent 70%);
+  }
+  .about-hero__faces {
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+</style>
