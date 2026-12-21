@@ -837,7 +837,44 @@ export const specs: Spec[] = [
   },
 ];
 
+// What people ask before supporting: the short answers, shown under the prices.
+export const reassurances = [
+  {
+    icon: 'tabler:license',
+    title: 'Same MIT license',
+    text: 'Both editions are open source, under the same license.',
+  },
+  {
+    icon: 'tabler:brand-github',
+    title: 'Code on GitHub',
+    text: 'The code of the Supporter Edition is public, like the rest of Lychee.',
+  },
+  {
+    icon: 'tabler:server-2',
+    title: 'No instance limit',
+    text: 'Use your personal license key on as many Lychee instances as you have.',
+  },
+  {
+    icon: 'tabler:gift',
+    title: 'A complete Free Edition',
+    text: 'It is not crippled: new versions bring features to both editions.',
+  },
+  {
+    icon: 'tabler:eye',
+    title: 'Look before you support',
+    text: 'Turn on “Preview Lychee SE features” in the Settings to see what SE adds.',
+  },
+];
+
 export const faqs: Item[] = [
+  {
+    title: 'How do I get the Supporter Edition? How do I register it?',
+    description:
+      "Support us via <a href='https://github.com/sponsors/LycheeOrg' class='text-default hover:text-sky-600 hover:dark:text-sky-300'>GitHub Sponsors</a>, then log in with your GitHub account on <a href='https://keygen.lycheeorg.dev' class='text-default hover:text-sky-600 hover:dark:text-sky-300'>keygen.lycheeorg.dev</a> to retrieve your personal license key.\
+        If you support us directly via Open Collective, please contact us by mail or via discord to get your personal license key.<br/><br/>\
+        Once you have your license key, open the <span class='font-semibold dark:text-neutral-300'>Settings</span> and enter it in the <span class='font-semibold dark:text-neutral-300'>Lychee SE</span> section.\
+        You can also open the <span class='font-semibold dark:text-neutral-300'>About Lychee</span> dialog from the <span class='font-semibold dark:text-neutral-300'>Left menu</span> and follow the registration link.",
+  },
   {
     title: 'What is the difference between the Free and Supporter Edition?',
     description:
@@ -865,18 +902,10 @@ export const faqs: Item[] = [
         To get an idea of what <span class='font-bold dark:text-neutral-200'>Lychee</span> <span class='text-sky-600 dark:text-sky-300 font-bold'>SE</span> adds, open the <span class='font-semibold dark:text-neutral-300'>Settings</span> and turn on <span class='font-semibold dark:text-neutral-300'>Preview Lychee SE features</span>: the exclusive features are then shown in the interface, without being unlocked.",
   },
   {
-    title: 'How do I get the Supporter Edition? How do I register it?',
-    description:
-      "Support us via <a href='https://github.com/sponsors/LycheeOrg' class='text-default hover:text-sky-600 hover:dark:text-sky-300'>GitHub Sponsors</a>, then log in with your GitHub account on <a href='https://keygen.lycheeorg.dev' class='text-default hover:text-sky-600 hover:dark:text-sky-300'>keygen.lycheeorg.dev</a> to retrieve your personal license key.\
-        If you support us directly via Open Collective, please contact us by mail or via discord to get your personal license key.<br/><br/>\
-        Once you have your license key, open the <span class='font-semibold dark:text-neutral-300'>Settings</span> and enter it in the <span class='font-semibold dark:text-neutral-300'>Lychee SE</span> section.\
-        You can also open the <span class='font-semibold dark:text-neutral-300'>About Lychee</span> dialog from the <span class='font-semibold dark:text-neutral-300'>Left menu</span> and follow the registration link.",
-  },
-  {
-    title: 'My license key has expired, what should I do?',
+    title: 'My license key has expired, or I lost it. What should I do?',
     description:
       "License keys are rotated regularly. When your key expires, Lychee falls back to the Free Edition and the <span class='font-semibold dark:text-neutral-300'>Settings</span> page tells you so. Your photos and settings are kept; only the exclusive features are disabled until you enter the new key.<br/><br/>\
-        Retrieve the new key at <a href='https://keygen.lycheeorg.dev' class='text-default hover:text-sky-600 hover:dark:text-sky-300'>keygen.lycheeorg.dev</a>.\
+        Retrieve your key, new or lost, at <a href='https://keygen.lycheeorg.dev' class='text-default hover:text-sky-600 hover:dark:text-sky-300'>keygen.lycheeorg.dev</a>.\
         Better yet, create an API token on keygen.lycheeorg.dev and add it to your <code>.env</code> file as <code>KEYGEN_API_KEY</code>: Lychee will then fetch the new key automatically when an administrator logs in.",
   },
   {
@@ -906,11 +935,6 @@ export const faqs: Item[] = [
     title: 'I no longer use Lychee, how do I stop my subscription?',
     description:
       'You can manage your sponsorship subscription directly on GitHub. Read more about it on the <a href="https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-sponsors/downgrading-a-sponsorship" class="text-default hover:text-sky-600 hover:dark:text-sky-300">GitHub documentation</a>.',
-  },
-  {
-    title: 'I lost my license key, how can I retrieve it?',
-    description:
-      'If you lost your license key, you can retrieve a new one at <a href="https://keygen.lycheeorg.dev" class="text-default hover:text-sky-600 hover:dark:text-sky-300">keygen.lycheeorg.dev</a>.',
   },
   {
     title: 'I had a lifetime license, but I deleted my account on keygen.lycheeorg.dev, how can I retrieve it?',

@@ -1,0 +1,21 @@
+---
+// The short answers to what people ask before supporting Lychee, under the prices.
+import { Icon } from 'astro-icon/components';
+import { reassurances } from '~/data/supporterEdition';
+---
+
+<section id="reassurances" class="not-prose">
+  <ul
+    class="mx-auto max-w-6xl px-4 sm:px-6 pb-12 md:pb-16 grid gap-x-6 gap-y-8 grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+  >
+    {
+      reassurances.map((item) => (
+        <li class="flex flex-col items-center text-center last:col-span-2 md:last:col-span-1">
+          <Icon name={item.icon} class="w-8 h-8 text-primary" />
+          <p class="mt-3 font-heading font-bold">{item.title}</p>
+          <p class="mt-1 text-sm text-muted">{item.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

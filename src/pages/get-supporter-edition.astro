@@ -3,10 +3,11 @@ import Layout from '~/layouts/PageLayout.astro';
 
 import Hero from '~/components/widgets/Hero.astro';
 import Prices from '~/components/widgets/Pricing.astro';
-import FAQs from '~/components/widgets/FAQs.astro';
 import FeaturesList from '~/components/widgets/FeaturesList.astro';
+import Faq from '~/components/widgets/se/Faq.astro';
+import Reassurances from '~/components/widgets/se/Reassurances.astro';
 import Showcase from '~/components/widgets/se/Showcase.astro';
-import { faqs, footnotes, prices, products, specs } from '~/data/supporterEdition';
+import { footnotes, prices, products, specs } from '~/data/supporterEdition';
 
 const metadata = {
   title: 'Lychee SE, the Supporter Edition',
@@ -45,6 +46,8 @@ const metadata = {
     prices={prices}
   />
 
+  <Reassurances />
+
   <Showcase />
 
   <FeaturesList
@@ -55,10 +58,5 @@ const metadata = {
     specs={specs}
   />
 
-  <FAQs
-  title="FAQs"
-  subtitle="We understand that you may have some questions about <span class='font-bold dark:text-neutral-200'>Lychee <span class='text-sky-600 dark:text-sky-300'>SE</span></span>. We try to answer the most common ones here."
-  columns={1}
-  items={faqs}
-/>
+  <Faq />
 </Layout>
