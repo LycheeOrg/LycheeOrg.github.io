@@ -1,4 +1,4 @@
-// The scenes of the two redesigned homepages (see src/components/widgets/home/HomeVariant.astro).
+// The scenes of the redesigned homepages (see src/components/widgets/home/HomeVariant.astro).
 
 // Option A: one screenshot per scene.
 export const scenesA = [
@@ -48,7 +48,7 @@ export const scenesA = [
   },
 ];
 
-// Option B: each scene steps through several views.
+// Options B and C: each scene steps through several views.
 export const scenesB = [
   {
     id: 'organise',

@@ -1,13 +1,14 @@
 ---
 // Serves the homepage of master, unless another version is asked for by its link:
-// /?home=a or /?home=b (/?home=current is the default).
+// /?home=a, /?home=b or /?home=c (/?home=current is the default).
 import Current from './variants/Current.astro';
 import OptionA from './variants/OptionA.astro';
 import OptionB from './variants/OptionB.astro';
+import OptionC from './variants/OptionC.astro';
 
 // The default is in the page itself; the other versions wait in <template> elements, which
 // cost nothing until the script below swaps one in.
-const others = { a: OptionA, b: OptionB };
+const others = { a: OptionA, b: OptionB, c: OptionC };
 const ids = Object.keys(others);
 ---
 
