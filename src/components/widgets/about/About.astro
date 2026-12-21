@@ -1,13 +1,13 @@
 ---
-// Option A: the team, the values, the call to support Lychee, the thanks as grids of faces, and the ways to help as
-// cards at the end.
+// The About page: the team, the values, the call to support Lychee, the thanks as grids of faces, and the ways to
+// help at the end.
 import { Icon } from 'astro-icon/components';
 import Button from '~/components/ui/Button.astro';
-import Contributors from '../Contributors.astro';
-import Faces from '../Faces.astro';
-import Hero from '../Hero.astro';
-import SupportCta from '../SupportCta.astro';
-import { doWhatYouWant, involved, structure, values } from '../content';
+import Contributors from './Contributors.astro';
+import Faces from './Faces.astro';
+import Hero from './Hero.astro';
+import SupportCta from './SupportCta.astro';
+import { doWhatYouWant, structure, values } from './content';
 import { avatar, pastContributors, profile, researchers, team } from '~/data/about';
 ---
 
@@ -107,7 +107,7 @@ import { avatar, pastContributors, profile, researchers, team } from '~/data/abo
       Whether you want to contribute or just help with reviewing pull requests, we would be happy to have you on board.
     </p>
     <p class="mt-4 text-center text-lg font-semibold">{structure}</p>
-    <ul class="mt-8 grid gap-4 grid-cols-2 lg:grid-cols-4">
+    <ul class="mt-8 mx-auto max-w-2xl grid gap-4 grid-cols-2">
       {
         doWhatYouWant.map((item) => (
           <li class="flex flex-col items-center rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-transparent p-5 text-center">
@@ -118,19 +118,13 @@ import { avatar, pastContributors, profile, researchers, team } from '~/data/abo
         ))
       }
     </ul>
-    <div class="mt-4 grid gap-4 md:grid-cols-2">
-      {
-        involved.map((item) => (
-          <div class="flex flex-col rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-transparent p-6 md:p-8">
-            <Icon name={item.icon} class="w-9 h-9 text-primary" />
-            <h3 class="mt-5 font-heading font-bold text-xl">{item.title}</h3>
-            <p class="mt-2 mb-6 text-muted grow">{item.text}</p>
-            <Button variant="secondary" href={item.action.href} target="_blank" icon={item.action.icon}>
-              {item.action.text}
-            </Button>
-          </div>
-        ))
-      }
+    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <Button variant="primary" href="https://github.com/LycheeOrg/Lychee" target="_blank" icon="tabler:brand-github">
+        Join the team
+      </Button>
+      <Button variant="secondary" href="https://discord.gg/JMPvuRQcTf" target="_blank" icon="tabler:brand-discord">
+        Join our Discord
+      </Button>
     </div>
   </div>
 </section>

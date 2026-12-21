@@ -15,9 +15,9 @@ const everyone = [...team, ...pastContributors, ...researchers];
 const figures = [
   { amount: String(LYCHEEORG_START.getFullYear()), label: 'Started' },
   { amount: String(team.length), label: 'In the team' },
+  { amount: linesOfCode, label: 'Lines of code' },
   { amount: String(contributors), label: 'Contributors' },
   { amount: String(researchers.length), label: 'Security researchers' },
-  { amount: linesOfCode, label: 'Lines of code' },
 ];
 ---
 

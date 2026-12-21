@@ -65,4 +65,6 @@ export const researchers: Person[] = [
   { login: '0xpack', id: 297284822, name: 'gudangkantong' },
   { login: 'dersefurkan', id: 293018872, name: 'Furkan Derse' },
   { login: 'RahilSahu', id: 103431204, name: 'Rahil Sahu' },
+  { login: 'z3r4kdev', id: 112436208, name: 'Raphael Marques' },
+  { login: 'adityasunny06help-coder', id: 251592748, name:'Aditay Kumar' },
 ];
