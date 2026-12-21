@@ -1,14 +1,12 @@
 ---
-// A dense list of people: avatar, login and name, each linked to its GitHub profile.
+// A grid of people: avatar above the login and name, each linked to its GitHub profile.
 import { avatar, profile, type Person } from '~/data/about';
 
 export interface Props {
   people: Person[];
-  // `grid`: avatar above the name, in columns. `chips`: avatar and login in a pill.
-  as?: 'grid' | 'chips';
 }
 
-const { people, as = 'grid' } = Astro.props;
+const { people } = Astro.props;
 
 const badges = {
   Creator: 'bg-sky-400/15 text-sky-700 dark:text-sky-300',
@@ -17,61 +15,34 @@ const badges = {
 };
 ---
 
-{
-  as === 'grid' ? (
-    <ul class="grid grid-cols-3 sm:grid-cols-4 gap-x-4 gap-y-8">
-      {people.map((person) => (
-        <li>
-          <a href={profile(person)} target="_blank" rel="noopener" class="group flex flex-col items-center text-center">
-            <img
-              src={avatar(person)}
-              alt=""
-              width="64"
-              height="64"
-              loading="lazy"
-              decoding="async"
-              class="w-16 h-16 rounded-full bg-gray-100 dark:bg-slate-800 ring-2 ring-transparent group-hover:ring-primary transition"
-            />
-            <span class="mt-2 max-w-full truncate text-sm font-semibold group-hover:text-primary">{person.login}</span>
-            {person.name && <span class="max-w-full truncate text-xs text-muted">{person.name}</span>}
-            {person.badge && (
-              <span class:list={['mt-1 rounded-full px-2 py-0.5 text-xxs font-semibold', badges[person.badge]]}>
-                {person.badge}
-              </span>
-            )}
-          </a>
-        </li>
-      ))}
-    </ul>
-  ) : (
-    <ul class="flex flex-wrap justify-center gap-2">
-      {people.map((person) => (
-        <li>
-          <a
-            href={profile(person)}
-            target="_blank"
-            rel="noopener"
-            title={person.name}
-            class="flex items-center gap-2 rounded-full border border-gray-200 dark:border-slate-700 py-1 pl-1 pr-3 text-sm font-medium hover:border-primary hover:text-primary transition"
-          >
-            <img
-              src={avatar(person, 64)}
-              alt=""
-              width="28"
-              height="28"
-              loading="lazy"
-              decoding="async"
-              class="w-7 h-7 rounded-full bg-gray-100 dark:bg-slate-800"
-            />
-            {person.login}
-            {person.badge && (
-              <span class:list={['rounded-full px-2 py-0.5 text-xxs font-semibold', badges[person.badge]]}>
-                {person.badge}
-              </span>
-            )}
-          </a>
-        </li>
-      ))}
-    </ul>
-  )
-}
+<ul class="grid grid-cols-3 sm:grid-cols-5 gap-x-2 gap-y-6">
+  {
+    people.map((person) => (
+      <li>
+        <a href={profile(person)} target="_blank" rel="noopener" class="group flex flex-col items-center text-center">
+          <img
+            src={avatar(person)}
+            alt=""
+            width="48"
+            height="48"
+            loading="lazy"
+            decoding="async"
+            class="w-12 h-12 rounded-full bg-gray-100 dark:bg-slate-800 ring-2 ring-transparent group-hover:ring-primary transition"
+          />
+          <span class="mt-2 max-w-full truncate text-sm font-semibold group-hover:text-primary">{person.login}</span>
+          {person.name && <span class="max-w-full truncate text-xs text-muted">{person.name}</span>}
+          {person.badge && (
+            <span
+              class:list={[
+                'mt-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xxs font-semibold',
+                badges[person.badge],
+              ]}
+            >
+              {person.badge}
+            </span>
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>

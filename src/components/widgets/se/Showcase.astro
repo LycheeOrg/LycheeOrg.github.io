@@ -1,0 +1,43 @@
+---
+// What Lychee SE looks like: a few of its features, each with a screenshot and a link to its documentation page.
+import { Icon } from 'astro-icon/components';
+import { showcase } from '~/data/supporterEdition';
+---
+
+<section id="showcase" class="not-prose scroll-mt-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-12 md:py-16">
+    <h2 class="text-center font-heading font-bold tracking-tight text-3xl md:text-4xl">
+      What <span class="text-sky-600 dark:text-sky-300">SE</span> adds
+    </h2>
+    <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        showcase.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="group flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 dark:border-slate-700 hover:border-primary transition"
+            >
+              <img
+                src={item.image}
+                alt=""
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async"
+                class="aspect-video w-full object-cover object-left-top border-b border-gray-200 dark:border-slate-700 bg-gray-100 dark:bg-slate-800"
+              />
+              <span class="flex grow flex-col p-5">
+                <span class="font-heading font-bold text-lg group-hover:text-primary">{item.title}</span>
+                <span class="mt-1 grow text-sm text-muted">{item.text}</span>
+                <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                  Read the docs
+                  <Icon name="tabler:arrow-right" class="w-4 h-4" />
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

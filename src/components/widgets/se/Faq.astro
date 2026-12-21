@@ -1,0 +1,41 @@
+---
+// The questions about Lychee SE: every answer is shown, and each one can be folded.
+import { Icon } from 'astro-icon/components';
+import { faqs } from '~/data/supporterEdition';
+---
+
+<section id="faq" class="not-prose scroll-mt-16">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 py-12 md:py-16 lg:py-20">
+    <h2 class="text-center font-heading font-bold tracking-tight text-3xl md:text-4xl">FAQs</h2>
+    <p class="mt-4 mx-auto max-w-2xl text-center text-xl text-muted">
+      We understand that you may have some questions about{' '}
+      <span class="font-bold dark:text-neutral-200">Lychee <span class="text-sky-600 dark:text-sky-300">SE</span></span
+      >. We try to answer the most common ones here.
+    </p>
+    <div class="mt-10 border-t border-gray-200 dark:border-slate-700">
+      {
+        faqs.map((item) => (
+          <details open class="se-faq group border-b border-gray-200 dark:border-slate-700">
+            <summary class="flex cursor-pointer items-start gap-3 py-4 text-lg font-semibold hover:text-primary">
+              <Icon
+                name="tabler:chevron-right"
+                class="mt-1 w-5 h-5 shrink-0 text-primary transition-transform group-open:rotate-90"
+              />
+              <span set:html={item.title} />
+            </summary>
+            <div class="pb-6 pl-8 text-muted" set:html={item.description} />
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .se-faq summary {
+    list-style: none;
+  }
+  .se-faq summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

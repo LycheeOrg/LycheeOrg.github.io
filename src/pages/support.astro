@@ -1,9 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import PageVariants from '~/components/common/PageVariants.astro';
-import Current from '~/components/widgets/about/variants/Current.astro';
-import OptionA from '~/components/widgets/about/variants/OptionA.astro';
-import OptionB from '~/components/widgets/about/variants/OptionB.astro';
+import About from '~/components/widgets/about/About.astro';
 
 const metadata = {
   title: 'Supporting Lychee',
@@ -11,8 +8,5 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <!-- /support/?about=a or /support/?about=b (the page of master is the default). -->
-  <PageVariants param="about" variants={{ a: OptionA, b: OptionB }}>
-    <Current />
-  </PageVariants>
+  <About />
 </Layout>

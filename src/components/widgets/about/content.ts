@@ -31,19 +31,3 @@ export const doWhatYouWant = [
   { icon: 'tabler:bug-off', title: 'If you feel like fixing bugs,', text: 'then do that.' },
   { icon: 'tabler:hammer', title: 'If you feel like fixing things that annoy you,', text: 'then do that.' },
 ];
-
-// The ways to help with one's time; supporting Lychee has its own band (SupportCta.astro).
-export const involved = [
-  {
-    icon: 'tabler:git-pull-request',
-    title: 'Join the team',
-    text: 'Lychee strongly encourages pull requests, not just bug reports.',
-    action: { text: 'Lychee on GitHub', href: 'https://github.com/LycheeOrg/Lychee', icon: 'tabler:brand-github' },
-  },
-  {
-    icon: 'tabler:language',
-    title: 'Translate',
-    text: 'It only takes a little bit of your time, but it greatly helps us.',
-    action: { text: 'Translate now', href: 'https://weblate.lycheeorg.dev/engage/lycheeorg/', icon: 'tabler:language' },
-  },
-];
