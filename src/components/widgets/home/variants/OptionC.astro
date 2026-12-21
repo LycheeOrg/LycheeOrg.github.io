@@ -1,0 +1,16 @@
+---
+// Option C: the hero of option A, with its own screenshot, then the window of option B, on the
+// right from the start, with the names of the four texts above it.
+import Hero from '../Hero.astro';
+import Scenes from '../Scenes.astro';
+import Sections from '../Sections.astro';
+import { scenesB } from '~/data/homeScenes';
+---
+
+<Hero />
+
+<div class="pt-10 lg:pt-32">
+  <Scenes scenes={scenesB} docked tabs />
+</div>
+
+<Sections />

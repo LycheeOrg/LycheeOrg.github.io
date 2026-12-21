@@ -3,6 +3,8 @@
 // full width under the hero, shrinks to the right and stays in place while the texts scroll
 // past it: its content steps from view to view, as if someone were using Lychee. On small
 // screens each text has a screenshot under it.
+// With `docked` the window is on the right from the start (the hero keeps its own screenshot);
+// with `tabs` the names of the four texts sit above the window, the current one highlighted.
 import { Icon } from 'astro-icon/components';
 import BrowserFrame from './BrowserFrame.astro';
 
@@ -25,13 +27,38 @@ export interface Scene {
 export interface Props {
   scenes: Scene[];
   host?: string;
+  docked?: boolean;
+  tabs?: boolean;
 }
 
-const { scenes, host = 'demo.lycheeorg.dev' } = Astro.props;
+const { scenes, host = 'demo.lycheeorg.dev', docked = false, tabs = false } = Astro.props;
 ---
 
-<section class="home-scenes not-prose" data-scenes data-host={host}>
+<section
+  class="home-scenes not-prose"
+  data-scenes
+  data-host={host}
+  data-docked={docked ? '' : undefined}
+  data-tabs={tabs ? '' : undefined}
+>
   <div class="home-scenes__window" aria-hidden="true">
+    {
+      tabs && (
+        <nav class="home-scenes__tabs">
+          {scenes.map((scene, idx) => (
+            <a
+              href={`#${scene.id}`}
+              tabindex="-1"
+              class="home-scenes__tab"
+              data-scene-tab={idx}
+              data-active={idx === 0 ? '' : undefined}
+            >
+              {scene.label}
+            </a>
+          ))}
+        </nav>
+      )
+    }
     <BrowserFrame url={host + scenes[0].views[0].path}>
       <div class="relative aspect-video">
         {
@@ -106,6 +133,35 @@ const { scenes, host = 'demo.lycheeorg.dev' } = Astro.props;
     display: none;
   }
 
+  .home-scenes__tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    height: var(--tabs);
+    pointer-events: auto;
+  }
+  .home-scenes__tab {
+    align-self: start;
+    padding: 0.3rem 0.9rem;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--aw-color-text-muted);
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+  .home-scenes__tab:hover {
+    color: var(--aw-color-text-heading);
+  }
+  .home-scenes__tab[data-active] {
+    color: var(--aw-color-primary);
+    border-color: rgb(14 165 233 / 0.45);
+    background: rgb(14 165 233 / 0.1);
+  }
+
   .home-scenes__image {
     position: absolute;
     inset: 0;
@@ -128,8 +184,10 @@ const { scenes, host = 'demo.lycheeorg.dev' } = Astro.props;
       --w: min(100vw - 3rem, 72rem);
       --shrink: 0.44;
       --bar: 2.4rem;
-      --full-h: calc(var(--w) * 0.5625 + var(--bar));
-      --small-h: calc(var(--w) * (1 - var(--shrink)) * 0.5625 + var(--bar));
+      /* The height kept for the tabs above the window, when there are some. */
+      --tabs: 0rem;
+      --full-h: calc(var(--w) * 0.5625 + var(--bar) + var(--tabs));
+      --small-h: calc(var(--w) * (1 - var(--shrink)) * 0.5625 + var(--bar) + var(--tabs));
       --top0: 6rem;
       /* Docked, the window is centred in the height of the viewport. */
       --top1: max(var(--top0), calc(50vh - var(--small-h) / 2));
@@ -139,6 +197,15 @@ const { scenes, host = 'demo.lycheeorg.dev' } = Astro.props;
       max-width: none;
       padding-inline: 0;
       padding-bottom: 4rem;
+    }
+    .home-scenes[data-tabs] {
+      --tabs: 3.25rem;
+    }
+    .home-scenes[data-docked] {
+      --p: 1;
+    }
+    .home-scenes[data-docked] .home-scenes__texts {
+      padding-top: 0;
     }
     .home-scenes__window {
       display: block;
@@ -194,6 +261,8 @@ const { scenes, host = 'demo.lycheeorg.dev' } = Astro.props;
 
     const blocks = [...root.querySelectorAll<HTMLElement>('[data-scene]')];
     const images = [...root.querySelectorAll<HTMLElement>('[data-view]')];
+    const tabs = [...root.querySelectorAll<HTMLElement>('[data-scene-tab]')];
+    const docked = root.dataset.docked !== undefined;
     const address = root.querySelector<HTMLElement>('.home-scenes__window .browser-frame__url');
     const wide = window.matchMedia('(min-width: 1024px)');
     const clamp = (value: number, max: number) => Math.min(Math.max(value, 0), max);
@@ -205,11 +274,13 @@ const { scenes, host = 'demo.lycheeorg.dev' } = Astro.props;
 
       // How far the window has shrunk: it starts when it reaches its sticky position, and
       // is done once the page has scrolled 30% of its full height further.
-      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-      const top0 = 6 * rem;
-      const fullHeight = root.clientWidth * 0.5625 + 2.4 * rem;
-      const progress = clamp((top0 - root.getBoundingClientRect().top) / (0.3 * fullHeight), 1);
-      root.style.setProperty('--p', progress.toFixed(4));
+      if (!docked) {
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const top0 = 6 * rem;
+        const fullHeight = root.clientWidth * 0.5625 + 2.4 * rem;
+        const progress = clamp((top0 - root.getBoundingClientRect().top) / (0.3 * fullHeight), 1);
+        root.style.setProperty('--p', progress.toFixed(4));
+      }
 
       // The active text is the last one whose top has passed the middle of the viewport;
       // its views share its height between them.
@@ -226,6 +297,7 @@ const { scenes, host = 'demo.lycheeorg.dev' } = Astro.props;
 
       const key = `${scene}-${view}`;
       blocks.forEach((block, idx) => block.toggleAttribute('data-active', idx === scene));
+      tabs.forEach((tab, idx) => tab.toggleAttribute('data-active', idx === scene));
       images.forEach((image) => {
         const active = image.dataset.view === key;
         image.toggleAttribute('data-active', active);
