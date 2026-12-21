@@ -1,0 +1,136 @@
+---
+// Option A: the team as compact cards, the values, the call to support Lychee, the ways to help as cards, and the
+// thanks as grids of faces.
+import { Icon } from 'astro-icon/components';
+import Button from '~/components/ui/Button.astro';
+import Contributors from '../Contributors.astro';
+import Faces from '../Faces.astro';
+import Hero from '../Hero.astro';
+import SupportCta from '../SupportCta.astro';
+import { doWhatYouWant, involved, structure, values } from '../content';
+import { avatar, pastContributors, profile, researchers, team } from '~/data/about';
+---
+
+<Hero />
+
+<!-- The team -->
+<section id="team" class="not-prose scroll-mt-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-16 md:py-24">
+    <h2 class="text-center font-heading font-bold tracking-tight text-3xl md:text-4xl">Meet the team</h2>
+    <ul class="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        team.map((person) => (
+          <li>
+            <a
+              href={profile(person)}
+              target="_blank"
+              rel="noopener"
+              class="group mx-auto flex w-60 max-w-full items-center gap-4"
+            >
+              <img
+                src={avatar(person)}
+                alt=""
+                width="64"
+                height="64"
+                loading="lazy"
+                decoding="async"
+                class="w-16 h-16 rounded-full bg-gray-100 dark:bg-slate-800"
+              />
+              <span class="min-w-0">
+                <span class="block truncate font-heading font-bold text-lg group-hover:text-primary">
+                  {person.name ?? person.login}
+                </span>
+                <span class="block truncate text-sm text-muted">@{person.login}</span>
+                <span class="mt-1 block text-sm font-medium text-primary">{person.role}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="mt-20 text-center font-heading font-bold tracking-tight text-3xl md:text-4xl">Our values</h2>
+    <p class="mt-4 mx-auto max-w-2xl text-center text-lg text-muted">
+      LycheeOrg is not just producing a photo gallery,<br />it is also about adopting a culture of excellence.
+    </p>
+    <div class="mt-10 grid gap-10 md:grid-cols-3">
+      {
+        values.map((item) => (
+          <div class="flex gap-4">
+            <Icon name={item.icon} class="w-7 h-7 shrink-0 text-primary" />
+            <div>
+              <h3 class="font-heading font-bold text-xl leading-7">{item.title}</h3>
+              <p class="mt-2 text-muted">{item.text}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<SupportCta />
+
+<!-- Get involved -->
+<section
+  id="get-involved"
+  class="not-prose scroll-mt-16 border-y border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-dark"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-16 md:py-24">
+    <h2 class="text-center font-heading font-bold tracking-tight text-3xl md:text-4xl">Get involved</h2>
+    <p class="mt-4 mx-auto max-w-2xl text-center text-lg text-muted">
+      Whether you want to contribute or just help with reviewing pull requests, we would be happy to have you on board.
+    </p>
+    <p class="mt-4 text-center text-lg font-semibold">{structure}</p>
+    <ul class="mt-8 grid gap-4 grid-cols-2 lg:grid-cols-4">
+      {
+        doWhatYouWant.map((item) => (
+          <li class="flex flex-col items-center rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-transparent p-5 text-center">
+            <Icon name={item.icon} class="w-9 h-9 text-primary" />
+            <p class="mt-3 font-semibold">{item.title}</p>
+            <p class="mt-1 text-sm text-muted">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      {
+        involved.map((item) => (
+          <div class="flex flex-col rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-transparent p-6 md:p-8">
+            <Icon name={item.icon} class="w-9 h-9 text-primary" />
+            <h3 class="mt-5 font-heading font-bold text-xl">{item.title}</h3>
+            <p class="mt-2 mb-6 text-muted grow">{item.text}</p>
+            <Button variant="secondary" href={item.action.href} target="_blank" icon={item.action.icon}>
+              {item.action.text}
+            </Button>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Thanks -->
+<section id="thanks" class="not-prose scroll-mt-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-16 md:py-24">
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="text-center font-heading font-bold tracking-tight text-2xl md:text-3xl">Past contributors</h2>
+        <p class="mt-3 mb-8 text-center text-muted">
+          We would like to thank all the contributors that helped us in the past.
+        </p>
+        <Faces people={pastContributors} />
+      </div>
+      <div>
+        <h2 class="text-center font-heading font-bold tracking-tight text-2xl md:text-3xl">
+          External security researchers
+        </h2>
+        <p class="mt-3 mb-8 text-center text-muted">
+          Lychee is stronger thanks to the researchers who took the time to report vulnerabilities responsibly.
+        </p>
+        <Faces people={researchers} />
+      </div>
+    </div>
+    <Contributors />
+  </div>
+</section>
