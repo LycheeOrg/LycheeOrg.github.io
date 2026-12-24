@@ -53,7 +53,11 @@ A file already in your library, even as an older version, is a duplicate: no ver
 
 ## Compare, restore, delete
 
-In the version 8 interface, **Versions** in the header of the photo view opens the list of versions, the current one first, and compares the last two with a before/after slider. For each older version:
+In the version 8 interface, **Versions** in the header of the photo view opens the list of versions, the current one first, and compares the last two with a before/after slider.
+
+<a href="/docs/img/se/photo-versions.webp" title="Open the full-size screenshot"><img src="/docs/img/se/photo-versions.webp" alt="Two versions of a photo compared: the duller version 1 on the left of the slider, the current one on the right. Beside them, the Versions list with the buttons to compare, download, make current and delete version 1, and the upload button at the top." width="1440" height="810" loading="lazy" /></a>
+
+For each older version:
 
 - **Compare**: the older version on one side, the current one on the other. Drag the handle, choose other versions above each side, or put one above the other. Videos cannot be compared.
 - **Download**.

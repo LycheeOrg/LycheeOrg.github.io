@@ -30,6 +30,8 @@ Whatever the value, the data Lychee sends to anyone viewing a photo says whether
 
 A badge appears in the header of photos that carry credentials. Click it for the summary; the **About** panel (`i`) shows it too, under **Content Credentials**.
 
+<img src="/docs/img/features/content-credentials.webp" alt="The amber badge in the header of a photo, and its summary: Valid, signer not recognised. Signed by Demo Studio, source Camera capture, action Created, no ingredients, and the date of the check." width="540" height="390" loading="lazy" />
+
 | Result | Badge | Meaning |
 |---|---|---|
 | **Trusted** | green | The credentials are intact, and the signer is on the official C2PA trust list. |
@@ -38,6 +40,8 @@ A badge appears in the header of photos that carry credentials. Click it for the
 | **Invalid** | red | The credentials do not match the file. |
 
 The summary also gives, when the file has them: who signed it and when, the camera or software that produced it, the source (**Camera capture**, **Generated with AI**…), the edits made, and the number of files it was made from (**Ingredients**).
+
+<img src="/docs/img/features/content-credentials-about.webp" alt="The Content Credentials section at the end of the About panel, with the same summary." width="400" height="258" loading="lazy" />
 
 Photos without credentials show no badge. Nor do files that only link to credentials stored elsewhere: Lychee does not fetch those.
 
