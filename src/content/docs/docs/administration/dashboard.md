@@ -80,6 +80,7 @@ The **Maintenance** page lists the tasks that keep your installation in shape. A
 | **Album Precomputed Fields**, **Album Taken Date Ranges**, **Album Size Statistics**, **Timeline Buckets** | Recompute what Lychee stores about albums: covers, dates, sizes, timeline groups. Each card names the equivalent `php artisan` command. |
 | **Flush Queue** | Deletes all pending jobs. Cannot be undone. |
 | **XMP data** | Reads the Lightroom data of photos not yet checked. |
+| **Content Credentials** | Checks the [Content Credentials](/docs/features/content-credentials/#photos-uploaded-before) of photos not yet checked, or tries failed ones again. |
 | **Pending deletions** | Purges deleted photos waiting to be removed. |
 | **Cleaning** tmp/extract, tmp/jobs, tmp/uploads | Empties the temporary folders. |
 | **Statistics integrity Check** | Creates missing view counters, with [metrics](/docs/se/statistics/#engagement-metrics) on. |

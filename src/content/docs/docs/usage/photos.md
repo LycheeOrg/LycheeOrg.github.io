@@ -44,7 +44,11 @@ Click a photo to open it.
 6. **The dock**, over the photo, for those who may edit it: **Highlight**, **Set as album header**, **Rotate**, **Move**, **Delete**, and when they are turned on, **Scan for faces**, **Watermark** <span class="se-tag">SE</span> and **Pick** / **Reject** <span class="pro-tag">Pro</span>.
 7. **About**: the details of the photo.
 
-The header also has **Open original**, to see the file as it was uploaded, and **Download**, which offers every size Lychee keeps (and the video part of a live photo).
+The header also has **Open original**, to see the file as it was uploaded, and **Download**, which offers every size Lychee keeps (and the video part of a live photo). Depending on the photo and on your rights, it also shows:
+
+- a badge for its [Content Credentials](/docs/features/content-credentials/), a signed record of how the file was made;
+- **Comments on this photo** <span class="pro-tag">Pro</span>: see [Comments](/docs/se/comments/);
+- **Versions** <span class="se-tag">SE</span>: see [Photo Versions](/docs/se/photo-versions/).
 
 To go to the next or previous photo, press the arrow keys, click the arrows that appear at the sides of the photo, or swipe on a touch screen. Press `o` to cycle the text shown over the photo: the EXIF data, the description, the date taken, or nothing.
 
@@ -78,7 +82,7 @@ Click **Edit Photo** (the pencil) or press `e`.
 - **360° photo**: shows the photo as a sphere you can look around in.
 - **Set License**.
 
-Click **Save**. To turn a photo, use **Rotate** in the dock.
+Click **Save**. To turn a photo, use **Rotate** in the dock. To replace its image with a new edit, see [Photo Versions](/docs/se/photo-versions/) <span class="se-tag">SE</span>.
 
 ## Rate and highlight
 
@@ -116,5 +120,6 @@ Right-clicking a single photo adds **Set Album Cover**, **Set Album Header** and
 - **Rotates** photos according to the orientation recorded by the camera.
 - **Reads the EXIF data**: camera, lens, settings, date taken, and the GPS position, which places the photo on the [map](/docs/features/map/).
 - **Live and motion photos**: the video part of Apple Live Photos and Google Motion Photos is kept and played back.
+- **Checks the [Content Credentials](/docs/features/content-credentials/)** (C2PA) of files that carry them.
 - **360° photos**: photo spheres are recognised on upload and shown as a sphere.
 - **Hotlink protection**: other websites cannot embed your images without permission.

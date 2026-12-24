@@ -405,6 +405,17 @@ By default, Lychee sends reverse-geocoding requests to the public `nominatim.ope
 |--------------------------|------------------------------------------------------------------------------------------------------|---------|
 | `LOCAL_GEO_DECODING_URL` | URL of the Nominatim-API-compatible endpoint used instead of the public server. v8 only: ignored unless `V8_ENABLED=true`. | _empty_ |
 
+### Content Credentials (C2PA)
+
+Options for the check of [Content Credentials](/docs/features/content-credentials/), mostly for servers that cannot reach GitHub.
+
+| Option                     | Description                                                                                       | Default |
+|----------------------------|---------------------------------------------------------------------------------------------------|---------|
+| `C2PA_TRUST_LIST_URL`      | URL of the official C2PA trust list (PEM).                                                        | the list on GitHub |
+| `C2PA_TSA_TRUST_LIST_URL`  | URL of the official C2PA time-stamp trust list (PEM).                                             | the list on GitHub |
+| `C2PA_VALIDATION_TIMEOUT`  | Seconds the check of one file may take.                                                           | `60` |
+| `C2PATOOL_RELEASES_URL`    | Download page of `c2patool` named on the Diagnostics page. Lychee only shows it.                  | the c2pa-rs releases on GitHub |
+
 ### Payments
 
 Payment options gate the [webshop](/docs/webshop/overview/) checkout (requires Pro). See [Payment Setup](/docs/webshop/payments/) for the full setup guide for each provider.

@@ -83,6 +83,7 @@ Albums and photos are no longer loaded page by page: the gallery uses virtual sc
 Version 8 adds, among others:
 
 - [Facial recognition](/docs/features/facial-recognition/) and person albums.
+- [Content Credentials](/docs/features/content-credentials/) (C2PA): who signed a photo, and whether AI was used.
 - A date scrubber to jump through long albums and the timeline.
 - A 360° panorama viewer, and pan & zoom in the photo view.
 - Clock and information overlays in [Frame](/docs/features/frame/) mode.
@@ -91,7 +92,7 @@ Version 8 adds, among others:
 - Reverse geocoding with your own [local service](/docs/getting-started/configuration/#local-reverse-geo-decoding), instead of the public one.
 - A Model Context Protocol (MCP) server, so AI assistants can browse your library with a user's API token. It is off by default: see `MCP_ENABLED` in the [feature flags](/docs/getting-started/configuration/#feature-flags).
 
-Some new features require the [Supporter Edition](/get-supporter-edition/): [sensitive content detection](/docs/se/nsfw-classification/), birthdates and ages of people, extra landing page layouts, and automatic resizing of originals. The Pro edition adds culling with pick, reject and colour labels, and sign-in by magic link. The [edition comparison](/get-supporter-edition/) lists every v8 feature.
+Some new features require the [Supporter Edition](/get-supporter-edition/): [sensitive content detection](/docs/se/nsfw-classification/), birthdates and ages of people, extra landing page layouts, automatic resizing of originals, and [photo versions](/docs/se/photo-versions/). The Pro edition adds culling with pick, reject and colour labels, [comments](/docs/se/comments/) on albums and photos, and sign-in by magic link. The [edition comparison](/get-supporter-edition/) lists every v8 feature.
 
 Once v8 is enabled, the settings page also shows the settings of these new features.
 

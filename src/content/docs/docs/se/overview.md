@@ -67,6 +67,7 @@ Lychee falls back to the Free Edition, and the Settings page says so. Your photo
 |---|---|---|
 | [Renaming rules](/docs/se/renamer/) | <span class="se-tag">SE</span> | Clean up photo and album titles at upload, or on demand |
 | [Guest uploads](/docs/se/uploads/#guest-uploads) | <span class="se-tag">SE</span> | Let visitors upload into an album, with approval |
+| [Photo versions](/docs/se/photo-versions/) | <span class="se-tag">SE</span> | Replace a photo with a new edit and keep the previous ones |
 | [ZIP extraction](/docs/se/uploads/#zip-archives) | <span class="se-tag">SE</span> | Upload a ZIP: its folders become albums |
 | [Auto-resize originals](/docs/se/uploads/#auto-resize-originals) | <span class="se-tag">SE</span> | Shrink oversized originals at upload |
 | [Colour palettes](/docs/se/uploads/#colour-palettes) | <span class="se-tag">SE</span> | The five main colours of each photo, searchable |
