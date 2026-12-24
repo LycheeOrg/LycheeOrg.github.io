@@ -177,8 +177,8 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
           </ul>
         </div>
 
-        <!-- v8 teaser -->
-        <div class="md:col-span-2 lg:col-span-4 rounded-xl p-6 md:p-8 shadow-lg border-2 border-dashed border-sky-400 dark:border-sky-600 bg-linear-to-br from-sky-50 to-white dark:from-sky-950 dark:to-gray-800">
+        <!-- v8.0.0 -->
+        <div class="md:col-span-2 lg:col-span-4 rounded-xl p-6 md:p-8 shadow-lg border-2 border-sky-400 dark:border-sky-600 bg-linear-to-br from-sky-50 to-white dark:from-sky-950 dark:to-gray-800">
           <div class="flex flex-col md:flex-row md:items-start gap-6">
             <div class="flex items-center gap-3 md:w-48 shrink-0">
               <div class="w-12 h-12 bg-sky-100 dark:bg-sky-900 rounded-lg flex items-center justify-center">
@@ -187,8 +187,8 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
                 </svg>
               </div>
               <div>
-                <div class="text-2xl font-bold text-gray-900 dark:text-white">v8</div>
-                <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200">Coming soon</span>
+                <div class="text-2xl font-bold text-gray-900 dark:text-white">v8.0.0</div>
+                <div class="text-sm text-gray-500 dark:text-gray-400">Dec 2026</div>
               </div>
             </div>
             <div class="flex-1">
@@ -206,10 +206,14 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
                 <li>• Offline reverse geocoding</li>
                 <li>• Encrypted links for protected photos</li>
                 <li>• Faster browsing of large libraries</li>
+                <li>• Content Credentials (C2PA)</li>
+                <li>• Photo versions (SE)</li>
+                <li>• Culling & comments (Pro)</li>
               </ul>
-              <a href="/get-supporter-edition" class="inline-block mt-4 text-sm font-semibold text-sky-600 dark:text-sky-300 hover:underline">
-                See every v8 feature in the edition comparison →
-              </a>
+              <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-sky-600 dark:text-sky-300">
+                <a href="/docs/administration/upgrade-v8/" class="hover:underline">Upgrade to version 8 →</a>
+                <a href="/get-supporter-edition" class="hover:underline">See every v8 feature in the edition comparison →</a>
+              </div>
             </div>
           </div>
         </div>
@@ -222,7 +226,7 @@ const getReleaseTypeBadge = (type: "major" | "feature" | "enhancement" | "bugfix
             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path>
           </svg>
           <span class="text-sm font-semibold text-gray-700 dark:text-gray-300">
-            From Laravel backend to Vue3 frontend to FrankenPHP — {evolutionYears} years of continuous evolution
+            From Laravel backend to Vue3 frontend to FrankenPHP to a brand-new interface — {evolutionYears} years of continuous evolution
           </span>
         </div>
       </div>
