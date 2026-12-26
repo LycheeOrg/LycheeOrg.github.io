@@ -1,6 +1,6 @@
 ---
 title: "Upgrading to version 8"
-description: "How to switch an existing Lychee installation to version 8, what changes, and how to go back."
+description: "How to upgrade an existing Lychee installation to version 8, what changes, and how to go back to the version 7 interface."
 sidebar:
   order: 4
   badge:
@@ -8,67 +8,43 @@ sidebar:
     variant: note
 ---
 
-Version 8 brings a new interface, a faster way of loading albums and photos, and many new features. Both interfaces ship in every Lychee release since **7.13.0**, and a single setting, `V8_ENABLED`, chooses which one your gallery serves:
-
-- **In Lychee 7.13.x**, version 8 was a release candidate: it is off by default there, and you turn it on with `V8_ENABLED=true`.
-- **Since version 8.0.0**, `V8_ENABLED` is `true` by default: updating is enough, there is nothing to turn on. You can still go back to version 7 with `V8_ENABLED=false` for a while.
-- **When version 7 is retired**, the setting is removed and version 8 is the only interface.
-
-Both versions use the same database and the same files. Switching does not convert anything, so you can go back to version 7 at any time while it is still available.
-
-:::note[Found a problem?]
-If something does not work as expected in version 8, please report it on [GitHub Discussions](https://github.com/LycheeOrg/Lychee/discussions) and tag your post with `[v8]`.
-:::
+Version 8 brings a new interface, a faster way of loading albums and photos, and many new features. This page explains how to upgrade, what changes, and how to [go back to the version 7 interface](#going-back-to-version-7) if something keeps you from using the new one.
 
 ## Before you start
 
-- **Update to Lychee 7.13.0 or later.** Follow the [update guide](/docs/administration/update/) first. Earlier releases need different switches and lack many v8 fixes.
-- **Back up your database and your `.env` file.** Enabling v8 does not touch your data, but a backup is always a good idea before trying something new.
-- **Remove the old preview switches.** If you tried the v8 preview with Lychee 7.10 to 7.12, delete `NUXT_UI_ENABLED` and `STRUCT_OF_ARRAY_ENABLED` from your configuration. They no longer exist: `V8_ENABLED` now does everything.
+- **Back up your database and your `.env` file**, as before any update.
+- **Check the requirements**: they are the same as for version 7, PHP 8.4 or later and the same PHP extensions.
 
-The requirements are the same as for version 7: PHP 8.4 or later and the same PHP extensions.
+## Upgrade
 
-## Enable version 8
+### With Docker, from version 7
 
-Since version 8.0.0, version 8 is enabled by default: follow the [update guide](/docs/administration/update/) and skip this section, unless you had set `V8_ENABLED=false` yourself (remove that line).
+Only the image changes. If your `docker-compose.yml` names a version, change the tag:
 
-On Lychee 7.13.x, where version 8 is off by default, turn it on as follows.
+```diff
+-    image: lycheeorg/lychee:v7.13.2
++    image: lycheeorg/lychee:v8.0.0
+```
 
-### Docker
+Then fetch the new image and restart:
 
-1. Add the following line to your `.env` file:
+```bash
+docker compose down
+docker compose pull
+docker compose up -d
+```
 
-   ```ini
-   V8_ENABLED=true
-   ```
+With the `latest` tag there is nothing to edit: run the same three commands. If you follow the `v7` tag, change it to `v8`. The database migrations are applied automatically. See [Updating Lychee](/docs/administration/update/#using-docker-compose) for more details.
 
-   In the official `docker-compose.yaml`, both the `lychee_api` and the `lychee_worker` services read this file, so they both get the setting. If you set your variables in `docker-compose.yaml` instead, add `V8_ENABLED: "true"` to the shared `x-common-env` block, not only to the web service: the worker needs it too.
+### With Docker, from version 6 or earlier
 
-2. Recreate the containers so they pick up the new setting:
+You do not need to install version 7 first: go straight to the version 8 image.
 
-   ```bash
-   docker compose up -d --force-recreate
-   ```
-
-   The containers cache the configuration when they start, so editing `.env` alone has no effect until they are recreated.
+Version 8 uses the Docker setup that came with version 7, so your `docker-compose.yml` needs the same changes as for an upgrade to version 7, mainly the paths of the volumes: follow [Upgrading to version 7](/docs/administration/upgrade/), with a version 8 image tag. Nothing else is specific to version 8.
 
 ### Manual installation
 
-1. Add `V8_ENABLED=true` to the `.env` file at the root of your Lychee folder.
-2. Clear the configuration cache:
-
-   ```bash
-   php artisan config:clear
-   ```
-
-   If you normally cache your configuration, run `php artisan config:cache` again afterwards.
-3. If you run a queue worker, restart it so it reads the new setting:
-
-   ```bash
-   php artisan queue:restart
-   ```
-
-Then reload your gallery in the browser. You should see the new interface.
+Follow [Updating Lychee](/docs/administration/update/), with the release archive or with Git.
 
 ## What changes
 
@@ -94,8 +70,6 @@ Version 8 adds, among others:
 
 Some new features require the [Supporter Edition](/get-supporter-edition/): [sensitive content detection](/docs/se/nsfw-classification/), birthdates and ages of people, extra landing page layouts, automatic resizing of originals, and [photo versions](/docs/se/photo-versions/). The Pro edition adds culling with pick, reject and colour labels, [comments](/docs/se/comments/) on albums and photos, and sign-in by magic link. The [edition comparison](/get-supporter-edition/) lists every v8 feature.
 
-Once v8 is enabled, the settings page also shows the settings of these new features.
-
 ### Image links
 
 On version 8, a visitor who is not allowed to see the full-size photo never receives the real path of its files: the image URLs they get are encrypted. [AES-secured links](/docs/se/aes-links/) are also available to everyone, not only to Supporter Edition users.
@@ -103,7 +77,7 @@ On version 8, a visitor who is not allowed to see the full-size photo never rece
 Temporary image links now carry a code instead of a signature, so the same link works in RSS readers, embedded albums, link previews and e-mails.
 
 :::caution
-Temporary image links handed out by version 7 stop working once you switch. They expire after a day by default anyway, and Lychee creates new ones as soon as the photos are viewed again.
+Temporary image links handed out by version 7 stop working after the upgrade. They expire after a day by default anyway, and Lychee creates new ones as soon as the photos are viewed again.
 :::
 
 :::tip[Running your own web server?]
@@ -112,11 +86,11 @@ Version 8 serves more images through Lychee itself. If you use nginx, enable [X-
 
 ### Custom CSS and JavaScript
 
-Your custom CSS and JavaScript (in the settings) are still loaded. However, the HTML structure and the class names of the interface have changed, so rules written for version 7 will probably no longer match. Check them after switching and update them if needed.
+Your custom CSS and JavaScript (in the settings) are still loaded. However, the HTML structure and the class names of the interface have changed, so rules written for version 7 will probably no longer match. Check them after the upgrade and update them if needed.
 
 ### API
 
-Version 8 uses new `/api/v3/...` endpoints, for example to list albums, search, or show the map. Most of them only answer when v8 is enabled. The existing `/api/v2/...` endpoints keep working, so your scripts and integrations are not affected.
+Version 8 uses new `/api/v3/...` endpoints, for example to list albums, search, or show the map. The existing `/api/v2/...` endpoints keep working, so your scripts and integrations are not affected.
 
 ## Optional services
 
@@ -130,9 +104,30 @@ These features are turned off by default; each page explains how to enable it. T
 
 ## Going back to version 7
 
-Set `V8_ENABLED=false` and repeat the steps above: recreate the containers, or clear the configuration cache and restart the worker. Before version 8.0.0, removing the line has the same effect; from 8.0.0 on, you must set it to `false` explicitly.
+Lychee 8 still ships the version 7 interface. To serve it again, add this line to your `.env` file:
 
-Your photos, albums, users and settings are unchanged. Data created by v8-only features, such as recognised faces, stays in the database and comes back when you enable version 8 again.
+```ini
+V8_ENABLED=false
+```
+
+Then apply it:
+
+- **Docker**: recreate the containers, as they only read the configuration when they start.
+
+  ```bash
+  docker compose up -d --force-recreate
+  ```
+
+  If you set your variables in `docker-compose.yaml` instead of `.env`, add `V8_ENABLED: "false"` to the shared `x-common-env` block, so that the worker gets it too.
+
+- **Manual installation**: clear the configuration cache (run `php artisan config:cache` again afterwards if you normally cache it), then restart the queue worker if you run one.
+
+  ```bash
+  php artisan config:clear
+  php artisan queue:restart
+  ```
+
+Both interfaces use the same database and the same files, so nothing is converted: your photos, albums, users and settings are unchanged. Data created by v8-only features, such as recognised faces, stays in the database and comes back when you remove the line and return to version 8.
 
 :::caution[Temporary]
 Going back is only possible until version 7 is retired: the `V8_ENABLED` setting will then be removed. If something keeps you on version 7, please [let us know](https://github.com/LycheeOrg/Lychee/discussions) so we can fix it before then.

@@ -9,7 +9,7 @@ sidebar:
 
 ### How do I switch to the new interface, or back?
 
-One setting in your `.env` chooses the interface of the whole gallery: `V8_ENABLED`. From Lychee 8.0.0 it is `true` by default; before 8.0.0, set it to `true` to try version 8. To go back to the previous interface while it still ships, set `V8_ENABLED=false`. Both use the same database and files: switching converts nothing.
+One setting in your `.env` chooses the interface of the whole gallery: `V8_ENABLED`. It is `true` by default, which serves version 8. To go back to the previous interface while it still ships, set `V8_ENABLED=false`. Both use the same database and files: switching converts nothing.
 
 After changing it, recreate the containers (`docker compose up -d --force-recreate`), or on a manual installation clear the caches (`php artisan optimize:clear`) and restart the queue workers (`php artisan queue:restart`). See [Upgrading to version 8](/docs/administration/upgrade-v8/).
 

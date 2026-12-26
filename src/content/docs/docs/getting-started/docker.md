@@ -329,6 +329,12 @@ See the detailed [upgrade documentation](/docs/administration/upgrade/#major-cha
 - Environment variable changes
 - Worker mode configuration
 
+The same changes apply when you go from Version 6 straight to Version 8: there is no need to install Version 7 in between.
+
+### From Version 7 to Version 8
+
+Only the image tag changes: your docker-compose configuration stays as it is. See [Upgrading to version 8](/docs/administration/upgrade-v8/).
+
 ### General Upgrade Process
 
 For routine updates:

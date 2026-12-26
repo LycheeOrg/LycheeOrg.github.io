@@ -13,7 +13,8 @@ The way you can update Lychee depends on how you did your installation:
 
 - Your system must comply with the latest [system requirements](/docs/getting-started/installation/) of the latest version of Lychee.
 - Ensure that you are using version 4 or later of Lychee. Updates from version 3 are more complex, see [Upgrading from Lychee v3 to v4](/docs/administration/upgrade/#upgrading-from-lychee-v3-to-v4).
-- If you are moving a Docker installation from version 6 to version 7, your `docker-compose.yml` must be changed: see [Upgrading to version 7](/docs/administration/upgrade/).
+- If you are moving a Docker installation from version 6 or earlier to version 7 or 8, your `docker-compose.yml` must be changed: see [Upgrading to version 7](/docs/administration/upgrade/). You can go straight to version 8: there is no need to install version 7 in between.
+- From version 7 to version 8, a Docker installation only needs the new image tag: see [Upgrading to version 8](/docs/administration/upgrade-v8/).
 
 Don't forget to take a look at the [Changelog](/docs/getting-started/releases/) to see what's new and to check for any actions that may be required.
 

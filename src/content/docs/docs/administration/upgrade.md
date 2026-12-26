@@ -6,7 +6,11 @@ sidebar:
 ---
 
 :::tip[Already on version 7?]
-See [Upgrading to version 8](/docs/administration/upgrade-v8/) to switch to the new interface.
+See [Upgrading to version 8](/docs/administration/upgrade-v8/).
+:::
+
+:::tip[Going from version 6 straight to version 8?]
+You do not need to install version 7 in between. The Docker changes described on this page are the same: apply them with a version 8 image tag. See [Upgrading to version 8](/docs/administration/upgrade-v8/#with-docker-from-version-6-or-earlier).
 :::
 
 :::note
