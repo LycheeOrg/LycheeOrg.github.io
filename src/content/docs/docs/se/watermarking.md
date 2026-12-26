@@ -37,6 +37,27 @@ Lychee keeps the original variants and adds a watermarked copy of each one. Wate
 - **At upload**: once `watermark_enabled` is on, every new photo is watermarked, in every size except the placeholder and RAW files (the original only with `watermark_original` on). The upload dialog has an **Apply watermark** switch to skip it for one upload, unless `watermark_optout_disabled` is on.
 - **On existing photos**: the **Watermark** button of the album header watermarks the photos directly in the album (not those of its sub-albums), after you confirm with **Apply Watermark**; the **Watermark** button of the photo view watermarks one photo. This runs in the background, and needs the right to edit the album.
 
+Changing the watermark's image or look (size, opacity, position, shift, light and dark) applies to the photos watermarked from then on: new uploads, and sizes the **Watermark** button fills because they have no watermarked copy yet. Existing watermarked copies are kept as they are.
+
+## Light and dark watermarks
+
+A light watermark disappears on bright photos, a dark one on dark photos. Give Lychee a dark version of your watermark too, and it picks the one that stands out on each photo.
+
+1. Upload the dark version, with the same aspect ratio as the light one, and copy its photo ID.
+2. In **Settings → Watermarker**, paste the ID into `watermark_photo_id_dark` and turn on `watermark_auto_color`.
+
+| Setting                    | Description                                                                                                  | Default |
+|----------------------------|--------------------------------------------------------------------------------------------------------------|---------|
+| `watermark_auto_color`     | Choose the light or dark watermark automatically.                                                            | off     |
+| `watermark_photo_id_dark`  | Photo ID of the dark watermark. Empty: the light watermark (`watermark_photo_id`) is always used.            | empty   |
+| `watermark_dark_threshold` | Brightness from which the dark watermark is used, from 0 (black) to 100 (white). Lower values use the dark watermark more often; `100` never picks it. | `55` |
+
+Lychee measures the mean brightness of the area under the watermark on the largest watermarked size of the photo. When it is brighter than the threshold, the photo gets the dark watermark, otherwise the light one. All sizes of a photo get the same watermark.
+
+**Per photo**: where the automatic choice is wrong, open **Edit Photo** and set **Set Watermark** to **Light** or **Dark** (**Automatic** is the default). Saving a new value watermarks the photo's copies again, in the background. The row shows while `watermark_auto_color` is on and a dark watermark is set. If a copy kept its old watermark, save another value and then the one you want: saving an unchanged value does nothing.
+
+**Preview**: the Watermark Preview page has a **Dark Watermark Image ID** field under the **Watermark Image ID**. While `watermark_auto_color` is on and a dark image is loaded, the **Watermark in preview** switch shows the **Automatic** choice, or the **Light** or **Dark** watermark, and a line under it gives the measured brightness and the result, for example *Brightness under the watermark: 71 % (threshold 55 %) → dark watermark*. The browser measures the size it displays, so the result can differ slightly from the one on your photos; for photos it cannot read, such as those stored on S3, Automatic shows the light watermark. `watermark_auto_color` and the threshold are set in **Settings → Watermarker**, and a photo's own **Set Watermark** choice is not applied in the preview.
+
 ## Who sees the watermark
 
 | Setting                               | Description                                                  | Default |

@@ -2141,6 +2141,21 @@ _(boolean; default: `0`)_ <span class="se-tag">SE</span>
 
 Prevent users from opting out of watermarking during upload. All photos will be watermarked according to global settings.
 
+#### `watermark_auto_color`
+_(boolean; default: `0`)_ <span class="se-tag">SE</span>
+
+Choose the light or dark watermark automatically: a photo gets the dark watermark when the area under the watermark on its largest watermarked size is brighter than `watermark_dark_threshold`, otherwise the light one (`watermark_photo_id`). A photo can be set to Automatic, Light or Dark in its edit form. See [Light and dark watermarks](/docs/se/watermarking/#light-and-dark-watermarks).
+
+#### `watermark_photo_id_dark`
+_(string; default: empty)_ <span class="se-tag">SE</span>
+
+Photo ID (24-character sequence) of the dark version of the watermark, with the same aspect ratio as the light one. Empty: the light watermark is always used.
+
+#### `watermark_dark_threshold`
+_(integer, 0–100; default: `55`)_ <span class="se-tag">SE</span>
+
+Mean brightness of the area under the watermark from which the dark watermark is used: 0 = black, 100 = white. Lower values use the dark watermark more often; `100` never picks it.
+
 ---
 
 ## Renamer <span class="se-tag">SE</span>
