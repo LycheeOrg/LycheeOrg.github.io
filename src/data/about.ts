@@ -67,4 +67,5 @@ export const researchers: Person[] = [
   { login: 'RahilSahu', id: 103431204, name: 'Rahil Sahu' },
   { login: 'z3r4kdev', id: 112436208, name: 'Raphael Marques' },
   { login: 'adityasunny06help-coder', id: 251592748, name:'Aditay Kumar' },
+  { login: 'y3zier', id: 10981709, name: 'Adam Jezierski' },
 ];
