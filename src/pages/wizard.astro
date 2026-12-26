@@ -300,7 +300,8 @@ const wizardStepLabels = [
               Processes imports and thumbnail generation in the background instead of blocking requests. Sets <code
                 >QUEUE_CONNECTION</code
               > to <code>database</code>; turning this off falls back to <code>sync</code> (jobs run immediately,
-              inline).
+              inline). The worker runs in its own container, so <code>CACHE_STORE</code> is set to <code>database</code> too:
+              a <code>file</code> cache would not be shared between the two.
             </p>
             <div id="workerCountField">
               <div class={fieldRowClass}>
@@ -895,6 +896,7 @@ const wizardStepLabels = [
       validateNonNegativeFloat,
     } from '~/utils/wizard/validate';
     import { loadTemplates } from '~/utils/wizard/templates';
+    import { FACE_TUNING, faceTuningDefaults } from '~/utils/wizard/faceTuningCompose';
     import { OAUTH_PROVIDERS, type OAuthProviderDef } from '~/utils/wizard/oauthProviders';
     import fallbackCompose from '~/data/wizard/docker-compose.yaml?raw';
     import fallbackEnvExample from '~/data/wizard/env.example?raw';
@@ -1032,9 +1034,10 @@ const wizardStepLabels = [
 
     // Detection/matching tuning knobs for the facial-recognition sidecar —
     // see github.com/LycheeOrg/Lychee-Facial-Recognition's VISION_FACE_* env
-    // vars. Defaults here must match docker-compose.yaml's own
-    // `${VISION_FACE_*:-default}` fallbacks (see generator.ts), since only
-    // values that differ from them get written out at all.
+    // vars. The `value` of each is only a placeholder: the fields start from
+    // the values of the loaded docker-compose.yaml template (see
+    // tuningDefault() below and faceTuningCompose.ts), and only values that
+    // differ from the template's get written out.
     const AI_VISION_TUNING_FIELDS: {
       id: string;
       label: string;
@@ -1107,9 +1110,36 @@ const wizardStepLabels = [
       const heading = document.createElement('p');
       heading.className = 'text-xs font-medium';
       heading.textContent = 'Detection & matching';
-      const tuningFields = AI_VISION_TUNING_FIELDS.map((f) => buildFieldRow(f));
+      const tuningFields = AI_VISION_TUNING_FIELDS.map((f) =>
+        buildFieldRow({ ...f, value: tuningDefault(f.id, f.value) })
+      );
 
       return [toggle, wrap, hr, heading, ...tuningFields];
+    }
+
+    // Default of each tuning field (keyed by field id) in the template
+    // currently loaded, as last shown to the user.
+    let tuningDefaults: Record<string, string> = readTuningDefaults();
+
+    function readTuningDefaults(): Record<string, string> {
+      const byKey = faceTuningDefaults(templates.compose);
+      return Object.fromEntries(FACE_TUNING.map((knob) => [knob.answer, byKey[knob.key]]));
+    }
+
+    function tuningDefault(id: string, placeholder: string): string {
+      return tuningDefaults[id] ?? placeholder;
+    }
+
+    // syncTuningDefaults follows a change of template (the live one replacing
+    // the bundled snapshot): a tuning field still at the previous default
+    // takes the new one, a field the user has edited is left alone.
+    function syncTuningDefaults() {
+      const next = readTuningDefaults();
+      for (const [id, value] of Object.entries(next)) {
+        const input = fieldOpt(id);
+        if (input && input.value === tuningDefaults[id]) input.value = value;
+      }
+      tuningDefaults = next;
     }
 
     function buildNsfwFields(): HTMLElement[] {
@@ -1837,6 +1867,7 @@ const wizardStepLabels = [
 
     loadTemplates(fallbackEnvExample, fallbackCompose).then((t) => {
       templates = { envExample: t.envExample, compose: t.compose };
+      syncTuningDefaults();
       templateSourceNote.textContent = t.fromLive
         ? 'Using the latest templates fetched live from LycheeOrg/Lychee@master.'
         : "Couldn't reach GitHub — using a bundled offline snapshot instead.";

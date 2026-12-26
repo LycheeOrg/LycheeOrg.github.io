@@ -10,14 +10,14 @@ sidebar:
 
 Version 8 brings a new interface, a faster way of loading albums and photos, and many new features. Both interfaces ship in every Lychee release since **7.13.0**, and a single setting, `V8_ENABLED`, chooses which one your gallery serves:
 
-- **Before the release of version 8**, version 8 is a release candidate: it is off by default, and you turn it on with `V8_ENABLED=true`.
-- **From version 8.0.0**, `V8_ENABLED` is `true` by default: updating is enough, there is nothing to turn on. You can still go back to version 7 with `V8_ENABLED=false` for a while.
+- **In Lychee 7.13.x**, version 8 was a release candidate: it is off by default there, and you turn it on with `V8_ENABLED=true`.
+- **Since version 8.0.0**, `V8_ENABLED` is `true` by default: updating is enough, there is nothing to turn on. You can still go back to version 7 with `V8_ENABLED=false` for a while.
 - **When version 7 is retired**, the setting is removed and version 8 is the only interface.
 
 Both versions use the same database and the same files. Switching does not convert anything, so you can go back to version 7 at any time while it is still available.
 
-:::note[Release candidate]
-Version 8 is still being tested. If something does not work as expected, please report it on [GitHub Discussions](https://github.com/LycheeOrg/Lychee/discussions) and tag your post with `[v8]`.
+:::note[Found a problem?]
+If something does not work as expected in version 8, please report it on [GitHub Discussions](https://github.com/LycheeOrg/Lychee/discussions) and tag your post with `[v8]`.
 :::
 
 ## Before you start
@@ -30,9 +30,9 @@ The requirements are the same as for version 7: PHP 8.4 or later and the same PH
 
 ## Enable version 8
 
-From version 8.0.0, version 8 is enabled by default: follow the [update guide](/docs/administration/update/) and skip this section, unless you had set `V8_ENABLED=false` yourself (remove that line).
+Since version 8.0.0, version 8 is enabled by default: follow the [update guide](/docs/administration/update/) and skip this section, unless you had set `V8_ENABLED=false` yourself (remove that line).
 
-Before version 8.0.0, turn it on as follows.
+On Lychee 7.13.x, where version 8 is off by default, turn it on as follows.
 
 ### Docker
 
@@ -83,6 +83,7 @@ Albums and photos are no longer loaded page by page: the gallery uses virtual sc
 Version 8 adds, among others:
 
 - [Facial recognition](/docs/features/facial-recognition/) and person albums.
+- [Content Credentials](/docs/features/content-credentials/) (C2PA): who signed a photo, and whether AI was used.
 - A date scrubber to jump through long albums and the timeline.
 - A 360° panorama viewer, and pan & zoom in the photo view.
 - Clock and information overlays in [Frame](/docs/features/frame/) mode.
@@ -91,7 +92,7 @@ Version 8 adds, among others:
 - Reverse geocoding with your own [local service](/docs/getting-started/configuration/#local-reverse-geo-decoding), instead of the public one.
 - A Model Context Protocol (MCP) server, so AI assistants can browse your library with a user's API token. It is off by default: see `MCP_ENABLED` in the [feature flags](/docs/getting-started/configuration/#feature-flags).
 
-Some new features require the [Supporter Edition](/get-supporter-edition/): [sensitive content detection](/docs/se/nsfw-classification/), birthdates and ages of people, extra landing page layouts, and automatic resizing of originals. The Pro edition adds culling with pick, reject and colour labels, and sign-in by magic link. The [edition comparison](/get-supporter-edition/) lists every v8 feature.
+Some new features require the [Supporter Edition](/get-supporter-edition/): [sensitive content detection](/docs/se/nsfw-classification/), birthdates and ages of people, extra landing page layouts, automatic resizing of originals, and [photo versions](/docs/se/photo-versions/). The Pro edition adds culling with pick, reject and colour labels, [comments](/docs/se/comments/) on albums and photos, and sign-in by magic link. The [edition comparison](/get-supporter-edition/) lists every v8 feature.
 
 Once v8 is enabled, the settings page also shows the settings of these new features.
 

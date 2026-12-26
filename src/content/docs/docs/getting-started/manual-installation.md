@@ -26,6 +26,7 @@ This guide covers installing Lychee without Docker. For most users, the [Docker 
 - Optional CLI tools:
   - Exiftool (better EXIF metadata handling)
   - FFmpeg (video thumbnails)
+  - [c2patool](/docs/features/content-credentials/#install-c2patool) (Content Credentials)
 
 While Lychee works on 32-bit systems, a **64-bit OS** is strongly recommended.
 

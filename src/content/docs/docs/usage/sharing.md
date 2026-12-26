@@ -19,7 +19,7 @@ Open the album, click **Album Settings** (the cog) and go to **Visibility**. Eac
 - **Public**: visitors can open the album. The switches below then decide what they may do:
   - **Original**: visitors see the full-resolution photos, not only the smaller versions;
   - **Hidden**: the album is not listed in the gallery; visitors need its link;
-  - **Downloadable**: visitors can download the album and its photos;
+  - **Downloadable**: visitors can download the album and its photos. Downloads give the full-resolution files even when **Original** is off, unless the administrator turns on [`download_follows_full_photo_access`](/docs/getting-started/settings/#download_follows_full_photo_access): with **Original** off, visitors then download at most the medium size of each photo (videos, and photos without a medium size, are downloaded as shown);
   - **Allow uploads** <span class="se-tag">SE</span>: visitors can upload photos into the album;
   - **Visitors may highlight**: visitors can highlight photos, for example to mark their favourites;
   - **Visitors may pick, reject and label** <span class="pro-tag">Pro</span>: visitors can cull the album, for example a client choosing photos (with culling turned on);

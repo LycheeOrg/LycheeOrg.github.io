@@ -8,7 +8,7 @@ sidebar:
     variant: caution
 ---
 
-With comments, an album becomes a conversation: a client tells you which photos to print, family members share a memory, and you answer. Comments belong to an album, and each one can be about one of its photos.
+With comments, an album becomes a conversation: a client tells you which photos to print, family members share a memory, and you answer. Comments belong to an album, and each one can be about one of its photos. They need the version 8 interface.
 
 <a href="/docs/img/se/comments-album.webp" title="Open the full-size screenshot"><img src="/docs/img/se/comments-album.webp" alt="An album with its comment column open on the left: the studio and the client Claire (guest) exchange messages, some about a photo, shown with its thumbnail; a box to write a comment at the bottom." width="1440" height="810" loading="lazy" /></a>
 
@@ -27,9 +27,17 @@ Turning **Enable album comments** off hides all comments and closes them, but ke
 
 In an album that takes comments:
 
-- **signed-in users** who can open the album can read and write comments;
-- **visitors** can too, when the album takes guest comments: they type a name, shown with **(guest)** after it. Each visitor can post five comments per ten minutes;
-- **admins** always can.
+| | Visitors | Signed-in users who can open the album | Administrators |
+|---|---|---|---|
+| Read and write comments | Only if the album takes guest comments | Yes | Yes |
+| Edit their own comment | No | For 10 minutes | For 10 minutes |
+| Delete their own comment | No | For 10 minutes | Always |
+| Delete the comments of others | No | No, not even the owner of the album | Yes |
+
+- Whoever can read the comments can also write some: there is no separate permission in the [sharing](/docs/usage/sharing/#share-with-users) options.
+- Visitors type a name, shown with **(guest)** after it, and can post five comments per ten minutes. In an album that does not take guest comments, they do not see the comments of others either.
+- The owner of an album, and the users who can edit it, choose whether it takes comments. Turning comments on for the installation is up to an administrator.
+- Smart albums and tag albums take no comments.
 
 ## Read and write
 

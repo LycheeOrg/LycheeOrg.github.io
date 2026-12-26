@@ -8,7 +8,7 @@ sidebar:
     variant: tip
 ---
 
-Insights turns your library into a portrait of your photography: how much you keep and where the space goes, when you shoot, with which cameras and lenses, at which settings. Open **Insights** in the left menu (signed-in users).
+Insights turns your library into a portrait of your photography: how much you keep and where the space goes, when you shoot, with which cameras and lenses, at which settings. Open **Insights** in the left menu (signed-in users). To show figures to your visitors too, see [Public insights](#public-insights).
 
 <a href="/docs/img/se/insights.webp" title="Open the full-size screenshot"><img src="/docs/img/se/insights.webp" alt="The top of the Insights page: the My library, All albums and Library selectors, the Your media section (185 photos, 7 highlighted, 16 albums, 1 not in an album), and the Storage section with a sunburst diagram of the space per album." width="1440" height="810" loading="lazy" /></a>
 
@@ -80,6 +80,25 @@ The settings you use most: ISO, focal length, exposure time and aperture, plus t
 
 How your photos are shaped: portrait, landscape or square; their dimensions, drawn as rectangles on top of each other (**Linear** or **Log**), the **Most common dimensions**, and the **Aspect ratios** from 1:1 to panorama.
 
+## Public insights
+
+Insights are for signed-in users only. To publish figures about the gallery itself, an administrator turns on **Public insights** in **Settings → Gallery** (`insights_public`, off by default). A **Public insights** entry then appears in the left menu, after **Map**, for visitors and signed-in users alike. It opens a separate page, `/insights/public`; your own Insights page does not change.
+
+The public page counts only the photos a visitor can find by browsing the gallery, whoever owns them:
+
+- they are in an album that is **Public**, not **Hidden**, without a password and not **Sensitive**, and so is every album above it;
+- photos in no album, photos held for [moderation](/docs/administration/moderation/), and rejects hidden from visitors by [culling](/docs/se/culling/) are left out.
+
+A photo that is in a public and in a private album counts once, and is highlighted only if it is highlighted in a public album.
+
+Compared with your own Insights, the public page:
+
+- has no **Storage** section, and no library or album selector;
+- shows **Public gallery** instead of **Your media**, with the number of **Public albums**;
+- always covers the whole library for visitors; signed-in users can also choose a **Year** or a **Range**.
+
+When the gallery requires a login (`login_required`), visitors must sign in before they can open the page.
+
 ## Try it
 
-With **Preview Lychee SE features** on and no licence, Insights shows its sections with sample data, so you can see what it offers. See [Try before you subscribe](/docs/se/overview/#try-before-you-subscribe).
+With **Preview Lychee SE features** on and no licence, Insights shows its sections with sample data, so you can see what it offers. Public insights are not part of the preview. See [Try before you subscribe](/docs/se/overview/#try-before-you-subscribe).

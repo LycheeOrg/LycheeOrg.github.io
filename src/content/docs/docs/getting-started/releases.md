@@ -9,6 +9,64 @@ sidebar:
 `SE` refers to functionalities that are aimed at the Supporter Edition.  
 `Pro` refers to functionalities that are aimed at the Pro Edition.
 
+## Version 8
+
+### v8.0.0
+
+Released on Dec 24, 2026
+
+#### Merry Xmas!
+
+After months of hard work, rewriting the front-end (yet again...) and preparing new features, we are finally
+releasing version 8 of Lychee. This is not just a "relook", but also the opportunity for us to add a lot of new features
+and improve the security of Lychee in one go.
+
+To name a few, we added:
+- A brand-new interface, where albums and photos load as you scroll: pagination is a thing of the past, even on very large albums.
+- [Facial recognition](/docs/features/facial-recognition/) and person albums, to browse your photos by the people in them.
+- [Content Credentials](/docs/features/content-credentials/) (C2PA): see who signed a photo, how it was made and whether AI was used.
+- A date scrubber to jump through long albums and the [timeline](/docs/features/timeline/), a 360° panorama viewer, and pan & zoom in the photo view.
+- A map as album header, several GPX tracks per album, tags on albums, and reverse geocoding with your own [local service](/docs/getting-started/configuration/#local-reverse-geo-decoding).
+- A Model Context Protocol (MCP) server, off by default, so that AI assistants can browse your library.
+- Safer image links: a visitor who may not see the full-size photo never receives the real path of its files, and [AES-secured links](/docs/se/aes-links/) are now available to everyone.
+- `SE` [Photo versions](/docs/se/photo-versions/), [sensitive content detection](/docs/se/nsfw-classification/), [Lightroom edits](/docs/se/display/#lightroom-edits), automatic resizing of originals, and birthdates and ages of people.
+- `Pro` [Culling](/docs/se/culling/) with pick, reject and colour labels, [comments](/docs/se/comments/) on albums and photos, and sign-in by magic link.
+
+The full list, and what changes when you update, is in [Upgrading to version 8](/docs/administration/upgrade-v8/).
+
+Also good to know, with the release of this new version, your personal key has been rotated.
+You can get your new one as usual on [keygen.lycheeorg.dev](https://keygen.lycheeorg.dev).
+
+* `new` #5132 : Album comments (Pro) by @ildyria
+* `new` #5145 : Add Photo versioning by @ildyria
+* `new` #5155 : feat(insights) public insights page (SE) by @ildyria
+* `new` #5116 : Edit a photo's GPS position from the edit form by @mlapaglia
+* `new` #5172 : Keep Lightroom edits per photo and load the next ones ahead by @ildyria
+* `new` #5174 : Add Korean (ko) language by @baejungsim591
+* `new` #5169 : feat(c2pa): validate Content Credentials of uploads with c2patool by @ildyria
+* `fix` #5146 : fix(policy): require unlock before public upload grant by @ildyria
+* `fix` #5147 : fix(statistics): limit album statistics to browsable sub-albums by @ildyria
+* `fix` #5148 : feat(download): let downloads follow the full photo access by @ildyria
+* `fix` #5151 : fix(album): keep or remove the album password as the switch shows by @ildyria
+* `fix` #5150 : fix(people): keep long person names within their card by @ildyria
+* `fix` #5152 : fix issues found by testing the v8 UI by @ildyria
+* `fix` #5173 : fix(album): only allow album members as cover by @ildyria
+* `fix` #5176 : Fixes statistics scoped to user id 1 instead of the requesting user by @TheBullRing
+* `fix` #5175 : Count public grants of a locked album only once unlocked by @ildyria
+* `klo` #5137 : [cs] Use === null over is_null() and compare value on the right by @TomasVotruba
+* `klo` #5139 : [cs] Put each argument on its own line in multiline calls, indent chained calls by @TomasVotruba
+* `klo` #5166 : [code-quality] Use self for own class references by @TomasVotruba
+* `klo` #5165 : [types] Add closure param types to array_map() and array_filter() callbacks by @TomasVotruba
+* `klo` #5168 : Sort named arguments in the order of the parameters by @TomasVotruba
+* `klo` #5167 : [cs] Import names by @TomasVotruba
+* `klo` #5164 : Enable Rector dead-code, code-quality and type-declaration sets by @TomasVotruba
+* `klo` #5171 : Remove @codeCoverageIgnore comments by @TomasVotruba
+* `klo` #5177 : Speed up image builds and move the build cache to GHCR by @ildyria
+
+
+As usual, we would also like to thank @y3zier and @z3r4kdev for reporting new vulnerabilities and thus making Lychee more secure.
+
+
 ## Version 7
 
 ### v7.13.2 - (v8.0.0-rc3)
@@ -107,7 +165,7 @@ Finally, welcome to new languages: Indonesian and Ukrainian!
 * `klo` #5143 : Make setUp() and tearDown() protected by @TomasVotruba.
 * `klo` #5138 : Add variable name to inline @var and remove descriptions that repeat the name by @TomasVotruba.
 
-Additionally, we would like to thank @dersefurkan, @TheBullRing, @RahilSahu for reporting the few vulnerability and thus making Lychee more secure.
+Additionally, we would like to thank @dersefurkan, @TheBullRing, @RahilSahu for reporting a few new vulnerabilities and thus making Lychee more secure.
 
 #### New Contributors
 

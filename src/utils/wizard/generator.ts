@@ -9,6 +9,7 @@ import { activateEnvLines } from './composeEdit';
 import { removeDbService, addSqliteVolume } from './dbCompose';
 import { setVolumePaths } from './volumesCompose';
 import { removeNsfwProfileGate, removeNsfwService } from './nsfwCompose';
+import { FACE_TUNING, parametriseFaceTuning } from './faceTuningCompose';
 import { removeGeoDecodingProfileGate, removeGeoDecodingService, ensureGeoDecodingUrlVar } from './geoDecodingCompose';
 import { removeWorkerService, ensureWorkerScale } from './workerCompose';
 import { addTraefikLabels } from './traefikCompose';
@@ -264,6 +265,18 @@ export function generate(
     warnings.push(`could not find "${key}" in docker-compose.yaml to activate; add it under x-common-env by hand`);
   }
 
+  // Upstream ships the facial-recognition tuning values as fixed values, so
+  // make each of them read its own variable before an override is emitted
+  // for it below. Their defaults are whatever the template ships.
+  let faceTuningDefaults: Record<string, string> = {};
+  let faceTuningMissing: string[] = [];
+  if (a.enableAiVision) {
+    const { compose: patched, defaults, missing } = parametriseFaceTuning(compose);
+    compose = patched;
+    faceTuningDefaults = defaults;
+    faceTuningMissing = missing;
+  }
+
   const appKey = secrets.appKey;
   const dbPassword = a.generatePasswords ? secrets.dbPassword : a.dbPassword;
   const dbRootPassword = a.generatePasswords ? secrets.dbRootPassword : a.dbRootPassword;
@@ -329,6 +342,13 @@ export function generate(
     // for X-Forwarded-* headers to be honored once it's enabled.
     { key: 'TRUSTED_PROXIES', value: a.trustedProxies.trim() || (a.enableTraefik ? '*' : 'null') },
   ];
+  // A worker runs in its own container, so the template's 'file' cache would
+  // not be shared with the web container: jobs run by the worker would not
+  // refresh the caches of the web container, and Lychee's Diagnostics warn
+  // about it. The database store is shared and needs no extra service.
+  if (a.useWorker) {
+    envSets.push({ key: 'CACHE_STORE', value: 'database' });
+  }
   if (a.dbEngine !== 'sqlite') {
     envSets.push({ key: 'DB_DATABASE', value: a.dbDatabase }, { key: 'DB_USERNAME', value: a.dbUsername });
   }
@@ -377,29 +397,20 @@ export function generate(
     overrides.push({ key: 'AI_VISION_API_KEY', value: aiVisionApiKey });
   }
   if (a.enableAiVision) {
-    // docker-compose.yaml already falls back to these same defaults (e.g.
+    // parametriseFaceTuning() above made docker-compose.yaml fall back to
+    // the template's own value for each of these (e.g.
     // `${VISION_FACE_MAX_FACES_PER_PHOTO:-10}`), so only emit an override
-    // when the user actually changed one.
-    if (a.aiVisionMaxFacesPerPhoto !== '10') {
-      overrides.push({ key: 'VISION_FACE_MAX_FACES_PER_PHOTO', value: a.aiVisionMaxFacesPerPhoto });
-    }
-    if (a.aiVisionMinFaceSizePixels !== '0') {
-      overrides.push({ key: 'VISION_FACE_MIN_FACE_SIZE_PIXELS', value: a.aiVisionMinFaceSizePixels });
-    }
-    if (a.aiVisionBlurThreshold !== '0.5') {
-      overrides.push({ key: 'VISION_FACE_BLUR_THRESHOLD', value: a.aiVisionBlurThreshold });
-    }
-    if (a.aiVisionClusterEps !== '0.3') {
-      overrides.push({ key: 'VISION_FACE_CLUSTER_EPS', value: a.aiVisionClusterEps });
-    }
-    if (a.aiVisionQueueMaxSize !== '0') {
-      overrides.push({ key: 'VISION_FACE_QUEUE_MAX_SIZE', value: a.aiVisionQueueMaxSize });
-    }
-    if (a.aiVisionThreadPoolSize !== '1') {
-      overrides.push({ key: 'VISION_FACE_THREAD_POOL_SIZE', value: a.aiVisionThreadPoolSize });
-    }
-    if (a.aiVisionWorkers !== '1') {
-      overrides.push({ key: 'VISION_FACE_WORKERS', value: a.aiVisionWorkers });
+    // when the user's value differs from it.
+    for (const knob of FACE_TUNING) {
+      const value = a[knob.answer] as string;
+      if (value === faceTuningDefaults[knob.key]) continue;
+      if (faceTuningMissing.includes(knob.key)) {
+        warnings.push(
+          `could not find "${knob.key}" in docker-compose.yaml; add \`${knob.key}: "${value}"\` under lychee_facial_recognition by hand, or your value will have no effect`
+        );
+        continue;
+      }
+      overrides.push({ key: knob.key, value });
     }
   }
   if (a.enableNsfw) {

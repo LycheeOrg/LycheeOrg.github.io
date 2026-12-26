@@ -234,8 +234,18 @@ export const specs: Spec[] = [
     isV8: true,
   },
   {
+    feature: 'Content Credentials (C2PA) validation',
+    available: [true, true],
+    isV8: true,
+  },
+  {
     feature: 'Statistics (download, share, etc.)',
     available: [false, true],
+  },
+  {
+    feature: 'Photo versions: keep, compare & restore',
+    available: [false, true],
+    isV8: true,
   },
   {
     feature: 'Color palette extraction',

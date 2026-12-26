@@ -20,8 +20,8 @@ As of Version 7, the default Docker image uses **FrankenPHP with Laravel Octane*
 The following tags are available (the images are also published on Docker Hub as `lycheeorg/lychee`):
 
 * `latest`: Latest stable Lychee release using FrankenPHP
-* `v[NUMBER]`: Specific stable version (e.g., `v7.13.1`) using FrankenPHP
-* `v[MAJOR]`: Latest stable release of a major version (e.g., `v7`) using FrankenPHP
+* `v[NUMBER]`: Specific stable version (e.g., `v8.0.0`) using FrankenPHP
+* `v[MAJOR]`: Latest stable release of a major version (e.g., `v8`) using FrankenPHP
 * `edge`: Current development/bleeding edge builds (`master` branch) using FrankenPHP
 * `latest-legacy`, `edge-legacy`, `v[NUMBER]-legacy`: Same as above, using nginx + PHP-FPM (deprecated)
 * `-telemetry` variants of all the above (e.g., `latest-telemetry`, `edge-legacy-telemetry`): with [OpenTelemetry tracing](/docs/getting-started/configuration/#tracing-opentelemetry) installed. Tracing stays off until `OTEL_PHP_AUTOLOAD_ENABLED=true` is set.

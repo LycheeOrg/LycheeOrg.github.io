@@ -90,7 +90,7 @@ These options enable or disable entire features of Lychee. Most of them are adva
 | `CLIENT_CACHE_ENABLED`                  | When `false`, the front end reuses no stored API response (axios cache and browser HTTP cache) and always fetches from the server. Thumbnails stay cached. | `true` |
 | `DESCRIPTION_MAX_LENGTH`                | Maximum length of descriptions (albums, photos, user groups...). On MySQL/MariaDB, do not exceed 16000 characters. | `1000` |
 | `HIDE_LYCHEE_SE_CONFIG`                 | Hide Lychee SE options from the configuration screens, useful for recording demos.                               | `false` |
-| `V8_ENABLED`                            | Serve v8: the new front end and the v8 features (release candidate). It becomes `true` by default when version 8 is released, and is removed when version 7 is retired. See [Upgrading to version 8](/docs/administration/upgrade-v8/). | `false` |
+| `V8_ENABLED`                            | Serve v8: the new front end and the v8 features. On by default since 8.0.0; in 7.13.x, where v8 was a release candidate, the default was `false`. Set it to `false` to go back to the v7 interface, until version 7 is retired and the setting removed. See [Upgrading to version 8](/docs/administration/upgrade-v8/). | `true` |
 | `MCP_ENABLED`                           | v8 only, also requires `V8_ENABLED=true`. Serve a Model Context Protocol (MCP) server at `POST /mcp` for AI assistants (Claude Code, Cursor, VS Code...). Clients send a user's API token as `Authorization: Bearer <token>`; only admins and users granted the "use MCP" right can connect. | `false` |
 
 ### Database options
@@ -404,6 +404,17 @@ By default, Lychee sends reverse-geocoding requests to the public `nominatim.ope
 | Option                   | Description                                                                                          | Default |
 |--------------------------|------------------------------------------------------------------------------------------------------|---------|
 | `LOCAL_GEO_DECODING_URL` | URL of the Nominatim-API-compatible endpoint used instead of the public server. v8 only: ignored unless `V8_ENABLED=true`. | _empty_ |
+
+### Content Credentials (C2PA)
+
+Options for the check of [Content Credentials](/docs/features/content-credentials/), mostly for servers that cannot reach GitHub.
+
+| Option                     | Description                                                                                       | Default |
+|----------------------------|---------------------------------------------------------------------------------------------------|---------|
+| `C2PA_TRUST_LIST_URL`      | URL of the official C2PA trust list (PEM).                                                        | the list on GitHub |
+| `C2PA_TSA_TRUST_LIST_URL`  | URL of the official C2PA time-stamp trust list (PEM).                                             | the list on GitHub |
+| `C2PA_VALIDATION_TIMEOUT`  | Seconds the check of one file may take.                                                           | `60` |
+| `C2PATOOL_RELEASES_URL`    | Download page of `c2patool` named on the Diagnostics page. Lychee only shows it.                  | the c2pa-rs releases on GitHub |
 
 ### Payments
 
