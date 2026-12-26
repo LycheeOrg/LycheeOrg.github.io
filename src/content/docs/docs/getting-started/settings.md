@@ -46,7 +46,7 @@ _(string; default: `John Smith`)_
 Name of the gallery owner, used in the copyright notice and landing page.
 
 #### `site_title`
-_(string; default: `Lychee v7`)_
+_(string; default: `Lychee v8`)_
 
 Browser title for the gallery.
 
@@ -507,6 +507,11 @@ Show the cover of a password-protected album to visitors who have not entered th
 _(boolean; default: `0`)_
 
 Show the best available size (usually the original) in the full-screen photo viewer instead of the medium size. Increases bandwidth usage.
+
+#### `insights_public`
+_(boolean; default: `0`)_ <span class="se-tag">SE</span>
+
+Publish [Insights](/docs/se/insights/#public-insights) at `/insights/public`, for visitors and logged-in users. They count only the photos a guest can find: in public albums without a password, with no sensitive album on the way. (v8 only)
 
 #### Date format settings <span class="expert-tag">Expert</span>
 
@@ -1089,6 +1094,36 @@ _(boolean; default: `0`)_ <span class="expert-tag">Expert</span> <span class="se
 
 Allow resizing photos already in the library: adds a task to the Maintenance page and enables `php artisan lychee:resize-originals`. Turning this on changes no file by itself. (v8 only)
 
+#### `lightroom_enabled`
+_(boolean; default: `1`)_ <span class="se-tag">SE</span>
+
+Show the [Lightroom develop settings](/docs/se/display/#lightroom-edits) read from photo files and let them be exported as presets. They are always stored at import: turning this off only hides them. (v8 only)
+
+#### `lightroom_visibility`
+_(enum: `guest|authenticated|owner|admin`; default: `owner`)_ <span class="se-tag">SE</span>
+
+Who sees Lightroom edits: `guest` = everyone who can open the album; `authenticated` = logged-in users who can open it; `owner` = the album owner (in smart albums and Unsorted, the photo owner); `admin` = administrators only. Administrators always see them. (v8 only)
+
+#### `lightroom_preset_export`
+_(enum: `none|guest|authenticated|owner|admin`; default: `owner`)_ <span class="se-tag">SE</span>
+
+Who can export a Lightroom edit as a preset, among the users who can see it: `none` = nobody, administrators included; `guest` = everyone who can open the album; `authenticated` = logged-in users; `owner` = the album owner (in smart albums and Unsorted, the photo owner); `admin` = administrators only. (v8 only)
+
+#### `xmp_import_rating`
+_(boolean; default: `1`)_
+
+At import, a rating of 1 to 5 stars in the file becomes the owner's star rating, and a Lightroom reject rejects the photo in its album. Existing ratings and cull statuses are kept.
+
+#### `xmp_import_colour_label`
+_(boolean; default: `1`)_
+
+At import into an album, the colour label of the file (red, yellow, green, blue or purple, in English or in another Lightroom language) becomes the photo's colour label in that album. Existing labels are kept.
+
+#### `xmp_backfill_rating`
+_(boolean; default: `0`)_
+
+When the **XMP data** task of the [Maintenance page](/docs/administration/dashboard/) checks older photos, also apply their rating: 1 to 5 stars become the owner's star rating, and a Lightroom reject rejects the photo in every album it is in. Existing ratings and cull statuses are kept. (v8 only)
+
 #### `photo_versioning_enabled`
 _(boolean; default: `0`)_ <span class="se-tag">SE</span>
 
@@ -1219,6 +1254,11 @@ Allow downloading by default (applies to cases not covered by per-album settings
 _(boolean; default: `1`)_
 
 Allow access to full-resolution photos by default (applies to the same cases as `grants_download`).
+
+#### `download_follows_full_photo_access`
+_(boolean; default: `0`)_
+
+Limit downloads to what the photo view shows. When enabled, people without access to the full-resolution photos download at most the HiDPI medium size (or the medium size): originals, RAW files and the videos of live photos are replaced by it. Videos, and photos without a medium size, are downloaded as shown. When disabled, anyone allowed to download gets the originals.
 
 #### `share_button_visible`
 _(boolean; default: `0`)_

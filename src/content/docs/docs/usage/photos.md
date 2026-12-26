@@ -79,6 +79,7 @@ Click **Edit Photo** (the pencil) or press `e`.
 - **Set Tags**: choose existing tags or type new ones. See [Tagging](/docs/features/tagging/).
 - **Set Upload Date**.
 - **Set Taken Date**: tick the box to replace the date from the camera; Lychee then marks the date with a `*`. Untick it and save to go back to the original date.
+- **Set Location**: tick the box to set, change or remove the GPS position of the photo. Click the map or drag the marker to fill **Latitude** and **Longitude**, or type them as decimal degrees and the marker follows; **Altitude**, in metres, is optional, and **Remove location** clears the position. Lychee then marks the location with a `*`, and looks up the place name again when `location_decoding` is on. Untick the box and save to go back to the position read from the file; the file itself is never changed. This row only shows when GPS coordinates are displayed (`gps_coordinate_display` and `display_exif_data` on).
 - **360° photo**: shows the photo as a sphere you can look around in.
 - **Set License**.
 

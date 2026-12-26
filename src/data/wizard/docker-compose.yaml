@@ -29,10 +29,18 @@ x-base-lychee-setup:
   # There are two main images: `latest` and `edge`.
   # `latest` is mapped to the last published version
   # `edge` is mapped to the last build on master branch (may be unstable)
+  # `vX` (e.g. `v7`) is mapped to the last published version of that major release
   #
   # There are also other images available which uses nginx as a base instead of FrankenPHP:
   # - ghcr.io/lycheeorg/lychee:latest-legacy
   # - ghcr.io/lycheeorg/lychee:edge-legacy
+  #
+  # Each image also exists with OpenTelemetry tracing installed, by adding `-telemetry`:
+  # - ghcr.io/lycheeorg/lychee:latest-telemetry
+  # - ghcr.io/lycheeorg/lychee:edge-telemetry
+  # - ghcr.io/lycheeorg/lychee:latest-legacy-telemetry
+  # - ghcr.io/lycheeorg/lychee:edge-legacy-telemetry
+  # Tracing stays off until OTEL_PHP_AUTOLOAD_ENABLED=true is set (see .env.example).
   &base-lychee-setup
   image: ghcr.io/lycheeorg/lychee:latest
 
@@ -123,7 +131,7 @@ x-common-env:
   APP_NAME: "${APP_NAME:-Lychee}"
   APP_ENV: "${APP_ENV:-production}"
   APP_DEBUG: "${APP_DEBUG:-false}"
-  APP_TIMEZONE: "${TIMEZONE:-UTC}"
+  TIMEZONE: "${TIMEZONE:-UTC}"
   APP_URL: "${APP_URL:-http://localhost:8000}"
   APP_FORCE_HTTPS: "${APP_FORCE_HTTPS:-false}"
   APP_MAINTENANCE_DRIVER: "${APP_MAINTENANCE_DRIVER:-file}"
@@ -213,7 +221,10 @@ x-common-env:
   # SESSION_DOMAIN: "${SESSION_DOMAIN:-null}"
 
   # Cache
-  CACHE_STORE: "${CACHE_STORE:-file}"
+  # 'file' keeps one cache per container: with the queue worker below (its own container),
+  # use a store shared by both containers, 'database' or 'redis' (Diagnostics warn otherwise).
+  # CACHE_DRIVER is read when CACHE_STORE is unset.
+  CACHE_STORE: "${CACHE_STORE:-${CACHE_DRIVER:-file}}"
   CACHE_PREFIX: "${CACHE_PREFIX:-lychee_cache}"
   # REDIS_HOST: "lychee_cache"
   # REDIS_PASSWORD: "null"
@@ -362,6 +373,13 @@ x-common-env:
   # GOOGLE_CLIENT_SECRET_FILE=/run/secrets/google_client_secret
   # GOOGLE_REDIRECT_URI=/auth/google/redirect
 
+  # KANIDM_BASE_URL=
+  # KANIDM_CLIENT_ID=
+  # KANIDM_CLIENT_SECRET=
+  # KANIDM_CLIENT_SECRET_FILE=/run/secrets/kanidm_client_secret
+  # KANIDM_REDIRECT_URI=/auth/kanidm/redirect
+  # KANIDM_ENABLE_PKCE=true
+
   # MASTODON_DOMAIN=https://mastodon.social
   # MASTODON_ID=
   # MASTODON_SECRET=
@@ -379,6 +397,13 @@ x-common-env:
   # NEXTCLOUD_CLIENT_SECRET_FILE=/run/secrets/nextcloud_client_secret
   # NEXTCLOUD_REDIRECT_URI=/auth/nextcloud/redirect
   # NEXTCLOUD_BASE_URI=
+
+  # POCKETID_BASE_URL=
+  # POCKETID_CLIENT_ID=
+  # POCKETID_CLIENT_SECRET=
+  # POCKETID_CLIENT_SECRET_FILE=/run/secrets/pocketid_client_secret
+  # POCKETID_REDIRECT_URI=/auth/pocketid/redirect
+  # POCKETID_USE_PKCE=true
 
   # KEYCLOAK_CLIENT_ID=
   # KEYCLOAK_CLIENT_SECRET=
@@ -606,7 +631,7 @@ services:
 
       # --- Clustering ---
       # DBSCAN epsilon (max cosine distance); lower : tighter clusters
-      VISION_FACE_CLUSTER_EPS: "${VISION_FACE_CLUSTER_EPS:-0.3}"
+      VISION_FACE_CLUSTER_EPS: "0.6"
 
       # --- Photo volume ---
       # Shared Docker-volume mount point for photo files
@@ -620,9 +645,9 @@ services:
 
       # --- Concurrency ---
       # Number of threads in the ThreadPoolExecutor used for CPU-bound inference
-      VISION_FACE_THREAD_POOL_SIZE: "${VISION_FACE_THREAD_POOL_SIZE:-1}"
+      VISION_FACE_THREAD_POOL_SIZE: 1
       # Number of Uvicorn worker processes
-      VISION_FACE_WORKERS: "${VISION_FACE_WORKERS:-1}"
+      VISION_FACE_WORKERS: "${AI_VISION_WORKERS:-1}"
 
       # Check the following for more env variables
       # https://github.com/LycheeOrg/Lychee-Facial-Recognition/blob/master/.env.example
@@ -640,13 +665,13 @@ services:
       # IoU threshold for bounding-box matching on re-scan (preserves person_id)
       VISION_FACE_RESCAN_IOU_THRESHOLD: 0.5
       # Maximum faces included in a callback payload (top-N by confidence)
-      VISION_FACE_MAX_FACES_PER_PHOTO: "${VISION_FACE_MAX_FACES_PER_PHOTO:-10}"
+      VISION_FACE_MAX_FACES_PER_PHOTO: 10
 
       # --- Quality filtering ---
       # Minimum face size in pixels (longest side of bounding box); 0 :  disabled
-      VISION_FACE_MIN_FACE_SIZE_PIXELS: "${VISION_FACE_MIN_FACE_SIZE_PIXELS:-0}"
+      VISION_FACE_MIN_FACE_SIZE_PIXELS: 0
       # Laplacian variance threshold for blur detection; faces below this are discarded
-      VISION_FACE_BLUR_THRESHOLD: "${VISION_FACE_BLUR_THRESHOLD:-0.5}"
+      VISION_FACE_BLUR_THRESHOLD: 0.5
     volumes:
       - ./lychee/uploads:/data/photos:ro
       - ai_vision_embeddings:/data/embeddings
@@ -656,7 +681,8 @@ services:
       lychee_api:
         condition: service_healthy
     healthcheck:
-      test: [ "CMD", "curl", "-f", "http://localhost:8000/health" ]
+      # The image ships no curl or wget: probe with Python instead.
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)" ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -708,7 +734,8 @@ services:
       lychee_api:
         condition: service_healthy
     healthcheck:
-      test: [ "CMD", "curl", "-f", "http://localhost:8000/api/nsfw/health" ]
+      # The image ships no curl or wget: probe with Python instead.
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/nsfw/health', timeout=5)" ]
       interval: 30s
       timeout: 10s
       retries: 3

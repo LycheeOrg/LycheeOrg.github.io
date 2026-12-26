@@ -34,6 +34,7 @@ The menu leads to everything that is not an album:
 - **People**: the people found in your photos, when facial recognition is on. See [Facial Recognition](/docs/features/facial-recognition/).
 - **Frame**: a full-screen slideshow for a spare screen or a tablet. See [Frame](/docs/features/frame/).
 - **Map**: your photos on a world map. See [Map](/docs/features/map/).
+- **Public insights** <span class="se-tag">SE</span>: charts about the public part of the gallery, when the administrator publishes them. See [Public insights](/docs/se/insights/#public-insights).
 - **Embed Photo Stream**: the code to show your latest photos on another website.
 - **Admin**: the administration pages (settings, users, maintenance), for administrators.
 - **About**, **Changelog** and **API Documentation**.

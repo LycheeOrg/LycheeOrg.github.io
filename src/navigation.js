@@ -2,31 +2,31 @@ import { getPermalink, getBlogPermalink, getAsset } from './utils/permalinks';
 
 export const headerData = {
   links: [
-    {
-      text: 'Blog',
-      links: [
-        {
-          text: 'Read the blog',
-          href: getBlogPermalink(),
-        },
-        {
-          text: 'Version 7 released!',
-          href: getPermalink('2025-12-31-version-7', 'post'),
-        },
-        {
-          text: 'AI-assisted reviews, one month later...',
-          href: getPermalink('2025-09-13-code-rabbit', 'post'),
-        },
-        {
-          text: 'Open Source, processes problems, and moving forward',
-          href: getPermalink('2025-08-13-opensource-processes-documentation', 'post'),
-        },
-        {
-          text: 'Current developments',
-          href: getPermalink('v7', 'tag'),
-        },
-      ],
-    },
+    // {
+    //   text: 'Blog',
+    //   links: [
+    //     {
+    //       text: 'Read the blog',
+    //       href: getBlogPermalink(),
+    //     },
+    //     {
+    //       text: 'Version 7 released!',
+    //       href: getPermalink('2025-12-31-version-7', 'post'),
+    //     },
+    //     {
+    //       text: 'AI-assisted reviews, one month later...',
+    //       href: getPermalink('2025-09-13-code-rabbit', 'post'),
+    //     },
+    //     {
+    //       text: 'Open Source, processes problems, and moving forward',
+    //       href: getPermalink('2025-08-13-opensource-processes-documentation', 'post'),
+    //     },
+    //     {
+    //       text: 'Current developments',
+    //       href: getPermalink('v7', 'tag'),
+    //     },
+    //   ],
+    // },
     {
       text: 'About us',
       href: '/support/',

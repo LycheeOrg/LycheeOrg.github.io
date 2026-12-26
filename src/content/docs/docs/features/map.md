@@ -22,7 +22,7 @@ The Map module displays your geotagged photos on an interactive map, showing whe
 
 ## Requirements
 
-Photos must contain GPS data in their EXIF metadata for map placement. Most modern smartphones and GPS-enabled cameras embed this data automatically.
+Photos must contain GPS data in their EXIF metadata for map placement. Most modern smartphones and GPS-enabled cameras embed this data automatically. A photo without a position, or with a wrong one, can be placed by hand with **Set Location** when you [edit the photo](/docs/usage/photos/#edit-a-photo).
 
 ## Configuration
 

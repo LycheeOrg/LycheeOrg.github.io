@@ -48,17 +48,20 @@ export function removePhpMyAdminProfileGate(compose: string): RemovePhpMyAdminPr
   return { compose: patched.join('\n'), removed: patched.length !== lines.length };
 }
 
-const VAR_PATTERN = /\$\{([A-Za-z_][A-Za-z0-9_]*)(:-([^}]*))?\}/g;
-
 // inlineEnvVars replaces every `${KEY}` / `${KEY:-default}` left in compose
 // with a literal value: the wizard-computed value if there is one, else the
 // template's own fallback default. Substitution is document-wide by design
 // — e.g. DB_PASSWORD is interpolated both in lychee_api/lychee_worker's
 // environment and in lychee_db's MYSQL_PASSWORD, and both need to end up
 // with the *same* literal value for auth between the containers to work.
+//
+// A default may itself hold a reference, as in upstream's
+// `${CACHE_STORE:-${CACHE_DRIVER:-file}}`: it is matched whole and, when the
+// outer variable has no value, resolved the same way.
 export function inlineEnvVars(compose: string, values: Record<string, string>): string {
-  return compose.replace(VAR_PATTERN, (_match, key: string, _hasDefault, def: string | undefined) => {
+  const pattern = /\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-((?:\$\{[^{}]*\}|[^}])*))?\}/g;
+  return compose.replace(pattern, (_match, key: string, def: string | undefined) => {
     if (Object.prototype.hasOwnProperty.call(values, key)) return values[key];
-    return def ?? '';
+    return def === undefined ? '' : inlineEnvVars(def, values);
   });
 }

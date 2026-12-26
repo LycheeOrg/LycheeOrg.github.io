@@ -184,7 +184,7 @@ To remove someone from your gallery: delete their person, then **Destroy Dismiss
 ## Set it up
 
 1. Run the recognition service next to Lychee, with your uploads folder shared with it: see [Self-hosting](#self-hosting-the-ai-vision-service).
-2. In Lychee's `.env`, set `AI_VISION_ENABLED=true`, `V8_ENABLED=true`, the service's address `AI_VISION_FACE_URL` and the shared key `AI_VISION_FACE_API_KEY`: see [AI Vision](/docs/getting-started/configuration/#ai-vision-facial-recognition--nsfw-classification). A queue worker must be running.
+2. In Lychee's `.env`, set `AI_VISION_ENABLED=true`, the service's address `AI_VISION_FACE_URL` and the shared key `AI_VISION_FACE_API_KEY`: see [AI Vision](/docs/getting-started/configuration/#ai-vision-facial-recognition--nsfw-classification). A queue worker must be running.
 3. In **Settings → AI Vision**, turn on **Enable AI Vision features** and **Enable facial recognition**, and choose the **permission mode**.
 4. Scan a photo with faces, and check that its boxes appear. Then scan your library with **Scan for faces** on the Maintenance page, and start naming in **Face Clusters**.
 
