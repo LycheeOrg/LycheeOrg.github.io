@@ -22,7 +22,7 @@ The Map module displays your geotagged photos on an interactive map, showing whe
 
 ## Requirements
 
-Photos must contain GPS data in their EXIF metadata for map placement. Most modern smartphones and GPS-enabled cameras embed this data automatically. A photo without a position, or with a wrong one, can be placed by hand with **Set Location** when you [edit the photo](/docs/usage/photos/#edit-a-photo).
+A photo needs a position to be placed on the map. Lychee reads it from the GPS data in the EXIF metadata, which most modern smartphones and GPS-enabled cameras embed automatically. A photo without a position, or with a wrong one, can be placed by hand with **Set Location** when you [edit the photo](/docs/usage/photos/#edit-a-photo).
 
 ## Configuration
 

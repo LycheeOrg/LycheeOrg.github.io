@@ -73,4 +73,4 @@ Culling needs Pro to set flags and labels; once set, they stay visible as config
 
 When a photo carries Lightroom metadata, Lychee imports its colour label at upload, and a Lightroom **reject** rejects the photo in its album (see the [`xmp_import_colour_label`](/docs/getting-started/settings/#xmp_import_colour_label) and [`xmp_import_rating`](/docs/getting-started/settings/#xmp_import_rating) settings).
 
-For photos uploaded before, the **XMP data** task of the [Maintenance page](/docs/administration/dashboard/) reads the files again and applies their colour labels. It applies their ratings and rejects only when [`xmp_backfill_rating`](/docs/getting-started/settings/#xmp_backfill_rating) is on.
+For photos uploaded before, the **XMP data** task of the [Maintenance page](/docs/administration/dashboard/) reads the files again and applies their colour labels when [`xmp_import_colour_label`](/docs/getting-started/settings/#xmp_import_colour_label) is on. It applies their ratings and rejects only when [`xmp_backfill_rating`](/docs/getting-started/settings/#xmp_backfill_rating) is on.

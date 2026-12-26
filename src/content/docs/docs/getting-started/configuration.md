@@ -90,7 +90,7 @@ These options enable or disable entire features of Lychee. Most of them are adva
 | `CLIENT_CACHE_ENABLED`                  | When `false`, the front end reuses no stored API response (axios cache and browser HTTP cache) and always fetches from the server. Thumbnails stay cached. | `true` |
 | `DESCRIPTION_MAX_LENGTH`                | Maximum length of descriptions (albums, photos, user groups...). On MySQL/MariaDB, do not exceed 16000 characters. | `1000` |
 | `HIDE_LYCHEE_SE_CONFIG`                 | Hide Lychee SE options from the configuration screens, useful for recording demos.                               | `false` |
-| `V8_ENABLED`                            | Serve v8: the new front end and the v8 features (release candidate). See [Upgrading to version 8](/docs/administration/upgrade-v8/). | `true` |
+| `V8_ENABLED`                            | Serve v8: the new front end and the v8 features. On by default since 8.0.0; in 7.13.x, where v8 was a release candidate, the default was `false`. Set it to `false` to go back to the v7 interface, until version 7 is retired and the setting removed. See [Upgrading to version 8](/docs/administration/upgrade-v8/). | `true` |
 | `MCP_ENABLED`                           | v8 only, also requires `V8_ENABLED=true`. Serve a Model Context Protocol (MCP) server at `POST /mcp` for AI assistants (Claude Code, Cursor, VS Code...). Clients send a user's API token as `Authorization: Bearer <token>`; only admins and users granted the "use MCP" right can connect. | `false` |
 
 ### Database options

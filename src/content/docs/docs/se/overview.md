@@ -34,7 +34,7 @@ Lychee falls back to the Free Edition, and the Settings page says so. Your photo
 | Feature | Edition | |
 |---|---|---|
 | [Insights](/docs/se/insights/) | <span class="se-tag">SE</span> | Charts about your library: storage, places, people, cameras and lenses, shooting rhythm… |
-| [Public insights](/docs/se/insights/#public-insights) | <span class="se-tag">SE</span> | The same charts for your visitors, over the photos of your public albums only |
+| [Public insights](/docs/se/insights/#public-insights) | <span class="se-tag">SE</span> | Charts for your visitors, over the photos of your public albums only and without the storage figures |
 | [Album statistics](/docs/se/statistics/#album-statistics) | <span class="se-tag">SE</span> | Storage, cameras, lenses and exposure settings of one album |
 | [View, download and share counts](/docs/se/statistics/#engagement-metrics) | <span class="se-tag">SE</span> | Per album and photo, plus a live feed of activity |
 

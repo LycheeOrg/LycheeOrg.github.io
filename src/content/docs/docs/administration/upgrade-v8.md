@@ -10,14 +10,14 @@ sidebar:
 
 Version 8 brings a new interface, a faster way of loading albums and photos, and many new features. Both interfaces ship in every Lychee release since **7.13.0**, and a single setting, `V8_ENABLED`, chooses which one your gallery serves:
 
-- **Before the release of version 8**, version 8 is a release candidate: it is off by default, and you turn it on with `V8_ENABLED=true`.
-- **From version 8.0.0**, `V8_ENABLED` is `true` by default: updating is enough, there is nothing to turn on. You can still go back to version 7 with `V8_ENABLED=false` for a while.
+- **In Lychee 7.13.x**, version 8 was a release candidate: it is off by default there, and you turn it on with `V8_ENABLED=true`.
+- **Since version 8.0.0**, `V8_ENABLED` is `true` by default: updating is enough, there is nothing to turn on. You can still go back to version 7 with `V8_ENABLED=false` for a while.
 - **When version 7 is retired**, the setting is removed and version 8 is the only interface.
 
 Both versions use the same database and the same files. Switching does not convert anything, so you can go back to version 7 at any time while it is still available.
 
-:::note[Release candidate]
-Version 8 is still being tested. If something does not work as expected, please report it on [GitHub Discussions](https://github.com/LycheeOrg/Lychee/discussions) and tag your post with `[v8]`.
+:::note[Found a problem?]
+If something does not work as expected in version 8, please report it on [GitHub Discussions](https://github.com/LycheeOrg/Lychee/discussions) and tag your post with `[v8]`.
 :::
 
 ## Before you start
@@ -30,9 +30,9 @@ The requirements are the same as for version 7: PHP 8.4 or later and the same PH
 
 ## Enable version 8
 
-From version 8.0.0, version 8 is enabled by default: follow the [update guide](/docs/administration/update/) and skip this section, unless you had set `V8_ENABLED=false` yourself (remove that line).
+Since version 8.0.0, version 8 is enabled by default: follow the [update guide](/docs/administration/update/) and skip this section, unless you had set `V8_ENABLED=false` yourself (remove that line).
 
-Before version 8.0.0, turn it on as follows.
+On Lychee 7.13.x, where version 8 is off by default, turn it on as follows.
 
 ### Docker
 
