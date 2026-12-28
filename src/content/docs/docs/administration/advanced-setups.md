@@ -160,6 +160,12 @@ Get full root access, complete control over your photos and predictable pay-as-y
 
 You can find the template [here](https://selfhost.dev/deploy/lychee/?utm_source=lychee&utm_medium=docs&utm_campaign=oss_partnerships).
 
+### With 1ClickOps (Paid)
+
+1ClickOps installs the official Lychee image in one click on a server you rent, with PostgreSQL, the uploads on a volume, HTTPS and a daily backup. Open it right after the install and create the admin account.
+
+You can find the page [here](https://www.1clickops.com/apps/lychee).
+
 ## Implementing Object Storage 
 
 An S3-compatible object storage solution is designed to store, manage, and access unstructured data in the cloud. 
