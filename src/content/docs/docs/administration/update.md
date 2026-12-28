@@ -103,3 +103,20 @@ If you have the `post-merge` hook set up the following is enough:
 ```bash
 git pull
 ```
+
+## Going back to an older version
+
+Images uploaded from the settings (landing backgrounds, logos, watermarks) are stored in the `site/` folder of the uploads disk: `public/uploads/site/` (with Docker, `./lychee/uploads/site/`), or `site/` in your S3 bucket. The setting then holds a value such as `site:aB3dE6gH9jK2mN5pQ8sT1vW4.png`, which older versions do not understand:
+
+- logos and backgrounds show as broken images, and an uploaded watermark is not applied;
+- `lychee:ghostbuster` with deletion on removes the files in `site/`, since no photo uses them.
+
+Before you go back to a version without uploads from the settings:
+
+1. Copy the `site/` folder somewhere safe.
+2. In the settings, replace or clear every value that starts with `site:`. Without the Supporter Edition the watermark values cannot be changed; leave them, the older version does not use them.
+3. Go back to the older version.
+
+:::caution
+Clearing a value deletes its file: copy the `site/` folder first.
+:::
