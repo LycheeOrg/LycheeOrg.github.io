@@ -40,21 +40,95 @@ Note that the **path needs to be absolute**.
 
 
 
-The upgrade script when a new version of Lychee is available is simple:
+When a new version of Lychee is available, download its `Lychee.zip` next to the `Lychee` directory and run the following script there. It is adapted from [the script of LudovicRousseau](https://github.com/LycheeOrg/Lychee/discussions/5235).
+
+The script keeps the previous version as `Lychee.old`, and stops when a `Lychee.old` is already there, so that it never deletes a backup: remove it yourself once you have checked that the new version works.
+
 ```bash
+#!/bin/bash
+
+set -e
+
+# never overwrite an earlier backup
+if [ -e Lychee.old ]
+then
+	echo "Lychee.old already exists. After an upgrade that worked, remove it." >&2
+	echo "After an upgrade that failed, it holds your installation: put it back as Lychee." >&2
+	exit 1
+fi
+if [ ! -f Lychee/.env ] || [ ! -f Lychee.zip ]
+then
+	echo "Lychee/.env or Lychee.zip is missing." >&2
+	exit 1
+fi
+
+# keep the current version as a backup
 mv Lychee Lychee.old
 unzip Lychee.zip
+
+# configuration
 cp Lychee.old/.env Lychee
-chmod g+w -R Lychee/storage
-sudo chgrp www-data -R Lychee/storage
+
+# database, when it is the SQLite file inside the code
+if [ -s Lychee.old/database/database.sqlite ]
+then
+	cp -p Lychee.old/database/database.sqlite* Lychee/database
+fi
+
+# images, unless LYCHEE_UPLOADS keeps them outside of the code
+if ! grep -q '^LYCHEE_UPLOADS=' Lychee/.env
+then
+	mv Lychee/public/uploads Lychee/public/uploads.old
+	mv Lychee.old/public/uploads Lychee/public
+fi
+
+# the web server reads everything...
+sudo chgrp -R www-data Lychee
+chmod 640 Lychee/.env
+
+# ...and only writes there
+dirs="bootstrap/cache \
+	database \
+	database/database.sqlite \
+	public/dist \
+	public/dist/user.css \
+	public/img \
+	public/sym \
+	public/uploads \
+	public/uploads/import \
+	storage \
+	storage/app \
+	storage/app/public \
+	storage/bootstrap \
+	storage/bootstrap/cache \
+	storage/debugbar \
+	storage/framework \
+	storage/framework/cache \
+	storage/framework/cache/data \
+	storage/framework/sessions \
+	storage/framework/testing \
+	storage/framework/views \
+	storage/logs \
+	storage/tmp \
+	storage/tmp/extract \
+	storage/tmp/jobs \
+	storage/tmp/uploads"
+
+for d in $dirs
+do
+	echo "$d"
+	chmod g+w "Lychee/$d"
+done
+
+# upgrade, keeping the existing APP_KEY
 cd Lychee
 php artisan key:generate --no-override
 php artisan migrate
 ```
-It worked fine with the migration from 4.0.4 to 4.0.5 of Lychee.
 
 The hierarchy `Lychee-data/public/` is writeable by the group `www-data` so that apache process can modify the files.
-The files in `Lychee` are read only for apache. No write access needed.
+
+In `Lychee`, apache only gets write access to the directories listed in the script (caches, logs, temporary files...). The rest of the code and the `.env` file are read only for apache.
 
 
 ## Other means of distributions
