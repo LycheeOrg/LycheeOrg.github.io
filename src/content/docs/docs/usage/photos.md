@@ -82,6 +82,7 @@ Click **Edit Photo** (the pencil) or press `e`.
 - **Set Location**: tick the box to set, change or remove the GPS position of the photo. Click the map or drag the marker to fill **Latitude** and **Longitude**, or type them as decimal degrees and the marker follows; **Altitude**, in metres, is optional, and **Remove location** clears the position. Lychee then marks the location with a `*`, and looks up the place name again when `location_decoding` is on. Untick the box and save to go back to the position read from the file; the file itself is never changed. This row only shows when GPS coordinates are displayed (`gps_coordinate_display` and `display_exif_data` on).
 - **360° photo**: shows the photo as a sphere you can look around in.
 - **Set License**.
+- **Set Watermark** <span class="se-tag">SE</span>: **Automatic**, **Light** or **Dark**, when light and dark watermarks are set up. See [Light and dark watermarks](/docs/se/watermarking/#light-and-dark-watermarks).
 
 Click **Save**. To turn a photo, use **Rotate** in the dock. To replace its image with a new edit, see [Photo Versions](/docs/se/photo-versions/) <span class="se-tag">SE</span>.
 
