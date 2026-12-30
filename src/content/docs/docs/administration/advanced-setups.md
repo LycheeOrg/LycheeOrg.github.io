@@ -40,18 +40,69 @@ Note that the **path needs to be absolute**.
 
 
 
-The upgrade script when a new version of Lychee is available is simple:
+The upgrade script when a new version of Lychee is available is simple.
+[source](https://github.com/LycheeOrg/Lychee/discussions/5235)
 ```bash
-mv Lychee Lychee.old
+#!/bin/bash
+
+set -e
+
+if [ -d Lychee ]
+then
+	sudo rm -rf Lychee.old
+	mv Lychee Lychee.old
+fi
 unzip Lychee.zip
+
+# configuration
 cp Lychee.old/.env Lychee
-chmod g+w -R Lychee/storage
-sudo chgrp www-data -R Lychee/storage
+
+# images
+mv Lychee/public/uploads Lychee/public/uploads.old
+mv Lychee.old/public/uploads Lychee/public
+
+dirs=". \
+	.env \
+	bootstrap/cache \
+	database \
+	database/database.sqlite \
+	public/dist \
+	public/dist/user.css \
+	public/img \
+	public/sym \
+	public/uploads \
+	public/uploads/import \
+	storage
+	storage/app \
+	storage/app/public \
+	storage/bootstrap \
+	storage/bootstrap/cache \
+	storage/debugbar \
+	storage/framework \
+	storage/framework/cache \
+	storage/framework/cache/data \
+	storage/framework/sessions \
+	storage/framework/testing \
+	storage/framework/views \
+	storage/logs \
+	storage/tmp \
+	storage/tmp/extract \
+	storage/tmp/jobs \
+	storage/tmp/uploads
+	"
+
+for d in $dirs
+do
+	echo "$d"
+	chmod g+w "Lychee/$d"
+	sudo chgrp -R www-data "Lychee/$d"
+done
+
+# upgrade
 cd Lychee
-php artisan key:generate --no-override
+php artisan key:generate
 php artisan migrate
 ```
-It worked fine with the migration from 4.0.4 to 4.0.5 of Lychee.
 
 The hierarchy `Lychee-data/public/` is writeable by the group `www-data` so that apache process can modify the files.
 The files in `Lychee` are read only for apache. No write access needed.
