@@ -150,11 +150,19 @@ Their primary goal is to provide easy-to-use and streamlined Docker images with 
 
 You can find the corresponding Lychee image [here](https://fleet.linuxserver.io/image?name=linuxserver/lychee).
 
+The image does not run a queue worker: see [adding a queue worker](#adding-a-queue-worker-to-a-third-party-distribution).
+
 ### With Yunohost (Free)
 
 [Yunohost](https://yunohost.org/) is a simple operating system for self-hosting your applications.
 [Lychee is available from their app store](https://apps.yunohost.org/app/lychee) and can be installed by clicking [this installation link](https://install-app.yunohost.org/?app=lychee).
 You can find the source code of the app under <https://github.com/YunoHost-Apps/lychee_ynh>.
+
+### With Proxmox VE Helper-Scripts (Free)
+
+The [Proxmox VE Helper-Scripts](https://community-scripts.org/scripts/lychee) install Lychee in an LXC container of your Proxmox host, with PostgreSQL, PHP-FPM and Caddy.
+
+The container does not run a queue worker: see [adding a queue worker](#adding-a-queue-worker-to-a-third-party-distribution).
 
 ### With Cloudron (Paid)
 
@@ -233,6 +241,103 @@ Get full root access, complete control over your photos and predictable pay-as-y
 [![Deploy on Selfhost.dev](/docs/img/deploy/selfhost-dev.svg)](https://selfhost.dev/deploy/lychee/?utm_source=lychee&utm_medium=docs&utm_campaign=oss_partnerships)
 
 You can find the template [here](https://selfhost.dev/deploy/lychee/?utm_source=lychee&utm_medium=docs&utm_campaign=oss_partnerships).
+
+## Adding a queue worker to a third-party distribution
+
+By default, `QUEUE_CONNECTION=sync`: Lychee processes its jobs (photos, imports...) within the web request. A large import from the server then runs into the time limit of PHP or of the web server, and is cut short: the import dialog keeps spinning, the browser gets an error 500 (`FatalError`), jobs stay *Ready* or *Started* in **Admin → Jobs**, and the Diagnostics page may report a photo without original.
+
+With `QUEUE_CONNECTION=database`, the request only queues the jobs, and a queue worker processes them in the background. The LycheeOrg Docker images have a [worker mode](/docs/getting-started/docker/#worker-mode-for-horizontal-scaling-recommended) for this. The Linuxserver.io image and the Proxmox VE Helper-Scripts container do not: run the worker yourself, as below.
+
+Once the worker runs, start the import from the server again with *skip duplicates* on: the photos already imported are skipped. The import dialog now returns at once; follow the progress in **Admin → Jobs**.
+
+You can also import from the command line with [`php artisan lychee:sync`](/docs/faq/general/#how-do-i-import-a-lot-of-photos-at-once): there is no web request, hence no time limit.
+
+:::note
+The worker must process the `low` queue, after `high` and `default`: album statistics, covers and sizes are computed by jobs on that queue.
+:::
+
+### With Linuxserver.io
+
+The image starts the scripts of `/custom-services.d` as [custom services](https://docs.linuxserver.io/general/container-customization/#custom-services), after its own services, and restarts them when they stop.
+
+Create the file `lychee-worker` in a folder of the host, for example `/path/to/lychee/custom-services.d/lychee-worker`:
+
+```bash
+#!/usr/bin/with-contenv bash
+# shellcheck shell=bash
+
+cd /app/www || exit 1
+exec s6-setuidgid abc php artisan queue:work \
+	--queue=high,default,low \
+	--tries=3 \
+	--timeout=3600 \
+	--sleep=3 \
+	--max-time=3600
+```
+
+The file must be owned by root and writable by root only:
+
+```bash
+sudo chown root:root /path/to/lychee/custom-services.d/lychee-worker
+sudo chmod 755 /path/to/lychee/custom-services.d/lychee-worker
+```
+
+Mount the folder at `/custom-services.d`, and set the queue and the cache to `database` (so that the web server and the worker share the same cache):
+
+```yaml
+services:
+  lychee:
+    image: lscr.io/linuxserver/lychee:latest
+    environment:
+      # DB_CONNECTION, DB_HOST... as before
+      - QUEUE_CONNECTION=database
+      - CACHE_STORE=database
+    volumes:
+      - /path/to/lychee/config:/config
+      - /path/to/pictures:/pictures
+      - /path/to/lychee/custom-services.d:/custom-services.d:ro
+```
+
+You can set `QUEUE_CONNECTION` and `CACHE_STORE` in `/config/.env` instead. Recreate the container with `docker compose up -d`: the output of the worker shows in the logs of the container (`docker compose logs -f lychee`).
+
+### With Proxmox VE Helper-Scripts
+
+The script installs Lychee in `/opt/lychee` of the LXC container, served by PHP-FPM as `www-data`. Run the worker as a systemd service of the container.
+
+In `/opt/lychee/.env`, set the queue and the cache to `database` (so that the web server and the worker share the same cache):
+
+```ini
+QUEUE_CONNECTION=database
+CACHE_STORE=database
+```
+
+Create `/etc/systemd/system/lychee-worker.service`:
+
+```ini
+[Unit]
+Description=Lychee queue worker
+After=network.target postgresql.service
+
+[Service]
+User=www-data
+WorkingDirectory=/opt/lychee
+ExecStart=/usr/bin/php artisan queue:work --queue=high,default,low --tries=3 --timeout=3600 --sleep=3 --max-time=3600
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Then start it, now and at every boot, and follow its output:
+
+```bash
+systemctl daemon-reload
+systemctl enable --now lychee-worker
+journalctl -u lychee-worker -f
+```
+
+The `update` command of the container replaces the code of Lychee but does not stop the worker: run `systemctl stop lychee-worker` before updating, and `systemctl start lychee-worker` after.
 
 ## Implementing Object Storage 
 
