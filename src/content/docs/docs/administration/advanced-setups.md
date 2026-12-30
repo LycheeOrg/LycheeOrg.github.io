@@ -118,7 +118,6 @@ for d in $dirs
 do
 	echo "$d"
 	chmod g+w "Lychee/$d"
-	sudo chgrp -R www-data "Lychee/$d"
 done
 
 # upgrade, keeping the existing APP_KEY
@@ -128,6 +127,7 @@ php artisan migrate
 ```
 
 The hierarchy `Lychee-data/public/` is writeable by the group `www-data` so that apache process can modify the files.
+
 In `Lychee`, apache only gets write access to the directories listed in the script (caches, logs, temporary files...). The rest of the code and the `.env` file are read only for apache.
 
 
