@@ -106,7 +106,7 @@ git pull
 
 ## Going back to an older version
 
-Images uploaded from the settings (landing backgrounds, logos, watermarks) are stored in the `site/` folder of the uploads disk: `public/uploads/site/` (with Docker, `./lychee/uploads/site/`), or `site/` in your S3 bucket. The setting then holds a value such as `site:aB3dE6gH9jK2mN5pQ8sT1vW4.png`, which older versions do not understand:
+Images uploaded from the settings (landing backgrounds, logos, watermarks) are stored in the `site/` folder of the uploads disk: `public/uploads/site/` (with Docker, `./lychee/uploads/site/`), or `site/` in your S3 bucket, inside the `AWS_ROOT` folder if you set one. The setting then holds a value such as `site:aB3dE6gH9jK2mN5pQ8sT1vW4.png`, which older versions do not understand:
 
 - logos and backgrounds show as broken images, and an uploaded watermark is not applied;
 - `lychee:ghostbuster` with deletion on removes the files in `site/`, since no photo uses them.
