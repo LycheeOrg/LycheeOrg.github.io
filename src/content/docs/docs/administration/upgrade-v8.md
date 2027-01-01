@@ -10,6 +10,12 @@ sidebar:
 
 Version 8 brings a new interface, a faster way of loading albums and photos, and many new features. This page explains how to upgrade, what changes, and how to [go back to the version 7 interface](#going-back-to-version-7) if something keeps you from using the new one.
 
+What is new, in two minutes:
+
+<video controls playsinline preload="none" width="1920" height="1080" poster="/img/video/v8.webp" aria-label="What is new in Lychee 8">
+  <source src="/videos/v8-landscape.mp4" type="video/mp4" />
+</video>
+
 ## Before you start
 
 - **Back up your database and your `.env` file**, as before any update.
@@ -47,6 +53,12 @@ Version 8 uses the Docker setup that came with version 7, so your `docker-compos
 Follow [Updating Lychee](/docs/administration/update/), with the release archive or with Git.
 
 ## What changes
+
+Version 7 and version 8 side by side:
+
+<video controls playsinline preload="none" width="1920" height="1080" poster="/img/video/compare.webp" aria-label="Lychee 7 and Lychee 8 compared">
+  <source src="/videos/compare-landscape.mp4" type="video/mp4" />
+</video>
 
 ### The interface
 

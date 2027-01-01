@@ -1,0 +1,24 @@
+---
+// One of the pitch videos. The files are not in git: see the Dockerfile and `make videos`.
+export interface Props {
+  name: 'pitch' | 'photographers' | 'v8' | 'compare';
+  label: string;
+  class?: string;
+}
+
+const { name, label, class: className } = Astro.props;
+---
+
+<video
+  class:list={['block w-full aspect-video bg-black', className]}
+  controls
+  playsinline
+  preload="none"
+  width="1920"
+  height="1080"
+  poster={`/img/video/${name}.webp`}
+  aria-label={label}
+>
+  <source src={`/videos/${name}-landscape.mp4`} type="video/mp4" />
+  <a href={`/videos/${name}-landscape.mp4`}>{label}</a>
+</video>

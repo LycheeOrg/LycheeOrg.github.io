@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Button from '~/components/ui/Button.astro';
+import VideoPlayer from '~/components/common/VideoPlayer.astro';
 import BrowserFrame from './BrowserFrame.astro';
 import showcase from '~/assets/images/showcase.jpg';
 
@@ -33,7 +34,20 @@ const { pinned = false } = Astro.props;
         <Button variant="secondary" href="https://demo.lycheeorg.dev" target="_blank" icon="tabler:external-link"
           >Try the live demo</Button
         >
+        <Button type="button" variant="secondary" icon="tabler:player-play" data-video-open>Watch the tour</Button>
       </div>
+
+      <dialog
+        class="home-hero__video m-auto w-[min(64rem,94vw)] bg-transparent p-0 backdrop:bg-black/80"
+        aria-label="Tour of Lychee"
+      >
+        <form method="dialog" class="mb-2 text-right">
+          <button class="cursor-pointer rounded-full bg-black/60 px-4 py-1.5 text-sm font-semibold text-white">
+            Close
+          </button>
+        </form>
+        <VideoPlayer name="pitch" label="Tour of Lychee (56 seconds)" class="rounded-xl" />
+      </dialog>
 
       <p class="mt-5 text-sm text-muted">Free and open source. Runs on Docker or any PHP host.</p>
     </div>
@@ -53,6 +67,34 @@ const { pinned = false } = Astro.props;
     </div>
   </div>
 </section>
+
+<script>
+  // Delegated, as the homepage can swap its content after this script has run.
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    if (target.closest('[data-video-open]')) {
+      const dialog = target.closest('.home-hero')?.querySelector<HTMLDialogElement>('.home-hero__video');
+      if (!dialog) return;
+      dialog.showModal();
+      dialog
+        .querySelector('video')
+        ?.play()
+        .catch(() => {});
+    } else if (target.matches('.home-hero__video')) {
+      // A click on the backdrop.
+      (target as HTMLDialogElement).close();
+    }
+  });
+  // "close" does not bubble: listen during the capture phase.
+  document.addEventListener(
+    'close',
+    (event) => {
+      const dialog = event.target as Element;
+      if (dialog.matches?.('.home-hero__video')) dialog.querySelector('video')?.pause();
+    },
+    true
+  );
+</script>
 
 <style>
   .home-hero__glow {

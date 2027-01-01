@@ -1,0 +1,108 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import VideoPlayer from '~/components/common/VideoPlayer.astro';
+import { photographers, portraits } from '~/data/videoCredits.json';
+
+const metadata = {
+  title: 'Videos',
+  description: 'Watch what Lychee does: a short tour, Lychee for photographers, and what is new in version 8.',
+};
+
+const videos = [
+  { name: 'pitch', title: 'Tour of Lychee', length: '0:56', text: 'The gallery in under a minute.' },
+  {
+    name: 'photographers',
+    title: 'Lychee for photographers',
+    length: '1:20',
+    text: 'Portfolio, client galleries and culling. Some features need the Supporter or Pro edition.',
+  },
+  {
+    name: 'v8',
+    title: 'What is new in version 8',
+    length: '1:53',
+    text: 'The new interface and features. Some need the Supporter or Pro edition.',
+  },
+  { name: 'compare', title: 'Version 7 and version 8', length: '1:09', text: 'The two interfaces side by side.' },
+] as const;
+---
+
+<Layout metadata={metadata}>
+  <section class="not-prose mx-auto max-w-6xl px-4 sm:px-6 py-16 md:py-20">
+    <h1 class="text-center font-heading font-bold tracking-tight text-4xl md:text-5xl">Videos</h1>
+    <ul class="mt-12 grid gap-10 md:grid-cols-2">
+      {
+        videos.map(({ name, title, length, text }) => (
+          <li id={name} class="scroll-mt-24">
+            <VideoPlayer name={name} label={title} class="rounded-xl" />
+            <h2 class="mt-4 font-heading font-bold text-xl">
+              {title} <span class="text-sm font-normal text-muted">{length}</span>
+            </h2>
+            <p class="mt-1 text-muted">{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <footer class="mt-16 border-t border-gray-200 dark:border-slate-800 pt-8 text-center text-sm text-muted">
+      <h2 class="font-heading font-bold text-base">Credits</h2>
+      <p class="mt-3">
+        Sample photos: <a href="https://unsplash.com" class="text-primary hover:underline">Unsplash</a>. Portraits:{' '}
+        <a href="https://commons.wikimedia.org" class="text-primary hover:underline">Wikimedia Commons</a>, public
+        domain. Map data &copy;{' '}
+        <a href="https://www.openstreetmap.org/copyright" class="text-primary hover:underline">
+          OpenStreetMap contributors</a
+        >.
+      </p>
+      <p class="mt-1">
+        Music: &ldquo;Bring Me The Sky&rdquo; by{' '}
+        <a href="https://www.scottbuckley.com.au" class="text-primary hover:underline">Scott Buckley</a>,{' '}
+        <a href="https://creativecommons.org/licenses/by/4.0/" class="text-primary hover:underline">CC BY 4.0</a>.
+      </p>
+
+      <div class="mt-6">
+        <h3 class="mt-6 font-heading font-bold">Photographers on Unsplash</h3>
+        <ul class="mt-3 gap-x-8 text-left sm:columns-2 lg:columns-3">
+          {
+            photographers.map(({ name, photos }) => (
+              <li class="mb-2 break-inside-avoid">
+                <span class="font-semibold">{name}</span>:{' '}
+                {photos.map(({ title, url }, index) => (
+                  <>
+                    {index > 0 && ', '}
+                    <a href={url} class="text-primary hover:underline">
+                      {title}
+                    </a>
+                  </>
+                ))}
+              </li>
+            ))
+          }
+        </ul>
+        <h3 class="mt-8 font-heading font-bold">Portraits from Wikimedia Commons</h3>
+        <ul class="mt-3 gap-x-8 text-left sm:columns-2">
+          {
+            portraits.map(({ title, author, url }) => (
+              <li class="mb-2 break-inside-avoid">
+                <a href={url} class="text-primary hover:underline">
+                  {title}
+                </a>
+                : {author}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </footer>
+  </section>
+</Layout>
+
+<script>
+  // One video at a time. "play" does not bubble: listen during the capture phase.
+  document.addEventListener(
+    'play',
+    (event) => {
+      document.querySelectorAll('video').forEach((video) => video !== event.target && video.pause());
+    },
+    true
+  );
+</script>

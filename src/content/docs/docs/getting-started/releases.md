@@ -11,6 +11,73 @@ sidebar:
 
 ## Version 8
 
+### v8.0.1
+
+Released on Dec 31, 2026
+
+#### New major release, quick patch following... as always.
+
+It seems that it is nearly impossible to have a major release without immediately having to publish a patch for it.
+We have been running v8 behind a feature flag for nearly 2 months on production, testing it and collecting feedback from our users,
+nevertheless, when going live, unexpected edge cases always seem to appear... This is so frustrating!
+
+Anyway this new release will address the small bugs that have been found since the initial v8 release, but also correct new 
+vulnerabilities which have been reported. We also want to thank @Siddo987 for their active contribution, adding several new
+improvements to the Watermarker and other parts of the application. We also appreciate people such as @dholakashyap and @s-haines
+who directly provided us pull requests to fix issues instead of waiting for us to address them ourselves. Thank you!
+
+* `new` #5185 : Watermarker - pick a light or dark watermark per photo by @Siddo987.
+* `new` #5187 : list photos and images in the sitemap by @SerenaButler.
+* `new` #5191 : Settings - search all settings from the settings page by @Siddo987.
+* `new` #5205 : Light, dark or system colour scheme by @Siddo987.
+* `fix` #5179 : Fixes wrong and missing Vietnamese translations by @tathankochi.
+* `fix` #5184 : Ghostbuster - keep watermarked copies, album tracks and face crops by @Siddo987.
+* `fix` #5190 : UI - map icon on album load, year grouping and double submit in v8 by @ildyria.
+* `fix` #5192 : Watermarker - load the preview settings when the page is opened directly by @Siddo987.
+* `fix` #5197 : Album - show the cover of a password album to its owner and admins by @Siddo987.
+* `fix` #5206 : Settings - four small fixes on the v8 settings page by @Siddo987.
+* `fix` #5208 : Meta - keep album IDs and relative paths out of the card image by @Siddo987.
+* `fix` #5211 : Fixes quoted values after a search modifier by @dholakashyap.
+* `fix` #5210 : Fixes date search on albums leaving out or adding a day by @dholakashyap.
+* `fix` #5213 : Fixes photo date search using the UTC day by @dholakashyap.
+* `fix` #5215 : Fixes searching contact messages on SQLite and PostgreSQL by @dholakashyap.
+* `fix` #5212 : Fixes search being case-sensitive on PostgreSQL by @dholakashyap.
+* `fix` #5214 : Fixes the renamer settings for rules before and after those of the user by @dholakashyap.
+* `fix` #5224 : Upload - pair only the uploader's own live photo halves by @ildyria.
+* `fix` #5227 : Draw OAuth provider icons without Font Awesome by @ildyria.
+* `fix` #5230 : Fix missing check on full photo access by @ildyria.
+* `fix` #5225 : Watermarker - name the load buttons and keep the preview text readable by @Siddo987.
+* `fix` #5232 : Fixes the photo actions button of the touch selection mode opening no menu by @s-haines.
+* `fix` #5238 : Fix log link in admin page by @ildyria.
+* `fix` #5239 : Fix the v7 dashboard Logs link for subdirectory installs by @hexfinch.
+* `fix` #5236 : Shop - lock the basket while the payment starts by @ildyria.
+* `fix` #5237 : Photo - rotate only the photo asked for by @ildyria.
+* `fix` #5240 : Search - match only the fields the viewer is shown by @ildyria.
+* `fix` #5242 : Watermark - label the sliders and the option groups by @Siddo987.
+* `fix` #5241 : Imagick - refuse compressed input in the content guard by @ildyria.
+* `fix` #5243 : Frame - draw at random from sorted albums by @ildyria.
+* `fix` #5245 : Oauth - add a generic OpenID Connect provider by @ildyria.
+* `fix` #5249 : Fix embed not respecting privacy settings by @ildyria.
+* `klo` #5195 : Apply Rector rules from rector.php to new code by @TomasVotruba.
+* `klo` #5201 : Remove comments that repeat the class name by @TomasVotruba.
+* `klo` #5200 : Add types to class constants by @TomasVotruba.
+* `klo` #5203 : Add readonly to private properties and classes by @TomasVotruba.
+* `klo` #5202 : Use array_any() instead of foreach by @TomasVotruba.
+* `klo` #5194 : Use first class callables by @TomasVotruba.
+* `klo` #5193 : Read PHP version from composer.json by @TomasVotruba.
+* `klo` #5226 : Remove comments that repeat the class name in the rest of app by @TomasVotruba.
+* `klo` #5247 : Bump PHPUnit, Rector, IDE helper and Debugbar by @TomasVotruba.
+
+As usual, new vulnerabilities, means new names. As such we would also like to thank @Nonbangkok and @elhackereticoai for their responsible disclosure and thus making Lychee more secure.
+
+#### New Contributors
+* @tathankochi made their first contribution in https://github.com/LycheeOrg/Lychee/pull/5179
+* @Siddo987 made their first contribution in https://github.com/LycheeOrg/Lychee/pull/5181
+* @dholakashyap made their first contribution in https://github.com/LycheeOrg/Lychee/pull/5211
+* @s-haines made their first contribution in https://github.com/LycheeOrg/Lychee/pull/5232
+* @hexfinch made their first contribution in https://github.com/LycheeOrg/Lychee/pull/5239
+
+
 ### v8.0.0
 
 Released on Dec 24, 2026
@@ -562,7 +629,7 @@ A small release, with small quality of life fixes.
 * `fix` #4641 : Fix display the warning-misconfiguration.blade.php by @jphuguet.
   > On slower connection, the warning about misconfiguration was flashing to the visitor,
   > creating confusion.
-* `fix` #4646 : Fix time always changing when editing pictures. by @ildyria.
+* `fix` #4646 : Fix time always changing when editing pictures by @ildyria.
   > When updating the time of a photo, there was some timezone conversion which was not properly handled,
   > resulting in the time being changed to a different value.
 * `fix` #4647 : Fix missing support for livekit by @ildyria.
@@ -666,11 +733,11 @@ A few fixes and the usual maintenance of the codebase. At the moment we are focu
 * `fix` #4589 : Fix LinuxServer.io base path (though, they should fix their env) by @ildyria.
   > LinuxServer.io uses `/pictures` as a base path instead of `/app/public/uploads`. This was breaking when using temporary and encrypted links.
 
-* `klo` #4536 : Improve security posture by not dumping secrets all the time... by @ildyria.
+* `klo` #4536 : Improve security posture by not dumping secrets all the time.. by @ildyria.
 * `klo` #4540 : Improved Security.md by @ildyria.
   > We are getting more reports which are AI slops and waste our time and resources.
   > We added a section to explain our 3 strikes policy and some false positives which are not vulnerabilities.
-* `klo` #4550 : Add support for WASM even when CSP is active. by @ildyria.
+* `klo` #4550 : Add support for WASM even when CSP is active by @ildyria.
   > WASM was blocked by the CSP, we will require it for the new front-end.
 * `klo` #4590 : Notes on sorting: Lexicographic vs Natural by @ildyria.
   > Add explanations on the difference between lexicographic and natural sorting, and the consequences of choosing one over another.
@@ -854,7 +921,7 @@ Stay tuned for the next major version!
   > Each user can have different trust level: `trusted`, `monitor` (for future use) and `check`.
   > When a user with `check` trust level uploads a photo, it will be flagged and will not be visible to other users until an admin approves it.
   > This allows to have a better control on the content of the gallery in case of a public gallery where users can upload photos.
-* `new` #4316 : Add setting to disable embed endpoints and UI. by @ildyria.
+* `new` #4316 : Add setting to disable embed endpoints and UI by @ildyria.
   > Per request, we added a setting to disable the embed endpoints and the embed UI. This is especially useful for users who do not want to allow embedding of their albums.
 * `new` #4312 : Improved admin panel by @ildyria.
   > As more and more features are added to the admin capabilities, the left menu was starting to be too small.
@@ -884,7 +951,7 @@ Stay tuned for the next major version!
   > When uploading photos, if some of them fail, we now provide a better feedback on which photos failed and why. This allows to quickly identify the issue and fix it.
 * `fix` #4275 : Async reverse-geocoding, configurable rate limit, remove Wikimedia map provider by @ildyria.
   > We add proper rate limiting in reverse geocoding to avoid being blocked by the provider. Additionally, we removed the Wikimedia map provider as it was not reliable and often blocked.
-* `fix` #4279 : Fixes the wrong name of aspect_ratio 16by9 to 1byx9 in all translations. by @mhepp63.
+* `fix` #4279 : Fixes the wrong name of aspect_ratio 16by9 to 1byx9 in all translations by @mhepp63.
 * `fix` #4292 : Remove user constraint on decoding Limiter by @ildyria.
 * `fix` #4283 : Avoid spamming the server for auditories when we don't have the rights by @ildyria.
 * `fix` #4294 : Fix direct photo links in large paginated albums via ?page=N by @ildyria.
@@ -912,7 +979,7 @@ Stay tuned for the next major version!
 * `fix` #4415 : Fix mb strings for our chinese users by @ildyria.
   > Our chinese users reported that some photos were breaking the app due to string encoding.
   > We are now using mbstring to ensure that proper byte length are respected before serializing in the database.
-* `klo` #4378 : Remove vulnerabilities by dropping some dependencies. by @ildyria.
+* `klo` #4378 : Remove vulnerabilities by dropping some dependencies by @ildyria.
 * `klo` #4413 : Pin -rc releases by @ildyria.
 * `klo` #4419 : Avoid further complaint on api/v2/diagnostics endpoint by @ildyria.
   > We got a few reports that the diagnostic endpoint is leaking information about the server configuration.
@@ -1077,7 +1144,7 @@ This release brings a few fixes and minor improvements to the version 7.4.0. The
 * `new` #4148 : Improve message notification by @ildyria.
   > When a message is sent from the contact form, we now display a notification in the admin panel to notify the admin that a new message has been received.
 * `fix` #4151 : Solution to #4146 : Adding the option to specify the Microsoft Tenant… by @agademer.
-* `fix` #4155 : Fix #4117 - Fix going back to selected tag page. by @ildyria.
+* `fix` #4155 : Fix #4117 - Fix going back to selected tag page by @ildyria.
   > When clicking on the back button having opened a photo on a tag page, the user was redirected to the main tags list instead of the previous page. This is now fixed. 
 * `klo` #4156 : Add db migration existence check by @ildyria.
   > If a user mounts app/database as a volume, the migrations are no longer accessible. This breaks the database initialization.
@@ -1109,13 +1176,13 @@ For all users, this version introduces full RAW image support with automatic JPE
   > To make it more obvious the difference between starred and photo rating (which also uses stars), we renamed the "starred" feature to "highlight". This is purely a naming change, no functionality has been changed.
 * `new` #4113 : Add photo list display by @ildyria
   > A small quality of life improvement, we added a list view of photos, similar to the one available for albums. This allows you to see more photos at once and quickly access the photo details.
-* `SE` #4114 : Add option to disable watermarking at upload time. by @ildyria
+* `SE` #4114 : Add option to disable watermarking at upload time by @ildyria
   > This is a small feature, but this allows you to disable watermarking at upload time. This is especially useful if you have a large gallery and want to avoid the overhead of watermarking all photos at upload time. You can still watermark photos later on demand.
 * `new` #4120 : Mass edit license by @ildyria
   > By request, we added the possibility to mass edit the license of photos. This is accessible via right click after selection.
 * `SE` #4121 : Mass rename on album view by @ildyria
   > It is now possible to apply renaming rules on a selection of photos/albums. This no longer something that is applied only at creation.
-* `new` #4122 : Add link to owning albums. by @ildyria
+* `new` #4122 : Add link to owning albums by @ildyria
   > When viewing the details of a photo, we now display in which albums it is contained.
 * `klo` #4124 : Remove endpoint to fetch all data in one go for an album by @ildyria
   > This endpoing has been replaced with the head, photos, albums endpoints. This change allowed us to paginate the photos & albums. Now we no longer need it, so let's get rid of this legacy code. 
@@ -1352,7 +1419,7 @@ You can configure the number of items, the type of pagination (paginated, load m
 
 #### Most notable changes
 
-* `fix` #3920 : Do not load duplicates directly, it crashes the DB... by @ildyria.
+* `fix` #3920 : Do not load duplicates directly, it crashes the DB.. by @ildyria.
   > When having a large number of photos, the duplicate query would hang and freeze the maintenance page.
   > We now make it an action required by the user.
 * `new` #3921 : Album computed fields by @ildyria.
@@ -1369,12 +1436,12 @@ You can configure the number of items, the type of pagination (paginated, load m
   > A small security fix. When entering a password for a shared album, it was being propagated to all other albums.
   > In a multi-user context, this could lead to unexpected access rights. A CVE has been raised for this issue,
   > read more [here](https://github.com/LycheeOrg/Lychee/security/advisories/GHSA-jj56-2c54-4f25).
-* `new` #3922 : Precompute album sizes. by @ildyria.
+* `new` #3922 : Precompute album sizes by @ildyria.
   > In addition to pre-computing the album thumb and min/max dates, we also pre-compute the album size.
   > This improves speed when computing statistics of the album.
 * `fix` #3928 : Fix Cache config not existing in the handling of cache events by @ildyria.
   > When running for the first time Lychee, the cache config was not existing yet, leading to errors when handling cache events.
-* `new` #3930 : Add view albums as lines instead of thumbs. by @ildyria.
+* `new` #3930 : Add view albums as lines instead of thumbs by @ildyria.
   > A small quality of life improvement, you can now view albums as lines instead of square thumbs.
   > This is especially useful when you have a large number of albums and want to see the title as a single line to compare with your OS file explorer.
 * `fix` #3933 : Fix propagation not happening by @ildyria.
@@ -1390,7 +1457,7 @@ You can configure the number of items, the type of pagination (paginated, load m
   > To avoid cache invalidation in our CICD pipeline, we now segregate the cache (legacy vs frankenphp) when building the docker image. 
 * `klo` #3938 : Add clean up on old packages by @ildyria.
   > We added a CICD step to clean up old docker images that are unused in order to decrease our carbon footprint.
-* `new` #3939 : Add safety check to avoid breaking everything if the db query fails. by @ildyria.
+* `new` #3939 : Add safety check to avoid breaking everything if the db query fails by @ildyria.
   > A small safety check to avoid breaking the entire app if a db query fails during migrations.
 * `new` #3945 : Add support for max execution time & memory limit by @ildyria.
   > To help users with low resource environments, we added support for max execution time and memory limit in the `.env` file.
@@ -1586,7 +1653,7 @@ This means that you will need to update your verification process accordingly. P
 #### Most notable changes
 
 * `fix` #3700 : Fix user group issues by @ildyria.
-* `klo` #3701 : Split test suite in hopes to speed things up. by @ildyria.
+* `klo` #3701 : Split test suite in hopes to speed things up by @ildyria.
   > We split the test suite in multiple jobs to speed up the overall test execution time.
 * `fix` #3720 : fix user-groups addresses by @ildyria.
 * `klo` #3721 : Avoid property drilling by @ildyria.
@@ -1715,7 +1782,7 @@ Just because you are not a Supporter, does not mean that you are left out. In ad
 #### Most notable changes
 
 * `SE` #3622 : Add watermarker module by @ildyria.
-* `SE` #3642 : Watermarker job for processing existing albums. by @ildyria.
+* `SE` #3642 : Watermarker job for processing existing albums by @ildyria.
 * `SE` #3637 : Create a renamer module by @ildyria.
 * `SE` #2562 : Upload zip extract import by @ildyria.
 * `new` #3635 : Change Rename, Move, and Merge icons by @cdzombak.
@@ -1745,7 +1812,7 @@ Update 6.8.0 came with a nasty small issue in one of the database migration. In 
 
 With this short notice, we also added a few small features that were nearly ready for version 6.8.0 but didn't make the cut.
 
-* `new` #3500 : feat: Sync uses jobs instead of direct import. by @ildyria
+* `new` #3500 : feat: Sync uses jobs instead of direct import by @ildyria
   > This change allows the sync process to be run with parallel processing using jobs and queues.
 * `new` #3624 : Add support for and/or in tag albums by @ildyria
   > This change allows you to specify if you want the photos showed in a Tag album to match all the tags, or any of the tag.
@@ -1942,7 +2009,7 @@ Released on Jun 26, 2025
 #### Persian, Right to Left (RTL) support, and invite links!
 
 This is a small release that brings a few new features. A few weeks ago we added support for Arabic,
-but that was without the proper reading direction support. By adding support for Persian, we also took the
+but that was without the proper reading direction support By adding support for Persian, we also took the
 time to add a full Right to Left (RTL) integration. There might still be some light display issues,
 but we are confident our middle eastern users will appreciate this.
 
@@ -2104,7 +2171,7 @@ Finally for the great supporters of Lychee we added two new features:
   > One of our users requested the ability to override this visibility constraint. This option is now available in the settings page. 
 * `SE` #3406 : Add User-groups by @ildyria.
   > User Groups are coming. As they do not provide value for the moment, they are hidden behind a feature flag.
-* `SE` #3409 : Add color extraction from pictures. by @ildyria.
+* `SE` #3409 : Add color extraction from pictures by @ildyria.
   > This option is available in the image processing section of the settings page.
   > It allows you to extract the 5 dominant colours from photos. We provide two different engines for this:
   >  
@@ -2130,7 +2197,7 @@ Finally for the great supporters of Lychee we added two new features:
   > While we are not active AI users, we provide some guidelines for contributors who feel like vibe coding on Lychee.
 * `new` #3389 : Compact left menu by @ildyria.
   > As we add more and more functionalities, the left menu was getting a bit crowded. This reduces the spacing to avoid having scroll bar. 
-* `klo` #3356 : Refactoring LiveMetrics to avoid photo.album_id requirement. by @ildyria.
+* `klo` #3356 : Refactoring LiveMetrics to avoid photo.album_id requirement by @ildyria.
   > Necessary for the change of the photo-album relationship.
 * `klo` #3426 : Minor documentation improvements by @ildyria.
 
@@ -2166,7 +2233,7 @@ This small release fixes an indexing bug in the timeline view mode and adds a fe
 * `new` #3351 : Add go home link on error page by @ildyria
   > When directly accessing a photo or album without permission or which does not exists, we customized the error page 
   > to display a link to go back to the gallery home page.
-* `fixes` #3364 : Fix timeline mode wrong indexing. by @ildyria
+* `fixes` #3364 : Fix timeline mode wrong indexing by @ildyria
 * `fixes` #3365 : Add fail safe for non-existing statistics & maintenance option by @ildyria
 * `klo` #3353 : Add slider description in Settings by @ildyria
   > In the settings page, the slider options did not have a description, only a title.
@@ -2292,7 +2359,7 @@ Now moving on from this 45 000 lines of code removal, we also simplified the way
   > There is no coming back...
 * `new` #3211 : Drop random symlinks functionality for a more streamlined system by @ildyria.
   > Remove the symbolic link functionality, this feature provides a more modern and secure way to share photos links.
-* `fixes` #3289 : Fixes sharing access rights. by @ildyria.
+* `fixes` #3289 : Fixes sharing access rights by @ildyria.
   > When trying to share multiple albums with multiple users, all the accessible albums could be selected even though the user 
   > was not allowed to edit them. We now only list the albums that are owned by the user.
 
@@ -2322,7 +2389,7 @@ module is enabled and trying to open album with recently uploaded photos.
   > - Fixes the Go Back link on the Map and on the Frame pages.
   > - Fixes the login button not working on the change log page (we now have a link back to the gallery page instead).
   > - Make the side border of the timeline disappear on mobile. We are already limited in pixel real estate, no need to have a border.
-* `fixes` #3293 : Fix stats not being saved when uploaded. by @ildyria 
+* `fixes` #3293 : Fix stats not being saved when uploaded by @ildyria 
   > SE users with version 6.5.0 and above will have noticed that after enabling the metrics and uploading new pictures,
   > this would later result in a 500 error when visiting the containing album. This updates solves this issue. 
 * `klo` #3290 : Improve errors display by @ildyria 
@@ -2384,7 +2451,7 @@ Released on Apr 21, 2025
 
 First and foremost, we celebrate the contribution of @JasonMillward, who has joined the team as a developer.
 He has been working on the codebase for a while now doing reviews. His first contribution is not only a big one,
-but also a very useful one. By re-ordering the steps of photo syncing, he produced 10x speed up.
+but also a very useful one By re-ordering the steps of photo syncing, he produced 10x speed up.
 
 #### Most notable changes
 
@@ -2636,7 +2703,7 @@ Released on Feb 21, 2025
 * `se` #2983 : Add more statistics: punch card a la GitHub (SE) by @ildyria.
 * `fixes` #3032 : Fix aspect ratio being dropped due to Tree shaking by @ildyria.
 * `new` #3026 : Add more markdown processing options by @ildyria.
-* `klo` #3028 : Offboarding Sonar - done with it breaking randomly... by @ildyria.
+* `klo` #3028 : Offboarding Sonar - done with it breaking randomly.. by @ildyria.
 
 
 **Full Changelog**: https://github.com/LycheeOrg/Lychee/compare/v6.3.2...v6.3.3
@@ -2663,7 +2730,7 @@ Released on Feb 15, 2025
 
 #### Changes
 
-* `fixes` #3006 : catch Error when Redis is crashing and not die in 500... by @ildyria.
+* `fixes` #3006 : catch Error when Redis is crashing and not die in 500.. by @ildyria.
   > Mis-configuration of redis cache could crash the server catastrophically. The user had to change their
   > `.env` file into insecure settings in order to be able to debug the issue. Instead we just log the crash
   > in error log and execute the request as expected.

@@ -32,6 +32,10 @@ export const headerData = {
       href: '/support/',
     },
     {
+      text: 'Videos',
+      href: '/videos/',
+    },
+    {
       text: 'Roadmap',
       href: '/roadmap/',
     },
@@ -54,6 +58,7 @@ export const footerData = {
       title: 'About',
       links: [
         { text: 'Code of Conduct', href: getPermalink('/code-of-conduct') },
+        { text: 'Videos', href: getPermalink('/videos') },
         { text: 'Release Notes', href: getPermalink('/docs/getting-started/releases/') },
         { text: 'Issue tracker', href: 'https://github.com/LycheeOrg/Lychee/issues' },
       ],
