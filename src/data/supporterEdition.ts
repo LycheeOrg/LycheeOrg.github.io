@@ -132,7 +132,7 @@ export const showcase: Showcase[] = [
 
 export const products = ['Free', 'Lychee <span class="text-sky-600 dark:text-sky-300">SE</span>'];
 
-export const footnotes = `<sup>*</sup> This table is summary of Lychee's functionalities and does not represent the very large amount of configurations available (350+).<br>
+export const footnotes = `<sup>*</sup> This table is summary of Lychee's functionalities and does not represent the very large amount of configurations available (570+).<br>
     <sup>**</sup> Some languages are still untranslated. Any translations provided via <a class='text-sky-600 dark:text-sky-300 underline hover:text-sky-400 dark:hover:text-sky-500' href='https://weblate.lycheeorg.dev'>weblate</a> will be appreciated.<br>
     <sup>***</sup> This option is not available on <span class='text-sky-600 dark:text-sky-300'>SE</span> as they are already hidden.<br>
     <sup>****</sup> This option requires the <span class='text-sky-600 dark:text-sky-300'>Pro</span> edition of Lychee which is targeted to professional photographers and users who wish to sell their pictures.`;
