@@ -8,6 +8,7 @@ export interface Release {
 
 // Release data extracted from releases.md
 export const releases: Release[] = [
+  { version: 'v8.0.1', date: 'Dec 31, 2026', title: 'Post-release fixes', type: 'security', highlights: ['Settings search', 'Light and dark watermarks', 'Other minor fixes'] },
   { version: 'v8.0.0', date: 'Dec 24, 2026', title: 'A brand-new interface and a lot more', type: 'major', highlights: ['🎉 New front-end built on Nuxt UI', 'Facial recognition & person albums', 'Content Credentials (C2PA) validation', 'Photo versions (SE)', 'Comments on albums & photos (Pro)', 'A lot more...'] },
   { version: 'v7.13.2', date: 'Dec 17, 2026', title: 'X-Accel, sitemap and security hardening', type: 'security', highlights: ['Import from server improvements', 'Google sitemap of guest-browsable albums', 'Separate share and edit rights from upload rights', 'Make description limit configurable'] },
   { version: 'v7.13.1', date: 'Nov 20, 2026', title: 'Minor fixes and improvements', type: 'enhancement', highlights: ['Search header fix on mobile', 'S3 loading fix', 'Async upload status query'] },

@@ -30,3 +30,6 @@ pnpm-lock.yaml
 
 # build-time data caches
 .cache/
+
+# videos, fetched with `make videos`
+public/videos/

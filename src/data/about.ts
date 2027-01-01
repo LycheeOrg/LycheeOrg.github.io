@@ -44,6 +44,8 @@ export const researchers: Person[] = [
   { login: 'UmutCPP', id: 176404269, name: 'Ahmet Umut Oğurlu' },
   { login: 'zveua', id: 245133483 },
   { login: 'morimori-dev', id: 60306789, name: 'Nozomu Sasaki — Paul' },
+  { login: 'elhackereticoai', id: 73398798, name: 'elhackeretico' },
+  { login: 'Nonbangkok', id: 46278090, name: 'Kittitouch Thipmontha' },
   { login: 'luuhung1217', id: 102791339, name: 'hung' },
   { login: 'geo-chen', id: 2404584, name: 'George Chen' },
   { login: 'offensiveee', id: 263050135, name: 'ASSAF' },
